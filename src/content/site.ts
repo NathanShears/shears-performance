@@ -130,7 +130,7 @@ export const site = {
     links: [
       { label: 'Home', href: routes.home },
       { label: 'Who I help', href: routes.who },
-      { label: 'How I help', href: routes.how },
+      { label: 'Services', href: routes.how },
       { label: 'About', href: routes.about },
       { label: 'Testimonials', href: routes.testimonials },
     ] as Cta[],
