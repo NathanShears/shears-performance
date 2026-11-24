@@ -397,7 +397,7 @@ export const site = {
         },
         {
           name: 'Sessions',
-          price: '£25',
+          price: '£35',
           unit: '/ session',
           body: 'Ongoing 1:1 work to build the mental skills that make the difference, at your pace.',
           note: null,
