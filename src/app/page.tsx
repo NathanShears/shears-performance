@@ -1,283 +1,175 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { FaqAccordion } from '@/components/faq-accordion';
-import { Heading } from '@/components/heading';
-import { Icon } from '@/components/icons';
-import { Marquee } from '@/components/marquee';
 import { FaqStructuredData } from '@/components/structured-data';
 import { routes, site } from '@/content/site';
+import { pageMetadata } from '@/lib/page-metadata';
+
+export const metadata: Metadata = pageMetadata('home');
 
 const { home } = site;
 
 export default function HomePage() {
-  const {
-    hero,
-    whoPreview,
-    howPreview,
-    aboutPreview,
-    testimonialPreview,
-    faq,
-    cta,
-  } = home;
+  const { hero, whoPreview, howPreview, aboutPreview, local, faq, cta } = home;
 
   return (
     <>
-      <FaqStructuredData items={home.faq.items} path={routes.home} />
+      <FaqStructuredData items={faq.items} path={routes.home} />
 
       {/* ---------------------------------------------------------- hero */}
-      <section className="heroBand">
-        <div aria-hidden="true" className="heroBand__art">
-          <div className="homeHero__blade" />
-          <div className="homeHero__stripe" />
-          <div className="homeHero__wash" />
-        </div>
+      <section className="hero dark">
+        <div className="container hero__grid">
+          <div className="hero__copy">
+            <h1 className="hero__title">{hero.title}</h1>
+            <p className="hero__lead">{hero.lead}</p>
+            <p className="hero__intro">{hero.intro}</p>
 
-        {/* Copy, portrait and stats are siblings so the mobile layout can put
-            the portrait between the copy and the stats. */}
-        <div className="container homeHero__grid">
-          <div className="homeHero__copy">
-            <div className="badgePill" style={{ marginBottom: 28 }}>
-              <span
-                className="badgePill__dot"
-                style={{ width: 8, height: 8 }}
-              />
-              <span className="badgePill__label">{hero.eyebrow}</span>
-            </div>
-
-            <Heading value={hero.title} className="display homeHero__title" />
-
-            <p className="homeHero__intro">{hero.intro}</p>
-
-            <div className="homeHero__actions">
+            <div className="hero__actions">
               <Link href={hero.primaryCta.href} className="btn btn--accent">
                 {hero.primaryCta.label}
               </Link>
-              <Link
-                href={hero.secondaryCta.href}
-                className="btn btn--ghostLight"
-              >
+              <Link href={hero.secondaryCta.href} className="btn btn--ghostLight">
                 {hero.secondaryCta.label}
+              </Link>
+            </div>
+
+            <div className="hero__quotes">
+              <p className="hero__quotesLabel">{hero.quotesLabel}</p>
+              <div className="hero__quoteList">
+                {hero.quotes.map((quote) => (
+                  <figure key={quote.name} className="miniQuote">
+                    <blockquote className="miniQuote__text">
+                      &ldquo;{quote.text}&rdquo;
+                    </blockquote>
+                    <figcaption className="miniQuote__who">
+                      {quote.name}, {quote.role}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <Link
+                href={hero.quotesLink.href}
+                className="textLink hero__quotesLink"
+              >
+                {hero.quotesLink.label}
               </Link>
             </div>
           </div>
 
-          <div className="homeHero__media">
-            <Image
-              src={hero.image.src}
-              alt={hero.image.alt}
-              width={1200}
-              height={1160}
-              className="homeHero__portrait"
-              priority
-            />
-            <div className="homeHero__badge">{hero.badge}</div>
-          </div>
-
-          <dl className="homeHero__stats">
-            {hero.stats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className="homeHero__stat"
-                data-rule={index > 0 ? "" : undefined}
-              >
-                <dt
-                  className="display homeHero__statValue"
-                  style={stat.accent ? { color: 'var(--accent)' } : undefined}
-                >
-                  {stat.value}
-                </dt>
-                <dd className="homeHero__statLabel">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
+          <figure className="hero__visual">
+            <div aria-hidden="true" className="hero__band" />
+            <div className="hero__photoWrap">
+              <Image
+                src={hero.image.src}
+                alt={hero.image.alt}
+                width={1200}
+                height={1600}
+                sizes="(max-width: 900px) 92vw, 440px"
+                className="hero__photo"
+                priority
+              />
+            </div>
+            <figcaption className="hero__caption">{hero.caption}</figcaption>
+          </figure>
         </div>
-
-        <Marquee words={home.marquee} />
       </section>
 
       {/* -------------------------------------------------- who I help */}
-      <section
-        className="container"
-        style={{ padding: '90px var(--gutter) 20px' }}
-      >
+      <section className="container section">
         <div className="sectionHead">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 14 }}>
-              {whoPreview.eyebrow}
-            </div>
-            <h2 className="display sectionHead__title">{whoPreview.title}</h2>
-          </div>
-          <Link href={whoPreview.link.href} className="arrowLink">
+          <h2 className="sectionTitle sectionTitle--wide">{whoPreview.title}</h2>
+          <Link href={whoPreview.link.href} className="textLink">
             {whoPreview.link.label}
           </Link>
         </div>
 
-        <div className="grid grid--4">
+        <ul className="ruled">
           {whoPreview.cards.map((card) => (
-            <article key={card.title} className="card card--sm card--hoverable">
-              <div className="card__icon">
-                <Icon name={card.icon} size={25} />
-              </div>
-              <h3 className="card__title">{card.title}</h3>
-              <p className="card__body">{card.body}</p>
-            </article>
+            <li key={card.title} className="ruled__row">
+              <h3 className="ruled__title">{card.title}</h3>
+              <p className="ruled__body">{card.body}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* -------------------------------------------------- how I help */}
-      <section
-        className="container"
-        style={{ padding: '70px var(--gutter) 100px' }}
-      >
-        <div className="panel">
-          <div className="eyebrow eyebrow--onNavy" style={{ marginBottom: 16 }}>
-            {howPreview.eyebrow}
-          </div>
-          <h2 className="display panel__title">{howPreview.title}</h2>
-
-          <div className="howPreview__body">
-            <div className="howPreview__list">
-              {howPreview.items.map((item) => (
-                <div key={item.number} className="howPreview__row">
-                  <span className="display howPreview__number">
-                    {item.number}
-                  </span>
-                  <div>
-                    <div className="howPreview__rowTitle">{item.title}</div>
-                    <div className="howPreview__rowBody">{item.body}</div>
-                  </div>
-                </div>
-              ))}
+      <section className="container section--flush-top section">
+        <div className="panel dark">
+          <div className="panel__grid">
+            <div>
+              <h2 className="sectionTitle panel__title">{howPreview.title}</h2>
+              <ul className="ruled">
+                {howPreview.items.map((item) => (
+                  <li key={item.title} className="ruled__row">
+                    <h3 className="ruled__title">{item.title}</h3>
+                    <p className="ruled__body">{item.body}</p>
+                  </li>
+                ))}
+              </ul>
               <Link
                 href={howPreview.cta.href}
-                className="btn btn--accent btn--sm howPreview__cta"
+                className="btn btn--accent panel__cta"
               >
                 {howPreview.cta.label}
               </Link>
             </div>
 
-            {howPreview.image && (
-              <div className="howPreview__imageContainer">
-                <Image
-                  src={howPreview.image.src}
-                  alt={howPreview.image.alt}
-                  width={900}
-                  height={750}
-                  className="howPreview__image"
-                />
-              </div>
-            )}
+            <Image
+              src={howPreview.image.src}
+              alt={howPreview.image.alt}
+              width={900}
+              height={1000}
+              sizes="(max-width: 900px) 92vw, 420px"
+              className="panel__photo"
+            />
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------ about + testimonial teaser */}
-      <section
-        className="container grid grid--2"
-        style={{ padding: '0 var(--gutter) 40px', gap: 24 }}
-      >
-        <div className="teaserCard">
-          <div className="eyebrow" style={{ marginBottom: 16 }}>
-            {aboutPreview.eyebrow}
+      {/* ------------------------------------------ about + local teaser */}
+      <section className="container section--flush-top section">
+        <div className="duo">
+          <div className="duo__item">
+            <h2 className="duo__title">{aboutPreview.title}</h2>
+            <p className="duo__body">{aboutPreview.body}</p>
+            <Link href={aboutPreview.link.href} className="textLink">
+              {aboutPreview.link.label}
+            </Link>
           </div>
-          <h2 className="display teaserCard__title">{aboutPreview.title}</h2>
-          <p className="teaserCard__body">{aboutPreview.body}</p>
-          <Link
-            href={aboutPreview.link.href}
-            className="arrowLink"
-            style={{ marginTop: 'auto', alignSelf: 'flex-start' }}
-          >
-            {aboutPreview.link.label}
-          </Link>
-        </div>
-
-        <div className="quoteCard">
-          <div className="display quoteCard__mark" aria-hidden="true">
-            &ldquo;
-          </div>
-          <p className="display quoteCard__quote">{testimonialPreview.quote}</p>
-          <div className="quoteCard__foot">
-            <div>
-              <div style={{ fontWeight: 600, fontSize: 15 }}>
-                {testimonialPreview.name}
-              </div>
-              <div style={{ fontSize: 13, color: 'var(--on-navy-muted)' }}>
-                {testimonialPreview.role}
-              </div>
-            </div>
-            <Link
-              href={testimonialPreview.link.href}
-              className="arrowLink arrowLink--pill"
-            >
-              {testimonialPreview.link.label}
+          <div className="duo__item">
+            <h2 className="duo__title">{local.title}</h2>
+            <p className="duo__body">{local.body}</p>
+            <Link href={local.link.href} className="textLink">
+              {local.link.label}
             </Link>
           </div>
         </div>
       </section>
 
       {/* ----------------------------------------------------------- faq */}
-      <section
-        className="container container--narrow"
-        style={{ padding: '70px var(--gutter) 10px' }}
-      >
-        <div style={{ textAlign: 'center', marginBottom: 38 }}>
-          <div className="eyebrow" style={{ marginBottom: 14 }}>
-            {faq.eyebrow}
-          </div>
-          <h2 className="display sectionTitle">{faq.title}</h2>
-        </div>
-
+      <section className="container container--narrow section--flush-top section">
+        <h2 className="sectionTitle" style={{ marginBottom: 28 }}>
+          {faq.title}
+        </h2>
         <FaqAccordion items={faq.items} />
-
-        <div
-          style={{ display: 'flex', justifyContent: 'center', marginTop: 26 }}
-        >
-          <Link
-            href={faq.link.href}
-            className="arrowLink arrowLink--accentHover"
-          >
+        <p style={{ marginTop: 22 }}>
+          <Link href={faq.link.href} className="textLink">
             {faq.link.label}
           </Link>
-        </div>
+        </p>
       </section>
 
       {/* ----------------------------------------------------------- cta */}
-      <section
-        className="container"
-        style={{ padding: '30px var(--gutter) 76px' }}
-      >
+      <section className="container section--flush-top section">
         <div className="ctaBand">
-          <div aria-hidden="true" className="ctaBand__blade" />
-          <div aria-hidden="true" className="ctaBand__stripe" />
           <div className="ctaBand__copy">
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 10,
-                marginBottom: 14,
-              }}
-            >
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  background: 'var(--accent)',
-                  borderRadius: '50%',
-                }}
-              />
-              <span className="badgePill__label">{cta.eyebrow}</span>
-            </div>
-            <Heading
-              value={cta.title}
-              as="h2"
-              className="display ctaBand__title"
-            />
+            <h2 className="ctaBand__title">{cta.title}</h2>
             <p className="ctaBand__body">{cta.body}</p>
           </div>
-          <div style={{ position: 'relative', zIndex: 1 }}>
+          <div className="ctaBand__action">
             <Link href={cta.action.href} className="btn btn--accent">
               {cta.action.label}
             </Link>

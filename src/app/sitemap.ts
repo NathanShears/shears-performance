@@ -16,14 +16,31 @@ const WEIGHTS: Record<string, { priority: number; changeFrequency: "monthly" | "
   [routes.contact]: { priority: 0.8, changeFrequency: "yearly" },
   [routes.about]: { priority: 0.7, changeFrequency: "yearly" },
   [routes.testimonials]: { priority: 0.6, changeFrequency: "monthly" },
+  [routes.local]: { priority: 0.8, changeFrequency: "monthly" },
+  [routes.anxiety]: { priority: 0.7, changeFrequency: "monthly" },
+  [routes.privacy]: { priority: 0.3, changeFrequency: "yearly" },
+};
+
+/**
+ * Date each page's content last changed, so the sitemap tells search engines
+ * which pages are genuinely new. Update a route's date when its content changes.
+ */
+const LAST_MODIFIED: Record<string, string> = {
+  [routes.home]: "2026-12-19",
+  [routes.how]: "2026-12-19",
+  [routes.who]: "2026-12-19",
+  [routes.about]: "2026-12-19",
+  [routes.testimonials]: "2026-12-19",
+  [routes.contact]: "2026-12-19",
+  [routes.local]: "2026-12-19",
+  [routes.anxiety]: "2026-12-19",
+  [routes.privacy]: "2026-12-19",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
   return Object.values(routes).map((path) => ({
     url: new URL(path, site.meta.url).toString(),
-    lastModified,
+    lastModified: new Date(LAST_MODIFIED[path] ?? "2026-12-19"),
     ...(WEIGHTS[path] ?? { priority: 0.5, changeFrequency: "monthly" as const }),
   }));
 }

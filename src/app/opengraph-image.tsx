@@ -9,7 +9,7 @@ import { site } from "@/content/site";
  * ImageResponse supports a Satori subset of CSS: flexbox only, and every
  * element with more than one child needs an explicit `display: flex`.
  */
-export const alt = `${site.meta.titleSuffix} — ${site.home.hero.eyebrow}`;
+export const alt = `${site.meta.name}: sport and performance psychology`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -79,7 +79,7 @@ export default function OpengraphImage() {
               textTransform: "uppercase",
             }}
           >
-            {site.meta.titleSuffix}
+            {site.meta.name}
           </div>
         </div>
 
@@ -95,7 +95,7 @@ export default function OpengraphImage() {
               maxWidth: 900,
             }}
           >
-            Train the mind behind the performance.
+            {site.home.hero.title}
           </div>
           <div
             style={{
@@ -107,7 +107,7 @@ export default function OpengraphImage() {
               maxWidth: 880,
             }}
           >
-            Sport &amp; performance psychology · Hampshire, UK &amp; online
+            Sport and performance psychology in Hampshire, and online
           </div>
         </div>
       </div>

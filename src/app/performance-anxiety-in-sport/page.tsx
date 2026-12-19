@@ -1,0 +1,99 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { FaqAccordion } from "@/components/faq-accordion";
+import { PageHero } from "@/components/page-hero";
+import {
+  BreadcrumbStructuredData,
+  FaqStructuredData,
+} from "@/components/structured-data";
+import { routes, site } from "@/content/site";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const metadata: Metadata = pageMetadata("anxiety");
+
+const { anxiety } = site;
+
+export default function PerformanceAnxietyPage() {
+  return (
+    <>
+      <BreadcrumbStructuredData
+        name="Performance anxiety in sport"
+        path={routes.anxiety}
+      />
+      <FaqStructuredData items={anxiety.faq.items} path={routes.anxiety} />
+      <PageHero {...anxiety.hero}>
+        <Link href={anxiety.book.action.href} className="btn btn--accent">
+          {anxiety.book.action.label}
+        </Link>
+      </PageHero>
+
+      <section className="container section">
+        <div className="duo">
+          <div>
+            <h2 className="sectionTitle" style={{ marginBottom: 16 }}>
+              {anxiety.feels.title}
+            </h2>
+            <p className="prose" style={{ marginBottom: 14 }}>
+              {anxiety.feels.body}
+            </p>
+            <ul className="points points--single">
+              {anxiety.feels.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="sectionTitle" style={{ marginBottom: 16 }}>
+              {anxiety.why.title}
+            </h2>
+            <p className="prose prose--lg">{anxiety.why.body}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="container section--flush-top section">
+        <div className="panel dark">
+          <h2 className="sectionTitle sectionTitle--wide" style={{ marginBottom: 12 }}>
+            {anxiety.help.title}
+          </h2>
+          <p style={{ marginBottom: 24 }}>{anxiety.help.body}</p>
+          <ul className="points">
+            {anxiety.help.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p style={{ marginTop: 24 }}>{anxiety.help.note}</p>
+        </div>
+      </section>
+
+      <section className="container section--flush-top section">
+        <div className="duo">
+          <div className="duo__item">
+            <h2 className="duo__title">{anxiety.other.title}</h2>
+            <p className="duo__body">{anxiety.other.body}</p>
+          </div>
+          <div className="duo__item">
+            <h2 className="duo__title">{anxiety.book.title}</h2>
+            <p className="duo__body">{anxiety.book.body}</p>
+            <p style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
+              <Link href={anxiety.book.action.href} className="btn btn--navy btn--sm">
+                {anxiety.book.action.label}
+              </Link>
+              <Link href={anxiety.book.secondary.href} className="textLink">
+                {anxiety.book.secondary.label}
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="container container--narrow section--flush-top section">
+        <h2 className="sectionTitle" style={{ marginBottom: 28 }}>
+          {anxiety.faq.title}
+        </h2>
+        <FaqAccordion items={anxiety.faq.items} />
+      </section>
+    </>
+  );
+}

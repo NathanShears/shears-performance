@@ -1,72 +1,41 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { PageHero } from "@/components/page-hero";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
 import { routes, site } from "@/content/site";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const metadata: Metadata = pageMetadata("testimonials");
 
 const { testimonials } = site;
-
-const TITLE = "Testimonials — What Clients Say";
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: testimonials.hero.intro,
-  alternates: { canonical: routes.testimonials },
-  openGraph: {
-    title: TITLE,
-    description: testimonials.hero.intro,
-    url: routes.testimonials,
-  },
-};
 
 export default function TestimonialsPage() {
   return (
     <>
-      <BreadcrumbStructuredData
-        name="Testimonials"
-        path={routes.testimonials}
-      />
+      <BreadcrumbStructuredData name="Reviews" path={routes.testimonials} />
       <PageHero {...testimonials.hero} />
 
-      <section className="container" style={{ padding: "26px var(--gutter) 8px" }}>
-        <div className="testimonialColumns">
+      <section className="container section">
+        <div className="reviews">
           {testimonials.items.map((item) => (
-            <figure key={item.name} className="testimonialCard">
-              <div aria-hidden="true" className="testimonialCard__art" />
-              <div style={{ position: "relative", zIndex: 1 }}>
-                <div className="display testimonialCard__mark" aria-hidden="true">
-                  &ldquo;
-                </div>
-                <blockquote className="testimonialCard__quote">{item.quote}</blockquote>
-                <figcaption className="testimonialCard__foot">
-                  <span className="display testimonialCard__avatar" aria-hidden="true">
-                    {item.name.charAt(0)}
-                  </span>
-                  <span>
-                    <span className="testimonialCard__name">{item.name}</span>
-                    <span className="testimonialCard__role">{item.role}</span>
-                  </span>
-                </figcaption>
-              </div>
+            <figure key={item.name} className="review">
+              <blockquote className="review__quote">{item.quote}</blockquote>
+              <figcaption className="review__who">
+                <span className="review__name">{item.name}</span>
+                {item.role}
+              </figcaption>
             </figure>
           ))}
         </div>
       </section>
 
-      <section
-        className="container"
-        style={{ maxWidth: 900, padding: "34px var(--gutter) 40px", textAlign: "center" }}
-      >
-        <h2 className="display closing__title" style={{ fontSize: 30 }}>
-          {testimonials.closing.title}
-        </h2>
-        <p className="closing__body" style={{ fontSize: 16.5, maxWidth: 470 }}>
-          {testimonials.closing.body}
-        </p>
+      <section className="container section--flush-top section closing">
+        <h2 className="closing__title">{testimonials.closing.title}</h2>
+        <p className="closing__body">{testimonials.closing.body}</p>
         <Link
           href={testimonials.closing.action.href}
-          className="btn btn--navy btn--sm"
+          className="btn btn--navy"
           target="_blank"
           rel="noopener noreferrer"
         >

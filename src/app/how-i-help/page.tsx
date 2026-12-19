@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { FaqAccordion } from "@/components/faq-accordion";
 import { PageHero } from "@/components/page-hero";
@@ -8,109 +8,138 @@ import {
   FaqStructuredData,
 } from "@/components/structured-data";
 import { routes, site } from "@/content/site";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const metadata: Metadata = pageMetadata("how");
 
 const { how } = site;
-
-const TITLE = "Sport Psychology Sessions, Workshops & Team Consulting";
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: how.hero.intro,
-  alternates: { canonical: routes.how },
-  openGraph: {
-    title: TITLE,
-    description: how.hero.intro,
-    url: routes.how,
-  },
-};
+const { pricing, services } = how;
 
 export default function HowIHelpPage() {
   return (
     <>
-      <BreadcrumbStructuredData name="How I help" path={routes.how} />
-      {/* The accordion below renders every one of these Q&As in the DOM, which
-          is what makes the page eligible for the FAQ rich result. */}
+      <BreadcrumbStructuredData name="Services and prices" path={routes.how} />
+      {/* The accordion renders every one of these Q&As in the DOM, which is
+          what makes the page eligible for the FAQ rich result. */}
       <FaqStructuredData items={how.faq.items} path={routes.how} />
       <PageHero {...how.hero} />
 
       {/* ------------------------------------------------------ services */}
-      <section className="container" style={{ padding: "20px var(--gutter)" }}>
-        <div className="grid grid--2">
-          {how.services.map((service) => {
-            // The design gives the "Something else?" card a dark treatment;
-            // it is the only service that carries its own call to action.
-            const isDark = "action" in service && Boolean(service.action);
-            return (
-              <article
-                key={service.number}
-                className={isDark ? "serviceCard serviceCard--dark" : "serviceCard"}
-              >
-                <div className="serviceCard__head">
-                  <span className="display serviceCard__number">{service.number}</span>
-                  <h2 className="display serviceCard__title">{service.title}</h2>
-                </div>
-                <p className="serviceCard__body">{service.body}</p>
-                {"action" in service && service.action && (
-                  <Link
-                    href={service.action.href}
-                    className="btn btn--accent btn--sm"
-                    style={{ alignSelf: "flex-start", marginTop: 18 }}
-                  >
-                    {service.action.label}
-                  </Link>
-                )}
-              </article>
-            );
-          })}
-        </div>
+      <section className="container section">
+        <h2 className="sectionTitle" style={{ marginBottom: 28 }}>
+          {services.title}
+        </h2>
+        <ul className="ruled">
+          {services.items.map((service) => (
+            <li key={service.title} className="ruled__row">
+              <h3 className="ruled__title">{service.title}</h3>
+              <p className="ruled__body">{service.body}</p>
+            </li>
+          ))}
+          <li className="ruled__row">
+            <h3 className="ruled__title">{services.other.title}</h3>
+            <div>
+              <p className="ruled__body" style={{ marginBottom: 14 }}>
+                {services.other.body}
+              </p>
+              <Link href={services.other.action.href} className="textLink">
+                {services.other.action.label}
+              </Link>
+            </div>
+          </li>
+        </ul>
       </section>
 
       {/* ------------------------------------------------------- pricing */}
-      <section className="container" style={{ padding: "70px var(--gutter) 20px" }}>
-        <div style={{ textAlign: "center", marginBottom: 40 }}>
-          <h2 className="display sectionTitle sectionTitle--lg">{how.pricing.title}</h2>
+      <section id="prices" className="container section--flush-top section">
+        <h2 className="sectionTitle" style={{ marginBottom: 18 }}>
+          {pricing.title}
+        </h2>
+        <p className="priceLead">{pricing.lead}</p>
+        <p className="subtle" style={{ margin: "10px 0 30px" }}>
+          {pricing.introNote}
+        </p>
+
+        <div className="priceFree">
+          <div className="priceFree__name">
+            <span>{pricing.discovery.name}</span>
+            <span className="priceFree__price">{pricing.discovery.price}</span>
+            <span className="priceFree__body">{pricing.discovery.body}</span>
+          </div>
+          <Link
+            href={pricing.discovery.action.href}
+            className="btn btn--accent btn--sm"
+          >
+            {pricing.discovery.action.label}
+          </Link>
         </div>
 
-        <div className="grid grid--3" style={{ alignItems: "stretch" }}>
-          {how.pricing.plans.map((plan) => (
-            <article
-              key={plan.name}
-              className={plan.featured ? "planCard planCard--featured" : "planCard"}
-            >
-              <div className="planCard__name">{plan.name}</div>
-              <div className="planCard__priceRow">
-                <span className="display planCard__price">{plan.price}</span>
-                {plan.unit && <span className="planCard__unit">{plan.unit}</span>}
-              </div>
-              <p className="planCard__body">{plan.body}</p>
-              {plan.note && <p className="planCard__note">{plan.note}</p>}
-              <Link
-                href={plan.action.href}
-                className={
-                  plan.featured
-                    ? "btn btn--accent btn--block btn--sm"
-                    : "btn btn--outline btn--block btn--sm"
-                }
-                style={{ marginTop: "auto" }}
-              >
-                {plan.action.label}
-              </Link>
-            </article>
+        <div className="priceCards">
+          <article className="priceCard">
+            <h3 className="priceCard__name">{pricing.single.name}</h3>
+            <div className="priceCard__priceRow">
+              <span className="priceCard__price">{pricing.single.price}</span>
+              <span className="priceCard__unit">{pricing.single.unit}</span>
+            </div>
+            <p className="priceCard__body">{pricing.single.body}</p>
+            <Link href={pricing.singleAction.href} className="btn btn--navy btn--sm">
+              {pricing.singleAction.label}
+            </Link>
+          </article>
+
+          <article className="priceCard priceCard--block dark">
+            <h3 className="priceCard__name">{pricing.block.name}</h3>
+            <div className="priceCard__priceRow">
+              <span className="priceCard__price">{pricing.block.price}</span>
+              <span className="priceCard__unit">{pricing.block.unit}</span>
+            </div>
+            <p className="priceCard__saving">{pricing.block.saving}</p>
+            <p className="priceCard__body">{pricing.block.body}</p>
+            <p className="priceCard__refund">{pricing.block.refund}</p>
+            <Link href={pricing.blockAction.href} className="btn btn--accent btn--sm">
+              {pricing.blockAction.label}
+            </Link>
+          </article>
+        </div>
+
+        <ul className="ledger">
+          {pricing.others.map((item) => (
+            <li key={item.name} className="ledger__row">
+              <h3 className="ledger__name">{item.name}</h3>
+              <p className="ledger__body">{item.body}</p>
+              <span className="ledger__price">{item.price}</span>
+            </li>
           ))}
+        </ul>
+
+        <p className="prose" style={{ marginTop: 28 }}>
+          {pricing.practicalities}
+        </p>
+      </section>
+
+      {/* ------------------------------------------- first session + terms */}
+      <section className="container section--flush-top section">
+        <div className="duo">
+          <div className="duo__item">
+            <h2 className="duo__title">{pricing.firstSession.title}</h2>
+            <p className="duo__body">{pricing.firstSession.body}</p>
+          </div>
+          <div className="duo__item">
+            <h2 className="duo__title">{pricing.terms.title}</h2>
+            <ul className="terms">
+              {pricing.terms.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       {/* ----------------------------------------------------------- faq */}
-      <section
-        className="container container--narrow"
-        style={{ padding: "70px var(--gutter) 40px" }}
-      >
-        <div style={{ textAlign: "center", marginBottom: 38 }}>
-          <div className="eyebrow" style={{ marginBottom: 14 }}>
-            {how.faq.eyebrow}
-          </div>
-          <h2 className="display sectionTitle">{how.faq.title}</h2>
-        </div>
+      <section className="container container--narrow section--flush-top section">
+        <h2 className="sectionTitle" style={{ marginBottom: 28 }}>
+          {how.faq.title}
+        </h2>
         <FaqAccordion items={how.faq.items} />
       </section>
     </>
