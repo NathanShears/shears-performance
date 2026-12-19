@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 
 import { routes, site } from "@/content/site";
-import { WhatsAppIcon } from "./icons";
+import { ArrowRightIcon, WhatsAppIcon } from "./icons";
 
 /** Hidden on the contact page, which already leads with a WhatsApp CTA. */
 export function WhatsAppFab() {
@@ -14,6 +14,7 @@ export function WhatsAppFab() {
     <div className="fab">
       <div className="fab__label">
         {site.whatsappFab.label}
+        <ArrowRightIcon />
       </div>
       <a
         href={site.contactDetails.whatsappUrl}

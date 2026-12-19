@@ -28,43 +28,43 @@ export default function LocalPage() {
         </Link>
       </PageHero>
 
-      <section className="container section">
-        <h2 className="sectionTitle" style={{ marginBottom: 28 }}>
+      <section className="container" style={{ padding: "50px var(--gutter) 20px" }}>
+        <h2 className="display sectionTitle" style={{ marginBottom: 28 }}>
           {local.where.title}
         </h2>
-        <ul className="ruled">
+        <div className="grid grid--2">
           {local.where.items.map((item) => (
-            <li key={item.title} className="ruled__row">
-              <h3 className="ruled__title">{item.title}</h3>
-              <p className="ruled__body">{item.body}</p>
-            </li>
+            <article key={item.title} className="serviceCard">
+              <h3 className="display serviceCard__title">{item.title}</h3>
+              <p className="serviceCard__body">{item.body}</p>
+            </article>
           ))}
-        </ul>
+        </div>
       </section>
 
-      <section className="container section--flush-top section">
-        <div className="duo">
-          <div className="duo__item">
-            <h2 className="duo__title">{local.who.title}</h2>
-            <p className="duo__body">{local.who.body}</p>
-            <Link href={local.who.link.href} className="textLink">
+      <section className="container" style={{ padding: "20px var(--gutter)" }}>
+        <div className="grid grid--2">
+          <div className="panel" style={{ padding: "34px 32px" }}>
+            <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{local.who.title}</h2>
+            <p className="serviceCard__body" style={{ marginBottom: 14 }}>{local.who.body}</p>
+            <Link href={local.who.link.href} className="arrowLink">
               {local.who.link.label}
             </Link>
           </div>
-          <div className="duo__item">
-            <h2 className="duo__title">{local.firstSession.title}</h2>
-            <p className="duo__body">{local.firstSession.body}</p>
+          <div className="panel" style={{ padding: "34px 32px" }}>
+            <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{local.firstSession.title}</h2>
+            <p className="serviceCard__body" style={{ marginBottom: 14 }}>{local.firstSession.body}</p>
           </div>
-          <div className="duo__item">
-            <h2 className="duo__title">{local.prices.title}</h2>
-            <p className="duo__body">{local.prices.body}</p>
-            <Link href={local.prices.link.href} className="textLink">
+          <div className="panel" style={{ padding: "34px 32px" }}>
+            <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{local.prices.title}</h2>
+            <p className="serviceCard__body" style={{ marginBottom: 14 }}>{local.prices.body}</p>
+            <Link href={local.prices.link.href} className="arrowLink">
               {local.prices.link.label}
             </Link>
           </div>
-          <div className="duo__item">
-            <h2 className="duo__title">{local.book.title}</h2>
-            <p className="duo__body">{local.book.body}</p>
+          <div className="panel" style={{ padding: "34px 32px" }}>
+            <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{local.book.title}</h2>
+            <p className="serviceCard__body" style={{ marginBottom: 14 }}>{local.book.body}</p>
             <Link href={local.book.action.href} className="btn btn--navy btn--sm">
               {local.book.action.label}
             </Link>
@@ -72,8 +72,8 @@ export default function LocalPage() {
         </div>
       </section>
 
-      <section className="container container--narrow section--flush-top section">
-        <h2 className="sectionTitle" style={{ marginBottom: 28 }}>
+      <section className="container container--narrow" style={{ padding: "40px var(--gutter)" }}>
+        <h2 className="display sectionTitle" style={{ marginBottom: 28 }}>
           {local.faq.title}
         </h2>
         <FaqAccordion items={local.faq.items} />

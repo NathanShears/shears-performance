@@ -14,9 +14,9 @@ export default function PrivacyPage() {
   return (
     <>
       <BreadcrumbStructuredData name="Privacy policy" path={routes.privacy} />
-      <PageHero title={privacy.hero.title} intro={privacy.hero.intro} />
+      <PageHero {...privacy.hero} />
 
-      <section className="container container--narrow section">
+      <section className="container container--narrow" style={{ padding: "50px var(--gutter)" }}>
         <div className="policy">
           <p className="subtle">
             <MarkedText text={privacy.updated} />

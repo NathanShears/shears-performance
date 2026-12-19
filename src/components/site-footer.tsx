@@ -24,7 +24,10 @@ export function SiteFooter() {
                 style={{ borderRadius: 10, objectFit: "cover" }}
               />
               <span style={{ lineHeight: 1.05 }}>
-                <span className="brand__top" style={{ color: "var(--cream)" }}>
+                <span
+                  className="brand__top"
+                  style={{ color: "var(--cream)" }}
+                >
                   {brand.nameTop}
                 </span>
                 <span

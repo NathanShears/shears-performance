@@ -25,121 +25,166 @@ export default function HowIHelpPage() {
       <PageHero {...how.hero} />
 
       {/* ------------------------------------------------------ services */}
-      <section className="container section">
-        <h2 className="sectionTitle" style={{ marginBottom: 28 }}>
-          {services.title}
-        </h2>
-        <ul className="ruled">
-          {services.items.map((service) => (
-            <li key={service.title} className="ruled__row">
-              <h3 className="ruled__title">{service.title}</h3>
-              <p className="ruled__body">{service.body}</p>
-            </li>
+      <section className="container" style={{ padding: "20px var(--gutter)" }}>
+        <div className="grid grid--2">
+          {services.items.map((service, index) => (
+            <article key={service.title} className="serviceCard">
+              <div className="serviceCard__head">
+                <span className="display serviceCard__number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h2 className="display serviceCard__title">{service.title}</h2>
+              </div>
+              <p className="serviceCard__body">{service.body}</p>
+            </article>
           ))}
-          <li className="ruled__row">
-            <h3 className="ruled__title">{services.other.title}</h3>
-            <div>
-              <p className="ruled__body" style={{ marginBottom: 14 }}>
-                {services.other.body}
-              </p>
-              <Link href={services.other.action.href} className="textLink">
-                {services.other.action.label}
-              </Link>
+          <article className="serviceCard serviceCard--dark">
+            <div className="serviceCard__head">
+              <span className="display serviceCard__number">04</span>
+              <h2 className="display serviceCard__title">{services.other.title}</h2>
             </div>
-          </li>
-        </ul>
+            <p className="serviceCard__body">{services.other.body}</p>
+            <Link
+              href={services.other.action.href}
+              className="btn btn--accent btn--sm"
+              style={{ alignSelf: "flex-start", marginTop: 18 }}
+            >
+              {services.other.action.label}
+            </Link>
+          </article>
+        </div>
       </section>
 
       {/* ------------------------------------------------------- pricing */}
-      <section id="prices" className="container section--flush-top section">
-        <h2 className="sectionTitle" style={{ marginBottom: 18 }}>
-          {pricing.title}
-        </h2>
-        <p className="priceLead">{pricing.lead}</p>
-        <p className="subtle" style={{ margin: "10px 0 30px" }}>
-          {pricing.introNote}
-        </p>
-
-        <div className="priceFree">
-          <div className="priceFree__name">
-            <span>{pricing.discovery.name}</span>
-            <span className="priceFree__price">{pricing.discovery.price}</span>
-            <span className="priceFree__body">{pricing.discovery.body}</span>
-          </div>
-          <Link
-            href={pricing.discovery.action.href}
-            className="btn btn--accent btn--sm"
-          >
-            {pricing.discovery.action.label}
-          </Link>
+      <section
+        id="prices"
+        className="container"
+        style={{ padding: "70px var(--gutter) 20px" }}
+      >
+        <div style={{ textAlign: "center", marginBottom: 40 }}>
+          <h2 className="display sectionTitle sectionTitle--lg">{pricing.title}</h2>
+          <p className="closing__body" style={{ margin: "14px auto 6px" }}>
+            {pricing.lead}
+          </p>
+          <p className="planCard__note" style={{ margin: 0 }}>
+            {pricing.introNote}
+          </p>
         </div>
 
-        <div className="priceCards">
-          <article className="priceCard">
-            <h3 className="priceCard__name">{pricing.single.name}</h3>
-            <div className="priceCard__priceRow">
-              <span className="priceCard__price">{pricing.single.price}</span>
-              <span className="priceCard__unit">{pricing.single.unit}</span>
+        <div className="grid grid--3" style={{ alignItems: "stretch" }}>
+          <article className="planCard">
+            <div className="planCard__name">{pricing.discovery.name}</div>
+            <div className="planCard__priceRow">
+              <span className="display planCard__price">{pricing.discovery.price}</span>
             </div>
-            <p className="priceCard__body">{pricing.single.body}</p>
-            <Link href={pricing.singleAction.href} className="btn btn--navy btn--sm">
+            <p className="planCard__body">{pricing.discovery.body}</p>
+            <Link
+              href={pricing.discovery.action.href}
+              className="btn btn--outline btn--block btn--sm"
+              style={{ marginTop: "auto" }}
+            >
+              {pricing.discovery.action.label}
+            </Link>
+          </article>
+
+          <article className="planCard">
+            <div className="planCard__name">{pricing.single.name}</div>
+            <div className="planCard__priceRow">
+              <span className="display planCard__price">{pricing.single.price}</span>
+              <span className="planCard__unit" style={{ color: "var(--muted)" }}>
+                {pricing.single.unit}
+              </span>
+            </div>
+            <p className="planCard__body">{pricing.single.body}</p>
+            <Link
+              href={pricing.singleAction.href}
+              className="btn btn--outline btn--block btn--sm"
+              style={{ marginTop: "auto" }}
+            >
               {pricing.singleAction.label}
             </Link>
           </article>
 
-          <article className="priceCard priceCard--block dark">
-            <h3 className="priceCard__name">{pricing.block.name}</h3>
-            <div className="priceCard__priceRow">
-              <span className="priceCard__price">{pricing.block.price}</span>
-              <span className="priceCard__unit">{pricing.block.unit}</span>
+          <article className="planCard planCard--featured">
+            <div className="planCard__name">{pricing.block.name}</div>
+            <div className="planCard__priceRow">
+              <span className="display planCard__price">{pricing.block.price}</span>
+              <span className="planCard__unit">{pricing.block.unit}</span>
             </div>
-            <p className="priceCard__saving">{pricing.block.saving}</p>
-            <p className="priceCard__body">{pricing.block.body}</p>
-            <p className="priceCard__refund">{pricing.block.refund}</p>
-            <Link href={pricing.blockAction.href} className="btn btn--accent btn--sm">
+            <p className="planCard__saving">{pricing.block.saving}</p>
+            <p className="planCard__body">{pricing.block.body}</p>
+            <p className="planCard__note" style={{ color: "var(--on-navy-muted)" }}>
+              {pricing.block.refund}
+            </p>
+            <Link
+              href={pricing.blockAction.href}
+              className="btn btn--accent btn--block btn--sm"
+              style={{ marginTop: "auto" }}
+            >
               {pricing.blockAction.label}
             </Link>
           </article>
         </div>
 
-        <ul className="ledger">
+        <div className="grid grid--2" style={{ marginTop: 18 }}>
           {pricing.others.map((item) => (
-            <li key={item.name} className="ledger__row">
-              <h3 className="ledger__name">{item.name}</h3>
-              <p className="ledger__body">{item.body}</p>
-              <span className="ledger__price">{item.price}</span>
-            </li>
+            <article key={item.name} className="planCard planCard--row">
+              <div>
+                <div className="planCard__name" style={{ marginBottom: 8 }}>
+                  {item.name}
+                </div>
+                <p className="planCard__body" style={{ margin: 0 }}>
+                  {item.body}
+                </p>
+              </div>
+              <span className="display planCard__priceSmall">{item.price}</span>
+            </article>
           ))}
-        </ul>
+        </div>
 
-        <p className="prose" style={{ marginTop: 28 }}>
+        <p className="closing__body" style={{ margin: "28px auto 0", textAlign: "center" }}>
           {pricing.practicalities}
         </p>
       </section>
 
       {/* ------------------------------------------- first session + terms */}
-      <section className="container section--flush-top section">
-        <div className="duo">
-          <div className="duo__item">
-            <h2 className="duo__title">{pricing.firstSession.title}</h2>
-            <p className="duo__body">{pricing.firstSession.body}</p>
+      <section className="container" style={{ padding: "50px var(--gutter) 20px" }}>
+        <div className="grid grid--2" style={{ alignItems: "stretch" }}>
+          <div className="teaserCard">
+            <h2 className="display teaserCard__title">{pricing.firstSession.title}</h2>
+            <p className="teaserCard__body" style={{ marginBottom: 0 }}>
+              {pricing.firstSession.body}
+            </p>
           </div>
-          <div className="duo__item">
-            <h2 className="duo__title">{pricing.terms.title}</h2>
-            <ul className="terms">
+          <div className="panel" style={{ padding: "40px 36px" }}>
+            <h2 className="display panel__title" style={{ fontSize: 26, marginBottom: 14 }}>
+              {pricing.terms.title}
+            </h2>
+            <div>
               {pricing.terms.items.map((item) => (
-                <li key={item}>{item}</li>
+                <div key={item} className="ruledItem">
+                  <span aria-hidden="true" className="ruledItem__marker" />
+                  <span className="ruledItem__label" style={{ fontSize: 15 }}>
+                    {item}
+                  </span>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ----------------------------------------------------------- faq */}
-      <section className="container container--narrow section--flush-top section">
-        <h2 className="sectionTitle" style={{ marginBottom: 28 }}>
-          {how.faq.title}
-        </h2>
+      <section
+        className="container container--narrow"
+        style={{ padding: "70px var(--gutter) 40px" }}
+      >
+        <div style={{ textAlign: "center", marginBottom: 38 }}>
+          <div className="eyebrow" style={{ marginBottom: 14 }}>
+            {how.faq.eyebrow}
+          </div>
+          <h2 className="display sectionTitle">{how.faq.title}</h2>
+        </div>
         <FaqAccordion items={how.faq.items} />
       </section>
     </>

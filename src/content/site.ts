@@ -16,7 +16,18 @@ export type IconName =
   | 'mail'
   | 'pin';
 
+/** A headline split so one run of words can be tinted with the accent colour. */
+export type SplitHeading = {
+  lead: string;
+  highlight?: string;
+  trail?: string;
+  /** Break the line before the highlight. */
+  breakBefore?: boolean;
+};
+
 export type Cta = { label: string; href: string };
+
+export type IconCard = { icon: IconName; title: string; body: string };
 
 export type FaqItem = { question: string; answer: string };
 
@@ -193,7 +204,7 @@ export const site = {
       { label: 'About', href: routes.about },
       { label: 'Reviews', href: routes.testimonials },
     ] as Cta[],
-    action: { label: 'Book a free call', href: routes.contact } satisfies Cta,
+    action: { label: 'Contact Me', href: routes.contact } satisfies Cta,
     menuLabel: 'Menu',
     closeLabel: 'Close menu',
   },
@@ -206,23 +217,32 @@ export const site = {
 
   /** Persistent floating WhatsApp button (hidden on the contact page). */
   whatsappFab: {
-    label: 'Message me',
-    ariaLabel: 'Message me on WhatsApp',
+    label: 'Chat with me',
+    ariaLabel: 'Chat with me on WhatsApp',
   },
 
   home: {
     hero: {
-      title: 'Train the mind behind the performance.',
+      eyebrow: 'Sport & Performance Psychology',
+      title: {
+        lead: 'Train the mind behind the ',
+        highlight: 'performance',
+        trail: '.',
+      } satisfies SplitHeading,
       lead: "You don't need to be struggling to work on the mental side of performance.",
       intro:
         'Sport and performance psychology for athletes, teams and performers. In person in Andover and Portsmouth, or online from anywhere.',
       primaryCta: { label: 'Book a free discovery call', href: routes.contact },
       secondaryCta: { label: 'See services and prices', href: routes.how },
-      image: {
-        src: '/nathan-hero.jpeg',
-        alt: 'Portrait of Nathan Shears, Sport Psychologist in Training',
-      },
-      caption: 'Nathan Shears, Sport Psychologist in Training',
+      stats: [
+        { value: '1:1', label: 'Andover and Portsmouth', accent: true },
+        {
+          value: 'Online',
+          label: 'Sessions from anywhere',
+          accent: false,
+        },
+        { value: '£0', label: 'Discovery call', accent: false },
+      ],
       quotesLabel: 'From earlier voluntary work',
       quotes: [
         {
@@ -236,50 +256,77 @@ export const site = {
           role: 'ADC darts player',
         },
       ],
-      quotesLink: { label: 'Read more reviews', href: routes.testimonials },
+      quotesLink: { label: 'Read more reviews →', href: routes.testimonials },
+      image: {
+        src: '/nathan-hero.jpeg',
+        alt: 'Portrait of Nathan Shears, Sport Psychologist in Training',
+      },
+      badge: "Hey, I'm Nathan 👋",
     },
 
+    marquee: [
+      'Focus',
+      'Confidence',
+      'Composure',
+      'Resilience',
+      'Motivation',
+      'Flow State',
+      'Pressure',
+      'Mindset',
+      'Discipline',
+      'Self-Belief',
+    ],
+
     whoPreview: {
+      eyebrow: 'Who I help',
       title:
-        'Support for anyone whose success depends on performing when it matters most.',
-      link: { label: 'Who I help', href: routes.who },
+        'Support for anyone whose success depends on performing at a high level when it matters most.',
+      link: { label: 'Explore who I help →', href: routes.who },
       cards: [
         {
+          icon: 'athletes',
           title: 'Athletes',
           body: 'From grassroots to elite, across every sport and level.',
         },
         {
-          title: 'Teams and clubs',
+          icon: 'teams',
+          title: 'Teams & Clubs',
           body: 'Building the culture and mindset that wins together.',
         },
         {
+          icon: 'coaches',
           title: 'Coaches',
           body: 'Tools to lead, motivate and get the best from athletes.',
         },
         {
-          title: 'Esports players',
+          icon: 'esports',
+          title: 'Esports',
           body: 'The mental edge for high-stakes competitive play.',
         },
-      ],
+      ] satisfies IconCard[],
     },
 
     howPreview: {
-      title: 'Flexible, and built around you.',
+      eyebrow: 'How I help',
+      title: 'Flexible, integrated, and built around you.',
       items: [
         {
+          number: '01',
           title: 'Individual sessions',
-          body: 'Personalised one-to-one support, in person in Andover or Portsmouth or online.',
+          body: 'Personalised 1:1 support, in person in Andover or Portsmouth or online.',
         },
         {
+          number: '02',
           title: 'Workshops',
           body: 'Group sessions tailored to your needs, delivered online or in person.',
         },
         {
-          title: 'Team and organisation consulting',
-          body: 'Creating the mental edge teams need to perform consistently.',
+          number: '03',
+          title: 'Team & Organisational Consulting',
+          body: 'Creating the mental edge teams need to consistently perform.',
         },
       ],
-      cta: { label: 'See services and prices', href: routes.how },
+      cta: { label: 'See services & prices', href: routes.how },
       image: {
         src: '/nathan-with-client.webp',
         alt: 'Nathan talking with a young athlete on a playing field during a session',
@@ -287,80 +334,99 @@ export const site = {
     },
 
     aboutPreview: {
+      eyebrow: 'About me',
       title: 'A lifelong sportsman, fascinated by the mind.',
       body: "I'm a Sport Psychologist in Training, working under the direct supervision of a fully qualified and registered supervisor. My background is in football, racket sports and esports.",
-      link: { label: 'Read my story', href: routes.about },
+      link: { label: 'Read my story →', href: routes.about },
     },
 
-    local: {
+    localPreview: {
+      eyebrow: 'Where',
       title: 'Sessions in Andover and Portsmouth, or online.',
-      body: 'In person in Andover and Portsmouth, or online from anywhere in the world.',
-      link: { label: 'Where sessions happen', href: routes.local },
+      body: 'Meet in person in Andover or Portsmouth, or join by video call from anywhere in the world.',
+      link: { label: 'Where sessions happen →', href: routes.local },
     },
 
     faq: {
+      eyebrow: 'Questions?',
       title: 'Frequently asked questions',
       items: [faq.vsTherapy, faq.rightForMe, faq.getStarted],
-      link: { label: 'More questions and prices', href: routes.how },
+      link: { label: 'More questions and prices →', href: routes.how },
     },
 
     cta: {
-      title: 'Ready to find your mental edge?',
+      eyebrow: 'Get Started',
+      title: {
+        lead: 'Ready to find your ',
+        highlight: 'mental edge?',
+      } satisfies SplitHeading,
       body: 'Book a free 30-minute discovery call. No commitment, just a conversation.',
-      action: { label: 'Book your free call', href: routes.contact },
+      action: { label: 'Book your free call →', href: routes.contact },
     },
   },
 
   who: {
     hero: {
-      title: 'Whoever you are, if success depends on you performing, I can help.',
+      eyebrow: 'Who I help',
+      title: {
+        lead: 'Whoever you are, if success depends on you ',
+        highlight: 'performing',
+        trail: ', I can help.',
+      } satisfies SplitHeading,
       intro:
         "My work isn't only for elite athletes. It's for anyone who wants to think more clearly, feel more confident, and get the most out of themselves when it matters.",
     },
 
     cards: [
       {
+        icon: 'athletes',
         title: 'Athletes of all levels',
         body: 'Grassroots to professional, across every sport. If you compete, you can benefit.',
       },
       {
-        title: 'Teams and clubs',
+        icon: 'teams',
+        title: 'Teams & Clubs',
         body: 'Building cohesion, culture and a shared mindset that helps a group perform consistently together.',
       },
       {
+        icon: 'coaches',
         title: 'Coaches',
         body: 'Practical psychology to lead, motivate and get the best out of the athletes you work with.',
       },
       {
+        icon: 'professionals',
         title: 'Professionals',
         body: 'Helping professionals and executives perform at their best in demanding careers.',
       },
       {
+        icon: 'esports',
         title: 'Esports players',
         body: 'Amateur to professional, whatever your esport, take your game to the next level.',
       },
       {
-        title: 'Anyone who performs',
+        icon: 'other',
+        title: 'Other',
         body: 'Anyone who operates in a performance-driven context, whatever the arena.',
       },
-    ],
+    ] satisfies IconCard[],
 
     challenges: {
-      title: 'Common challenges we could work on together',
-      note: 'These are examples. If yours is not on the list, ask.',
+      eyebrow: 'Common challenges I support',
+      title:
+        'The things that get in the way. Examples of what we could work on together.',
       items: [
         'Performing under pressure',
-        'Confidence and self-belief',
-        'Focus and concentration',
-        'Motivation and consistency',
-        'Managing anxiety and nerves',
-        'Injury and return to play',
-        'Transitions and setbacks',
-        'Burnout and wellbeing',
+        'Confidence & self-belief',
+        'Focus & concentration',
+        'Motivation & consistency',
+        'Managing anxiety & nerves',
+        'Injury & return to play',
+        'Transitions & setbacks',
+        'Burnout & wellbeing',
         'Getting the most from your mind',
       ],
       anxietyLink: {
-        label: 'Read about performance anxiety in sport',
+        label: 'Read about performance anxiety in sport →',
         href: routes.anxiety,
       },
     },
@@ -374,7 +440,11 @@ export const site = {
 
   how: {
     hero: {
-      title: 'One approach, many forms, always tailored to you.',
+      eyebrow: 'How I can help',
+      title: {
+        lead: 'One approach, many forms, always ',
+        highlight: 'tailored to you.',
+      } satisfies SplitHeading,
       intro:
         "My approach is integrated and flexible. I work collaboratively, so the work is shaped around your needs, your preferences, and what's actually working for you.",
     },
@@ -459,6 +529,7 @@ export const site = {
     },
 
     faq: {
+      eyebrow: 'Questions?',
       title: 'Frequently asked questions',
       items: [
         faq.sessionCount,
@@ -473,7 +544,8 @@ export const site = {
 
   about: {
     hero: {
-      title: 'Nathan Shears',
+      eyebrow: 'About me',
+      title: { lead: 'Nathan ', highlight: 'Shears' } satisfies SplitHeading,
       intro:
         'Sport Psychologist in Training, helping athletes, teams and performers use the mental side of their game.',
     },
@@ -517,7 +589,11 @@ export const site = {
 
   testimonials: {
     hero: {
-      title: "In the words of people I've worked with.",
+      eyebrow: 'Reviews',
+      title: {
+        lead: "In the words of the people I've ",
+        highlight: 'worked with.',
+      } satisfies SplitHeading,
       intro: "Here's what people said after working with me.",
       note: 'These reviews come from my earlier voluntary work.',
     },
@@ -541,14 +617,15 @@ export const site = {
 
   contact: {
     hero: {
-      title: 'Ready to get started?',
+      eyebrow: 'Get Started',
+      title: { lead: 'Ready to ', highlight: 'get started?' } satisfies SplitHeading,
       intro:
         "Send me a message and I'll reply to arrange a free 30-minute call, or message me on WhatsApp.",
       whatsappCta: 'Message me on WhatsApp',
     },
 
     details: {
-      title: 'Get in touch',
+      eyebrow: 'Get in touch',
       items: [
         { icon: 'mail', label: 'Email', valueKey: 'email' },
         { icon: 'pin', label: 'Where', valueKey: 'location' },
@@ -591,7 +668,11 @@ export const site = {
 
   local: {
     hero: {
-      title: 'Sport psychology in Andover and Portsmouth',
+      eyebrow: 'Where I work',
+      title: {
+        lead: 'Sport psychology in ',
+        highlight: 'Andover and Portsmouth',
+      } satisfies SplitHeading,
       intro:
         'One-to-one sessions in person in Andover and Portsmouth, and online from anywhere. For athletes, coaches, performers and anyone whose results depend on how they handle pressure.',
     },
@@ -648,7 +729,11 @@ export const site = {
 
   anxiety: {
     hero: {
-      title: 'Performance anxiety in sport',
+      eyebrow: 'Performance anxiety',
+      title: {
+        lead: 'Performance anxiety ',
+        highlight: 'in sport',
+      } satisfies SplitHeading,
       intro:
         'Nerves before competing are normal. When they start to get in the way of how you perform, there are practical skills that can help.',
     },
@@ -707,7 +792,8 @@ export const site = {
 
   privacy: {
     hero: {
-      title: 'Privacy policy',
+      eyebrow: 'Privacy',
+      title: { lead: 'Privacy ', highlight: 'policy' } satisfies SplitHeading,
       intro:
         'How your personal information is handled when you use this website, contact me, or work with me.',
     },

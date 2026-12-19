@@ -35,7 +35,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="nav" aria-label="Main">
+        <nav className="nav">
           {nav.links.map((link) => (
             <Link
               key={link.href}
@@ -48,11 +48,9 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link
-          href={nav.action.href}
-          className="btn btn--navy btn--sm header__cta"
-        >
+        <Link href={nav.action.href} className="header__cta">
           {nav.action.label}
+          <span className="header__ctaDot" />
         </Link>
 
         <button
@@ -83,7 +81,7 @@ export function SiteHeader() {
           ))}
           <Link
             href={nav.action.href}
-            className="btn btn--accent btn--sm"
+            className="btn btn--navy btn--sm"
             style={{ marginTop: 12 }}
             onClick={() => setOpen(false)}
           >

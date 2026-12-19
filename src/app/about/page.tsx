@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 
 import { PageHero } from "@/components/page-hero";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
 import { routes, site } from "@/content/site";
 import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = pageMetadata("about");
-
 const { about } = site;
+
+export const metadata: Metadata = pageMetadata("about");
 
 export default function AboutPage() {
   return (
@@ -17,52 +17,64 @@ export default function AboutPage() {
       <BreadcrumbStructuredData name="About" path={routes.about} />
       <PageHero {...about.hero} />
 
-      <section className="container section">
-        <div className="aboutGrid">
-          <div className="aboutGrid__media">
-            <Image
-              src={about.portrait.src}
-              alt={about.portrait.alt}
-              width={1200}
-              height={1600}
-              sizes="(max-width: 900px) 92vw, 440px"
-              className="aboutGrid__photo"
-            />
+      <section className="container aboutGrid">
+        <div className="aboutGrid__media">
+          <div aria-hidden="true" className="aboutGrid__mediaShadow" />
+          <Image
+            src={about.portrait.src}
+            alt={about.portrait.alt}
+            width={1200}
+            height={1160}
+            className="aboutGrid__portrait"
+          />
+        </div>
+
+        <div>
+          <div className="aboutGrid__prose">
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph} style={{ margin: 0 }}>
+                {paragraph}
+              </p>
+            ))}
           </div>
 
-          <div>
-            <div className="prose prose--lg">
-              {about.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+          <div className="aboutGrid__how">
+            <h2 className="display aboutGrid__howTitle">{about.howIWork.title}</h2>
+            <div className="aboutGrid__prose">
+              {about.howIWork.paragraphs.map((paragraph) => (
+                <p key={paragraph} style={{ margin: 0 }}>
+                  {paragraph}
+                </p>
               ))}
             </div>
+          </div>
 
-            <div className="aboutBlock">
-              <h2 className="aboutBlock__title">{about.howIWork.title}</h2>
-              <div className="prose">
-                {about.howIWork.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
+          <div className="panel aboutGrid__quals">
+            <div
+              className="eyebrow eyebrow--onNavy"
+              style={{ letterSpacing: "0.18em", marginBottom: 22 }}
+            >
+              {about.qualifications.title}
             </div>
+            <div className="qualGrid">
+              {about.qualifications.items.map((item) => (
+                <div key={item} className="ruledItem">
+                  <span aria-hidden="true" className="ruledItem__marker" />
+                  <span className="ruledItem__label" style={{ fontSize: 15.5 }}>
+                    {item}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-            <div className="aboutBlock">
-              <h2 className="aboutBlock__title">{about.qualifications.title}</h2>
-              <ul className="points points--single">
-                {about.qualifications.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="aboutGrid__actions">
-              <Link href={about.actions.primary.href} className="btn btn--navy">
-                {about.actions.primary.label}
-              </Link>
-              <Link href={about.actions.secondary.href} className="btn btn--outline">
-                {about.actions.secondary.label}
-              </Link>
-            </div>
+          <div className="aboutGrid__actions">
+            <Link href={about.actions.primary.href} className="btn btn--navy btn--sm">
+              {about.actions.primary.label}
+            </Link>
+            <Link href={about.actions.secondary.href} className="btn btn--outline btn--sm">
+              {about.actions.secondary.label}
+            </Link>
           </div>
         </div>
       </section>

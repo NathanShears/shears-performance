@@ -1,27 +1,41 @@
 import type { ReactNode } from "react";
 
+import type { SplitHeading } from "@/content/site";
+import { Heading } from "./heading";
+
 /**
- * The navy banner shared by every interior page. The two amber bands on the
- * right are drawn in CSS (`.pageHero::before/::after`) and echo the logo.
+ * The navy banner with the drifting orange blade, shared by every interior
+ * page. Content comes from `site.<page>.hero` in the copy config.
  */
 export function PageHero({
+  eyebrow,
   title,
   intro,
   note,
   children,
 }: {
-  title: string;
+  eyebrow: string;
+  title: SplitHeading;
   intro: string;
   note?: string;
   children?: ReactNode;
 }) {
   return (
-    <section className="pageHero dark">
-      <div className="container pageHero__inner">
-        <h1 className="pageHero__title">{title}</h1>
-        <p className="pageHero__intro">{intro}</p>
-        {note && <p className="pageHero__note">{note}</p>}
-        {children && <div className="pageHero__extra">{children}</div>}
+    <section className="heroBand">
+      <div aria-hidden="true" className="heroBand__art">
+        <div className="heroBand__blade" />
+        <div className="heroBand__stripe" />
+        <div className="heroBand__wash" />
+      </div>
+      <div className="container heroBand__inner">
+        <div className="badgePill">
+          <span className="badgePill__dot" />
+          <span className="badgePill__label">{eyebrow}</span>
+        </div>
+        <Heading value={title} className="display heroBand__title" />
+        <p className="heroBand__intro">{intro}</p>
+        {note && <p className="heroBand__note">{note}</p>}
+        {children}
       </div>
     </section>
   );

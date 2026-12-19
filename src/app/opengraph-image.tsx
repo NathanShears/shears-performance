@@ -95,7 +95,7 @@ export default function OpengraphImage() {
               maxWidth: 900,
             }}
           >
-            {site.home.hero.title}
+            Train the mind behind the performance.
           </div>
           <div
             style={{

@@ -14,16 +14,34 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="formDone" role="status">
-        <div aria-hidden="true" className="formDone__tick">
+      <div style={{ textAlign: 'center', padding: '30px 10px' }}>
+        <div
+          aria-hidden="true"
+          style={{
+            width: 66,
+            height: 66,
+            borderRadius: '50%',
+            background: 'var(--accent)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            margin: '0 auto 22px',
+            fontSize: 30,
+          }}
+        >
           ✓
         </div>
-        <h2 className="formCard__title" style={{ marginBottom: 12 }}>
+        <h2
+          className="display"
+          style={{ fontWeight: 700, fontSize: 26, margin: '0 0 12px' }}
+        >
           {form.success.title}
         </h2>
         <p
           style={{
-            color: 'var(--ink-soft)',
+            fontSize: 16,
+            color: 'var(--muted)',
+            lineHeight: 1.6,
             margin: '0 auto 26px',
             maxWidth: 340,
           }}
@@ -75,7 +93,12 @@ export function ContactForm() {
         }
       }}
     >
-      <h2 className="formCard__title">{form.title}</h2>
+      <h2
+        className="display"
+        style={{ fontWeight: 700, fontSize: 26, margin: '0 0 26px' }}
+      >
+        {form.title}
+      </h2>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         <label className="field">
           <span className="field__label">{form.name.label}</span>
@@ -83,7 +106,6 @@ export function ContactForm() {
             className="field__input"
             type="text"
             name="name"
-            autoComplete="name"
             required
             placeholder={form.name.placeholder}
           />
@@ -95,7 +117,6 @@ export function ContactForm() {
             className="field__input"
             type="email"
             name="email"
-            autoComplete="email"
             required
             placeholder={form.email.placeholder}
           />
@@ -126,22 +147,25 @@ export function ContactForm() {
         </label>
 
         {error && (
-          <p className="formCard__error" role="alert">
-            {error}
-          </p>
+          <p style={{ color: '#c0392b', fontSize: 14, margin: 0 }}>{error}</p>
         )}
 
         <button
           type="submit"
           className="btn btn--navy btn--block"
+          style={{ marginTop: 6, opacity: submitting ? 0.7 : 1 }}
           disabled={submitting}
         >
           {submitting ? 'Sending…' : form.submit}
+          <span className="header__ctaDot" />
         </button>
 
-        <p className="formCard__note">
+        <p style={{ fontSize: 13.5, color: 'var(--muted)', margin: 0 }}>
           {form.privacy.before}
-          <Link href={form.privacy.link.href} className="textLink">
+          <Link
+            href={form.privacy.link.href}
+            style={{ textDecoration: 'underline', color: 'var(--navy)' }}
+          >
             {form.privacy.link.label}
           </Link>
           {form.privacy.after}

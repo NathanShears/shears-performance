@@ -28,8 +28,8 @@ export default function PerformanceAnxietyPage() {
         </Link>
       </PageHero>
 
-      <section className="container section">
-        <div className="duo">
+      <section className="container" style={{ padding: "50px var(--gutter) 20px" }}>
+        <div className="grid grid--2">
           <div>
             <h2 className="sectionTitle" style={{ marginBottom: 16 }}>
               {anxiety.feels.title}
@@ -52,7 +52,7 @@ export default function PerformanceAnxietyPage() {
         </div>
       </section>
 
-      <section className="container section--flush-top section">
+      <section className="container" style={{ padding: "20px var(--gutter)" }}>
         <div className="panel dark">
           <h2 className="sectionTitle sectionTitle--wide" style={{ marginBottom: 12 }}>
             {anxiety.help.title}
@@ -67,20 +67,20 @@ export default function PerformanceAnxietyPage() {
         </div>
       </section>
 
-      <section className="container section--flush-top section">
-        <div className="duo">
-          <div className="duo__item">
-            <h2 className="duo__title">{anxiety.other.title}</h2>
-            <p className="duo__body">{anxiety.other.body}</p>
+      <section className="container" style={{ padding: "20px var(--gutter)" }}>
+        <div className="grid grid--2">
+          <div className="panel" style={{ padding: "34px 32px" }}>
+            <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{anxiety.other.title}</h2>
+            <p className="serviceCard__body" style={{ marginBottom: 14 }}>{anxiety.other.body}</p>
           </div>
-          <div className="duo__item">
-            <h2 className="duo__title">{anxiety.book.title}</h2>
-            <p className="duo__body">{anxiety.book.body}</p>
+          <div className="panel" style={{ padding: "34px 32px" }}>
+            <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{anxiety.book.title}</h2>
+            <p className="serviceCard__body" style={{ marginBottom: 14 }}>{anxiety.book.body}</p>
             <p style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
               <Link href={anxiety.book.action.href} className="btn btn--navy btn--sm">
                 {anxiety.book.action.label}
               </Link>
-              <Link href={anxiety.book.secondary.href} className="textLink">
+              <Link href={anxiety.book.secondary.href} className="arrowLink">
                 {anxiety.book.secondary.label}
               </Link>
             </p>
@@ -88,8 +88,8 @@ export default function PerformanceAnxietyPage() {
         </div>
       </section>
 
-      <section className="container container--narrow section--flush-top section">
-        <h2 className="sectionTitle" style={{ marginBottom: 28 }}>
+      <section className="container container--narrow" style={{ padding: "40px var(--gutter)" }}>
+        <h2 className="display sectionTitle" style={{ marginBottom: 28 }}>
           {anxiety.faq.title}
         </h2>
         <FaqAccordion items={anxiety.faq.items} />
