@@ -469,12 +469,22 @@ export const site = {
         price: 'Free',
         body: "A relaxed chat about what you're aiming for and how I could help. No commitment.",
         action: { label: 'Book your free call', href: routes.contact },
+        features: [
+          '30 minutes, free',
+          'Talk through what you are aiming for',
+          'See whether it feels right',
+        ],
       },
       single: {
         name: 'Single session',
         price: `£${prices.single}`,
         unit: 'per session',
         body: 'One-to-one work on the mental skills that matter to you, at your own pace. A good place to start.',
+        features: [
+          'One-to-one session',
+          'In person in Andover or Portsmouth, or online',
+          'Shaped around your goals',
+        ],
       },
       block: {
         name: 'Block of four sessions',
@@ -484,6 +494,12 @@ export const site = {
           prices.single * 4 - prices.block
         } less than four singles.`,
         body: 'Best value if you already know you want ongoing support.',
+        features: [
+          'Four one-to-one sessions',
+          'In person in Andover or Portsmouth, or online',
+          'Can be paused for injury, illness or deselection',
+          'Expires one year after purchase',
+        ],
         refund: `If you stop early, you pay £${prices.single} for each session you've used and the rest is refunded.`,
       },
       singleAction: { label: 'Book a session', href: routes.contact },

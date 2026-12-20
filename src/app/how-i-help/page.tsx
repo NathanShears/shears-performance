@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { FaqAccordion } from "@/components/faq-accordion";
 import { PageHero } from "@/components/page-hero";
+import { PricingCards } from "@/components/pricing-cards";
 import {
   BreadcrumbStructuredData,
   FaqStructuredData,
@@ -27,12 +28,9 @@ export default function HowIHelpPage() {
       {/* ------------------------------------------------------ services */}
       <section className="container" style={{ padding: "20px var(--gutter)" }}>
         <div className="grid grid--2">
-          {services.items.map((service, index) => (
+          {services.items.map((service) => (
             <article key={service.title} className="serviceCard">
               <div className="serviceCard__head">
-                <span className="display serviceCard__number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <h2 className="display serviceCard__title">{service.title}</h2>
               </div>
               <p className="serviceCard__body">{service.body}</p>
@@ -40,7 +38,6 @@ export default function HowIHelpPage() {
           ))}
           <article className="serviceCard serviceCard--dark">
             <div className="serviceCard__head">
-              <span className="display serviceCard__number">04</span>
               <h2 className="display serviceCard__title">{services.other.title}</h2>
             </div>
             <p className="serviceCard__body">{services.other.body}</p>
@@ -71,60 +68,7 @@ export default function HowIHelpPage() {
           </p>
         </div>
 
-        <div className="grid grid--3" style={{ alignItems: "stretch" }}>
-          <article className="planCard">
-            <div className="planCard__name">{pricing.discovery.name}</div>
-            <div className="planCard__priceRow">
-              <span className="display planCard__price">{pricing.discovery.price}</span>
-            </div>
-            <p className="planCard__body">{pricing.discovery.body}</p>
-            <Link
-              href={pricing.discovery.action.href}
-              className="btn btn--outline btn--block btn--sm"
-              style={{ marginTop: "auto" }}
-            >
-              {pricing.discovery.action.label}
-            </Link>
-          </article>
-
-          <article className="planCard">
-            <div className="planCard__name">{pricing.single.name}</div>
-            <div className="planCard__priceRow">
-              <span className="display planCard__price">{pricing.single.price}</span>
-              <span className="planCard__unit" style={{ color: "var(--muted)" }}>
-                {pricing.single.unit}
-              </span>
-            </div>
-            <p className="planCard__body">{pricing.single.body}</p>
-            <Link
-              href={pricing.singleAction.href}
-              className="btn btn--outline btn--block btn--sm"
-              style={{ marginTop: "auto" }}
-            >
-              {pricing.singleAction.label}
-            </Link>
-          </article>
-
-          <article className="planCard planCard--featured">
-            <div className="planCard__name">{pricing.block.name}</div>
-            <div className="planCard__priceRow">
-              <span className="display planCard__price">{pricing.block.price}</span>
-              <span className="planCard__unit">{pricing.block.unit}</span>
-            </div>
-            <p className="planCard__saving">{pricing.block.saving}</p>
-            <p className="planCard__body">{pricing.block.body}</p>
-            <p className="planCard__note" style={{ color: "var(--on-navy-muted)" }}>
-              {pricing.block.refund}
-            </p>
-            <Link
-              href={pricing.blockAction.href}
-              className="btn btn--accent btn--block btn--sm"
-              style={{ marginTop: "auto" }}
-            >
-              {pricing.blockAction.label}
-            </Link>
-          </article>
-        </div>
+        <PricingCards pricing={pricing} />
 
         <div className="grid grid--2" style={{ marginTop: 18 }}>
           {pricing.others.map((item) => (

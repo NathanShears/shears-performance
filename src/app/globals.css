@@ -2608,7 +2608,7 @@ mark.todo {
 .heroBand .btn--accent,
 .ctaBand .btn--accent,
 .howSplit .btn--accent,
-.planCard--featured .btn--accent {
+.tier--featured .btn--accent {
   --fill: var(--cream);
   --fill-text: var(--navy-dark);
 }
@@ -2736,5 +2736,112 @@ mark.todo {
   .homeHero__blade,
   .homeHero__stripe {
     opacity: 0.2;
+  }
+}
+
+/* Session prices */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.tier {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 26px 26px;
+  background: var(--cream-card);
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  text-align: center;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.tier:hover,
+.tier:focus-within {
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.tier--featured {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--cream);
+}
+.tier__name {
+  align-self: center;
+  margin: 0 0 18px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--cream);
+  font-size: 14px;
+}
+.tier--featured .tier__name {
+  background: var(--accent);
+  color: var(--navy-dark);
+}
+.tier__price {
+  margin: 0 0 10px;
+}
+.tier__price span {
+  font-size: 48px;
+  font-weight: 700;
+}
+.tier__price small {
+  margin-left: 6px;
+  font-size: 15px;
+}
+.tier__body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.tier__list {
+  list-style: none;
+  margin: 22px 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--border-card);
+  display: grid;
+  gap: 12px;
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.tier__list li {
+  display: flex;
+  gap: 10px;
+}
+.tier__list svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--accent-dark);
+  stroke-width: 2;
+}
+.tier--featured .tier__body,
+.tier--featured .tier__note {
+  color: var(--on-navy-bright);
+}
+.tier--featured .tier__list {
+  border-color: var(--on-navy-faint);
+}
+.tier--featured .tier__list svg {
+  stroke: var(--accent);
+}
+.tier__foot {
+  margin-top: auto;
+}
+.tier__note {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .tiers {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
