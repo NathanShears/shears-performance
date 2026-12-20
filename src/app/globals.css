@@ -2753,16 +2753,19 @@ mark.todo {
   border: 1px solid var(--border-card);
   border-radius: 14px;
   text-align: center;
+}
+.tier,
+.planCard--row {
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+    box-shadow 0.2s ease;
 }
 .tier:hover,
-.tier:focus-within {
+.tier:focus-within,
+.planCard--row:hover,
+.planCard--row:focus-within {
   transform: translateY(-6px) scale(1.02);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent);
+  box-shadow: 0 28px 48px -26px rgba(14, 39, 85, 0.45);
 }
 .tier--featured {
   background: var(--navy);
@@ -2793,44 +2796,17 @@ mark.todo {
   margin-left: 6px;
   font-size: 15px;
 }
+.tier__saving {
+  margin: 0 0 10px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent);
+}
 .tier__body {
-  margin: 0;
+  margin: 0 0 24px;
   font-size: 15px;
   line-height: 1.55;
   color: var(--muted);
-}
-.tier__list {
-  list-style: none;
-  margin: 22px 0;
-  padding: 22px 0 0;
-  border-top: 1px solid var(--border-card);
-  display: grid;
-  gap: 12px;
-  text-align: left;
-  font-size: 14.5px;
-  line-height: 1.4;
-}
-.tier__list li {
-  display: flex;
-  gap: 10px;
-}
-.tier__list svg {
-  flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: var(--accent-dark);
-  stroke-width: 2;
-}
-.tier--featured .tier__body,
-.tier--featured .tier__note {
-  color: var(--on-navy-bright);
-}
-.tier--featured .tier__list {
-  border-color: var(--on-navy-faint);
-}
-.tier--featured .tier__list svg {
-  stroke: var(--accent);
 }
 .tier__foot {
   margin-top: auto;

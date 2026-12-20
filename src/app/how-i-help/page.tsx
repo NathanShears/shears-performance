@@ -63,9 +63,6 @@ export default function HowIHelpPage() {
           <p className="closing__body" style={{ margin: "14px auto 6px" }}>
             {pricing.lead}
           </p>
-          <p className="planCard__note" style={{ margin: 0 }}>
-            {pricing.introNote}
-          </p>
         </div>
 
         <PricingCards pricing={pricing} />
@@ -77,9 +74,12 @@ export default function HowIHelpPage() {
                 <div className="planCard__name" style={{ marginBottom: 8 }}>
                   {item.name}
                 </div>
-                <p className="planCard__body" style={{ margin: 0 }}>
+                <p className="planCard__body" style={{ margin: "0 0 18px" }}>
                   {item.body}
                 </p>
+                <Link href={item.action.href} className="btn btn--outline btn--sm">
+                  {item.action.label}
+                </Link>
               </div>
               <span className="display planCard__priceSmall">{item.price}</span>
             </article>
