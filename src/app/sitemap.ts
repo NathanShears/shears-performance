@@ -32,7 +32,7 @@ const LAST_MODIFIED: Record<string, string> = {
   [routes.about]: "2026-12-19",
   [routes.testimonials]: "2026-12-19",
   [routes.contact]: "2026-12-19",
-  [routes.local]: "2026-12-19",
+  [routes.local]: "2026-12-20",
   [routes.anxiety]: "2026-12-19",
   [routes.privacy]: "2026-12-19",
 };

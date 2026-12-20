@@ -45,7 +45,7 @@ export const routes = {
   about: '/about',
   testimonials: '/testimonials',
   contact: '/contact',
-  local: '/sport-psychology-andover-portsmouth',
+  local: '/sport-psychology-hampshire',
   anxiety: '/performance-anxiety-in-sport',
   privacy: '/privacy',
 } as const;
@@ -174,9 +174,9 @@ export const site = {
         'Book a free discovery call with Shears Performance by WhatsApp or the contact form.',
     },
     local: {
-      title: 'Sport Psychology Andover & Portsmouth | Shears Performance',
+      title: 'Sport Psychology in Hampshire | Shears Performance',
       description:
-        'One-to-one sport psychology in Andover and Portsmouth, or online from anywhere. See prices, what a first session is like and how to book a free call.',
+        'One-to-one sport psychology in Hampshire, or online from anywhere. See prices, what a first session is like and how to book a free call.',
     },
     anxiety: {
       title: 'Performance Anxiety in Sport | Shears Performance',
@@ -660,7 +660,7 @@ export const site = {
       eyebrow: 'Where I work',
       title: {
         lead: 'Sport psychology in ',
-        highlight: 'Andover and Portsmouth',
+        highlight: 'Hampshire',
       } satisfies SplitHeading,
       intro:
         'One-to-one sessions in person in Andover and Portsmouth, and online from anywhere. For athletes, coaches, performers and anyone whose results depend on how they handle pressure.',
@@ -702,7 +702,7 @@ export const site = {
       title: 'Questions about where and how',
       items: [
         {
-          question: 'Do I have to live near Andover or Portsmouth?',
+          question: 'Do I have to live in Hampshire?',
           answer:
             'No. Sessions can be online by video call from anywhere, and the work is the same.',
         },
@@ -885,7 +885,7 @@ export const site = {
       {
         title: 'Learn more',
         links: [
-          { label: 'Andover and Portsmouth', href: routes.local },
+          { label: 'Sport psychology in Hampshire', href: routes.local },
           { label: 'Performance anxiety', href: routes.anxiety },
           { label: 'Contact me', href: routes.contact },
           { label: 'Privacy policy', href: routes.privacy },

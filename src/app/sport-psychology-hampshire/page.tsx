@@ -18,7 +18,7 @@ export default function LocalPage() {
   return (
     <>
       <BreadcrumbStructuredData
-        name="Sport psychology in Andover and Portsmouth"
+        name="Sport psychology in Hampshire"
         path={routes.local}
       />
       <FaqStructuredData items={local.faq.items} path={routes.local} />
