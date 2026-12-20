@@ -132,7 +132,7 @@ export const site = {
     url: 'https://shearsperformance.com',
     name: 'Shears Performance',
     description:
-      'Sport and performance psychology for athletes, teams and performers. In person in Andover and Portsmouth, or online. Free discovery call.',
+      'Sport and performance psychology for athletes, teams and performers. In person in Hampshire, or online. Free discovery call.',
     locale: 'en_GB',
     jobTitle: 'Sport Psychologist in Training',
     telephone: '+447448312902',
@@ -146,7 +146,7 @@ export const site = {
     home: {
       title: 'Sport Psychology in Hampshire | Shears Performance',
       description:
-        'Sport and performance psychology for athletes, teams and performers. In person in Andover and Portsmouth, or online. Free discovery call.',
+        'Sport and performance psychology for athletes, teams and performers. In person in Hampshire, or online. Free discovery call.',
     },
     who: {
       title: 'Sport Psychology for Athletes and Teams | Shears Performance',
@@ -156,7 +156,7 @@ export const site = {
     how: {
       title: 'Sport Psychology Sessions and Prices | Shears Performance',
       description:
-        'One-to-one sessions, blocks of four and team workshops. In Andover, Portsmouth or online. See prices and book a free call.',
+        'One-to-one sessions, blocks of four and team workshops. In Hampshire or online. See prices and book a free call.',
     },
     about: {
       title: 'Nathan Shears, Sport Psychologist in Training | Hampshire',
@@ -212,7 +212,7 @@ export const site = {
   contactDetails: {
     email: 'nathan@shearsperformance.com',
     whatsappUrl: 'https://wa.me/447448312902',
-    location: 'Andover and Portsmouth in person, or online from anywhere',
+    location: 'Hampshire in person, or online from anywhere',
   },
 
   /** Persistent floating WhatsApp button (hidden on the contact page). */
@@ -230,7 +230,7 @@ export const site = {
       } satisfies SplitHeading,
       lead: "You don't need to be struggling to work on the mental side of performance.",
       intro:
-        'Sport and performance psychology for athletes, teams and performers. In person in Andover and Portsmouth, or online from anywhere.',
+        'Sport and performance psychology for athletes, teams and performers. In person in Hampshire, or online from anywhere.',
       primaryCta: { label: 'Book a free discovery call', href: routes.contact },
       secondaryCta: { label: 'See services and prices', href: routes.how },
       quotesLabel: 'From earlier voluntary work',
@@ -302,7 +302,7 @@ export const site = {
         {
           number: '01',
           title: 'Individual sessions',
-          body: 'Personalised 1:1 support, in person in Andover or Portsmouth or online.',
+          body: 'Personalised 1:1 support, in person in Hampshire or online.',
         },
         {
           number: '02',
@@ -442,7 +442,7 @@ export const site = {
       items: [
         {
           title: 'Individual sessions',
-          body: 'Deep, personalised support for your own challenges. In person in Andover or Portsmouth, or online by video call from anywhere. Sessions are flexible and tailored to your goals.',
+          body: 'Deep, personalised support for your own challenges. In person in Hampshire, or online by video call from anywhere. Sessions are flexible and tailored to your goals.',
         },
         {
           title: 'Workshops',
@@ -502,7 +502,7 @@ export const site = {
         },
       ],
       practicalities:
-        'Sessions are in person in Andover or Portsmouth, or online by video call. Online sessions are not recorded. Payment is by bank transfer and is due in advance unless we agree otherwise.',
+        'Sessions are in person in Hampshire, or online by video call. Online sessions are not recorded. Payment is by bank transfer and is due in advance unless we agree otherwise.',
       firstSession,
       terms: {
         title: 'Block and cancellation terms',
@@ -554,7 +554,7 @@ export const site = {
       title: 'How I work',
       paragraphs: [
         "My approach is integrated and flexible. I work with you, not on you, so what we do is shaped around your goals, your preferences and what's actually working.",
-        "Everything starts with a free 30-minute discovery call. If it feels right we'll agree what to work on, and I plan each session around you. I see people in person in Andover and Portsmouth, and online from anywhere.",
+        "Everything starts with a free 30-minute discovery call. If it feels right we'll agree what to work on, and I plan each session around you. I see people in person in Hampshire, and online from anywhere.",
         'Sport psychology is not a replacement for therapy. If you need clinical support, I will say so and refer you to a therapist.',
       ],
     },
