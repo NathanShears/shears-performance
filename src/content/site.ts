@@ -501,17 +501,17 @@ export const site = {
           action: { label: 'Ask about consulting', href: routes.contact },
         },
       ],
-      practicalities:
-        'Sessions are in person in Hampshire, or online by video call. Online sessions are not recorded. Payment is by bank transfer and is due in advance unless we agree otherwise.',
       firstSession,
       terms: {
-        title: 'Block and cancellation terms',
+        title: 'Payment and cancellation terms',
         items: [
+          'Payment is by bank transfer and is due in advance unless we agree otherwise.',
           "Please give at least 24 hours' notice to cancel or reschedule, otherwise the session counts as used.",
           'Blocks expire one year after purchase.',
           'A block can be paused or transferred in cases of injury, illness or deselection.',
           `If you end a block early, the sessions you've used are charged at £${prices.single} each and the rest is refunded.`,
           "If I cancel or miss a session, I'll replace it or refund it.",
+          'Online sessions are not recorded.',
           'No other refunds are available. Your legal rights are not affected.',
         ],
       },

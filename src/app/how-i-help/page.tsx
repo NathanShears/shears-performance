@@ -85,10 +85,6 @@ export default function HowIHelpPage() {
             </article>
           ))}
         </div>
-
-        <p className="closing__body" style={{ margin: "28px auto 0", textAlign: "center" }}>
-          {pricing.practicalities}
-        </p>
       </section>
 
       {/* ------------------------------------------- first session + terms */}
