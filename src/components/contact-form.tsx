@@ -1,13 +1,30 @@
 'use client';
 
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 
 import { site } from '@/content/site';
 
 const { form } = site.contact;
 
-export function ContactForm() {
+/** Short names used in links, such as /contact?interest=workshop. */
+const interestFromLink: Record<string, string> = {
+  call: form.interest.options[0],
+  sessions: form.interest.options[1],
+  workshop: form.interest.options[2],
+  consulting: form.interest.options[3],
+  other: form.interest.options[4],
+};
+
+/** Pre-selects the interest chosen on the button the visitor came from. */
+export function ContactFormWithLink() {
+  const interest = useSearchParams().get('interest');
+  const selected = interest ? interestFromLink[interest] : undefined;
+  return <ContactForm key={selected ?? 'none'} initialInterest={selected} />;
+}
+
+export function ContactForm({ initialInterest }: { initialInterest?: string }) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -127,7 +144,7 @@ export function ContactForm() {
           <select
             className="field__input"
             name="interest"
-            defaultValue={form.interest.options[0]}
+            defaultValue={initialInterest ?? form.interest.options[0]}
           >
             {form.interest.options.map((option) => (
               <option key={option}>{option}</option>

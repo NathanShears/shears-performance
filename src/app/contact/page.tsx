@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { ContactForm } from "@/components/contact-form";
+import { ContactForm, ContactFormWithLink } from "@/components/contact-form";
 import { Icon, WhatsAppIcon } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
@@ -57,7 +58,9 @@ export default function ContactPage() {
         </div>
 
         <div className="contactFormCard">
-          <ContactForm />
+          <Suspense fallback={<ContactForm />}>
+            <ContactFormWithLink />
+          </Suspense>
         </div>
       </section>
     </>

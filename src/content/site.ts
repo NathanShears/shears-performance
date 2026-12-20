@@ -456,7 +456,7 @@ export const site = {
       other: {
         title: 'Something else?',
         body: "Looking for something I haven't mentioned? Get in touch and we'll talk about how I can help.",
-        action: { label: 'Get in touch', href: routes.contact },
+        action: { label: 'Get in touch', href: `${routes.contact}?interest=other` },
       },
     },
 
@@ -467,7 +467,7 @@ export const site = {
         name: 'Discovery call',
         price: 'Free',
         body: "A relaxed chat about what you're aiming for and how I could help. No commitment.",
-        action: { label: 'Book your free call', href: routes.contact },
+        action: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
       },
       single: {
         name: 'Single session',
@@ -485,20 +485,20 @@ export const site = {
         body: 'Best value if you already know you want ongoing support.',
         refund: `If you stop early, you pay £${prices.single} for each session you've used and the rest is refunded.`,
       },
-      singleAction: { label: 'Book a session', href: routes.contact },
-      blockAction: { label: 'Ask about a block', href: routes.contact },
+      singleAction: { label: 'Book a session', href: `${routes.contact}?interest=sessions` },
+      blockAction: { label: 'Ask about a block', href: `${routes.contact}?interest=sessions` },
       others: [
         {
           name: 'Team workshops',
           price: '£100',
           body: 'A tailored session for your team or club. Ask about package deals.',
-          action: { label: 'Ask about a workshop', href: routes.contact },
+          action: { label: 'Ask about a workshop', href: `${routes.contact}?interest=workshop` },
         },
         {
           name: 'Team and organisation consulting',
           price: '',
           body: 'Tailored performance psychology support at team or organisation level.',
-          action: { label: 'Ask about consulting', href: routes.contact },
+          action: { label: 'Ask about consulting', href: `${routes.contact}?interest=consulting` },
         },
       ],
       firstSession,
