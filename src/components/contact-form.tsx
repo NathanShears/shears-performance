@@ -10,11 +10,12 @@ const { form } = site.contact;
 
 /** Short names used in links, such as /contact?interest=workshop. */
 const interestFromLink: Record<string, string> = {
-  call: form.interest.options[0],
-  sessions: form.interest.options[1],
-  workshop: form.interest.options[2],
-  consulting: form.interest.options[3],
-  other: form.interest.options[4],
+  call: 'Free discovery call',
+  sessions: 'Individual sessions',
+  block: 'Block of four sessions',
+  workshop: 'A workshop',
+  consulting: 'Team or organisation consulting',
+  other: 'Something else',
 };
 
 /** Pre-selects the interest chosen on the button the visitor came from. */

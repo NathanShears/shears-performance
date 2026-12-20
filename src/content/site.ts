@@ -231,7 +231,7 @@ export const site = {
       lead: "You don't need to be struggling to work on the mental side of performance.",
       intro:
         'Sport and performance psychology for athletes, teams and performers. In person in Hampshire, or online from anywhere.',
-      primaryCta: { label: 'Book a free discovery call', href: routes.contact },
+      primaryCta: { label: 'Book a free discovery call', href: `${routes.contact}?interest=call` },
       secondaryCta: { label: 'See services and prices', href: routes.how },
       quotesLabel: 'From earlier voluntary work',
       quotes: [
@@ -349,7 +349,7 @@ export const site = {
         highlight: 'mental edge?',
       } satisfies SplitHeading,
       body: 'Book a free 30-minute discovery call. No commitment, just a conversation.',
-      action: { label: 'Book your free call →', href: routes.contact },
+      action: { label: 'Book your free call →', href: `${routes.contact}?interest=call` },
     },
   },
 
@@ -422,7 +422,7 @@ export const site = {
     closing: {
       title: "Not sure if it's for you?",
       body: "That's exactly what the free discovery call is for. No commitment, just a conversation.",
-      action: { label: 'Book your free call', href: routes.contact },
+      action: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
     },
   },
 
@@ -486,7 +486,7 @@ export const site = {
         refund: `If you stop early, you pay £${prices.single} for each session you've used and the rest is refunded.`,
       },
       singleAction: { label: 'Book a session', href: `${routes.contact}?interest=sessions` },
-      blockAction: { label: 'Ask about a block', href: `${routes.contact}?interest=sessions` },
+      blockAction: { label: 'Ask about a block', href: `${routes.contact}?interest=block` },
       others: [
         {
           name: 'Team workshops',
@@ -630,6 +630,7 @@ export const site = {
         options: [
           'Free discovery call',
           'Individual sessions',
+          'Block of four sessions',
           'A workshop',
           'Team or organisation consulting',
           'Something else',
@@ -696,7 +697,7 @@ export const site = {
     book: {
       title: 'How to book',
       body: 'Start with the free discovery call. Use the contact form or message me on WhatsApp and I will reply to arrange it.',
-      action: { label: 'Book your free call', href: routes.contact },
+      action: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
     },
     faq: {
       title: 'Questions about where and how',
@@ -759,7 +760,7 @@ export const site = {
     book: {
       title: 'Talk it through',
       body: 'The first call is free and there is no commitment.',
-      action: { label: 'Book your free call', href: routes.contact },
+      action: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
       secondary: {
         label: 'Where sessions happen',
         href: routes.local,
