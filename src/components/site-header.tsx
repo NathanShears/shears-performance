@@ -50,7 +50,6 @@ export function SiteHeader() {
 
         <Link href={nav.action.href} className="header__cta">
           {nav.action.label}
-          <span className="header__ctaDot" />
         </Link>
 
         <button

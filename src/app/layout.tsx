@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Bricolage_Grotesque, Hanken_Grotesk } from 'next/font/google';
 
+import { ButtonFill } from '@/components/button-fill';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { SiteStructuredData } from '@/components/structured-data';
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <main id="main">{children}</main>
         <SiteFooter />
         <WhatsAppFab />
+        <ButtonFill />
       </body>
     </html>
   );

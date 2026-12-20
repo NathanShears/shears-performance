@@ -8,13 +8,12 @@ import { Heading } from "./heading";
  * page. Content comes from `site.<page>.hero` in the copy config.
  */
 export function PageHero({
-  eyebrow,
   title,
   intro,
   note,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: SplitHeading;
   intro: string;
   note?: string;
@@ -28,10 +27,6 @@ export function PageHero({
         <div className="heroBand__wash" />
       </div>
       <div className="container heroBand__inner">
-        <div className="badgePill">
-          <span className="badgePill__dot" />
-          <span className="badgePill__label">{eyebrow}</span>
-        </div>
         <Heading value={title} className="display heroBand__title" />
         <p className="heroBand__intro">{intro}</p>
         {note && <p className="heroBand__note">{note}</p>}

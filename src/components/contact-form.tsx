@@ -157,7 +157,6 @@ export function ContactForm() {
           disabled={submitting}
         >
           {submitting ? 'Sending…' : form.submit}
-          <span className="header__ctaDot" />
         </button>
 
         <p style={{ fontSize: 13.5, color: 'var(--muted)', margin: 0 }}>

@@ -4,7 +4,6 @@ import Link from 'next/link';
 
 import { FaqAccordion } from '@/components/faq-accordion';
 import { Heading } from '@/components/heading';
-import { Icon } from '@/components/icons';
 import { Marquee } from '@/components/marquee';
 import { FaqStructuredData } from '@/components/structured-data';
 import { routes, site } from '@/content/site';
@@ -37,18 +36,8 @@ export default function HomePage() {
           <div className="homeHero__wash" />
         </div>
 
-        {/* Copy, portrait and stats are siblings so the mobile layout can put
-            the portrait between the copy and the stats. */}
         <div className="container homeHero__grid">
           <div className="homeHero__copy">
-            <div className="badgePill" style={{ marginBottom: 28 }}>
-              <span
-                className="badgePill__dot"
-                style={{ width: 8, height: 8 }}
-              />
-              <span className="badgePill__label">{hero.eyebrow}</span>
-            </div>
-
             <Heading value={hero.title} className="display homeHero__title" />
 
             <p className="homeHero__lead">{hero.lead}</p>
@@ -83,7 +72,7 @@ export default function HomePage() {
               </div>
               <Link
                 href={hero.quotesLink.href}
-                className="arrowLink arrowLink--pill homeHero__quotesLink"
+                className="btn btn--ghostAccent btn--sm homeHero__quotesLink"
               >
                 {hero.quotesLink.label}
               </Link>
@@ -99,26 +88,7 @@ export default function HomePage() {
               className="homeHero__portrait"
               priority
             />
-            <div className="homeHero__badge">{hero.badge}</div>
           </div>
-
-          <dl className="homeHero__stats">
-            {hero.stats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className="homeHero__stat"
-                data-rule={index > 0 ? "" : undefined}
-              >
-                <dt
-                  className="display homeHero__statValue"
-                  style={stat.accent ? { color: 'var(--accent)' } : undefined}
-                >
-                  {stat.value}
-                </dt>
-                <dd className="homeHero__statLabel">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         <Marquee words={home.marquee} />
@@ -141,70 +111,49 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid--4">
+        <ul className="whoList">
           {whoPreview.cards.map((card) => (
-            <article key={card.title} className="card card--sm card--hoverable">
-              <div className="card__icon">
-                <Icon name={card.icon} size={25} />
-              </div>
-              <h3 className="card__title">{card.title}</h3>
-              <p className="card__body">{card.body}</p>
-            </article>
+            <li key={card.title}>
+              <h3 className="display">{card.title}</h3>
+              <p>{card.body}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* -------------------------------------------------- how I help */}
-      <section
-        className="container"
-        style={{ padding: '70px var(--gutter) 100px' }}
-      >
-        <div className="panel">
-          <div className="eyebrow eyebrow--onNavy" style={{ marginBottom: 16 }}>
-            {howPreview.eyebrow}
+      <section className="howSplit">
+        {howPreview.image && (
+          <div className="howSplit__photo">
+            <Image
+              src={howPreview.image.src}
+              alt={howPreview.image.alt}
+              fill
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
           </div>
-          <h2 className="display panel__title">{howPreview.title}</h2>
-
-          <div className="howPreview__body">
-            <div className="howPreview__list">
-              {howPreview.items.map((item) => (
-                <div key={item.number} className="howPreview__row">
-                  <span className="display howPreview__number">
-                    {item.number}
-                  </span>
-                  <div>
-                    <div className="howPreview__rowTitle">{item.title}</div>
-                    <div className="howPreview__rowBody">{item.body}</div>
-                  </div>
-                </div>
-              ))}
-              <Link
-                href={howPreview.cta.href}
-                className="btn btn--accent btn--sm howPreview__cta"
-              >
-                {howPreview.cta.label}
-              </Link>
-            </div>
-
-            {howPreview.image && (
-              <div className="howPreview__imageContainer">
-                <Image
-                  src={howPreview.image.src}
-                  alt={howPreview.image.alt}
-                  width={900}
-                  height={750}
-                  className="howPreview__image"
-                />
-              </div>
-            )}
-          </div>
+        )}
+        <div className="howSplit__copy">
+          <h2 className="display howSplit__title">{howPreview.eyebrow}</h2>
+          <p className="howSplit__lede">{howPreview.title}</p>
+          <ul className="howSplit__list">
+            {howPreview.items.map((item) => (
+              <li key={item.title}>
+                <h3 className="display">{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </ul>
+          <Link href={howPreview.cta.href} className="btn btn--accent">
+            {howPreview.cta.label}
+          </Link>
         </div>
       </section>
 
       {/* ------------------------------------ about + testimonial teaser */}
       <section
         className="container grid grid--2"
-        style={{ padding: '0 var(--gutter) 40px', gap: 24 }}
+        style={{ padding: '70px var(--gutter) 40px', gap: 24 }}
       >
         <div className="teaserCard">
           <div className="eyebrow" style={{ marginBottom: 16 }}>
@@ -234,7 +183,7 @@ export default function HomePage() {
           <div className="quoteCard__foot">
             <Link
               href={localPreview.link.href}
-              className="arrowLink arrowLink--pill"
+              className="btn btn--ghostAccent btn--sm"
             >
               {localPreview.link.label}
             </Link>
@@ -277,24 +226,6 @@ export default function HomePage() {
           <div aria-hidden="true" className="ctaBand__blade" />
           <div aria-hidden="true" className="ctaBand__stripe" />
           <div className="ctaBand__copy">
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 10,
-                marginBottom: 14,
-              }}
-            >
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  background: 'var(--accent)',
-                  borderRadius: '50%',
-                }}
-              />
-              <span className="badgePill__label">{cta.eyebrow}</span>
-            </div>
             <Heading
               value={cta.title}
               as="h2"

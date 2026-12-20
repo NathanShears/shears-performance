@@ -223,7 +223,6 @@ export const site = {
 
   home: {
     hero: {
-      eyebrow: 'Sport & Performance Psychology',
       title: {
         lead: 'Train the mind behind the ',
         highlight: 'performance',
@@ -234,15 +233,6 @@ export const site = {
         'Sport and performance psychology for athletes, teams and performers. In person in Andover and Portsmouth, or online from anywhere.',
       primaryCta: { label: 'Book a free discovery call', href: routes.contact },
       secondaryCta: { label: 'See services and prices', href: routes.how },
-      stats: [
-        { value: '1:1', label: 'Andover and Portsmouth', accent: true },
-        {
-          value: 'Online',
-          label: 'Sessions from anywhere',
-          accent: false,
-        },
-        { value: '£0', label: 'Discovery call', accent: false },
-      ],
       quotesLabel: 'From earlier voluntary work',
       quotes: [
         {
@@ -261,7 +251,6 @@ export const site = {
         src: '/nathan-hero.jpeg',
         alt: 'Portrait of Nathan Shears, Sport Psychologist in Training',
       },
-      badge: "Hey, I'm Nathan 👋",
     },
 
     marquee: [
@@ -342,8 +331,8 @@ export const site = {
 
     localPreview: {
       eyebrow: 'Where',
-      title: 'Sessions in Andover and Portsmouth, or online.',
-      body: 'Meet in person in Andover or Portsmouth, or join by video call from anywhere in the world.',
+      title: 'Sessions in Hampshire, or online.',
+      body: 'Meet in person in Hampshire, or join by video call from anywhere in the world.',
       link: { label: 'Where sessions happen →', href: routes.local },
     },
 
@@ -355,7 +344,6 @@ export const site = {
     },
 
     cta: {
-      eyebrow: 'Get Started',
       title: {
         lead: 'Ready to find your ',
         highlight: 'mental edge?',
