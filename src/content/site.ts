@@ -496,7 +496,7 @@ export const site = {
         },
         {
           name: 'Team and organisation consulting',
-          price: 'Get in touch',
+          price: '',
           body: 'Tailored performance psychology support at team or organisation level.',
           action: { label: 'Ask about consulting', href: routes.contact },
         },

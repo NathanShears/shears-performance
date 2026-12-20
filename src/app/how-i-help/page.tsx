@@ -81,7 +81,9 @@ export default function HowIHelpPage() {
                   {item.action.label}
                 </Link>
               </div>
-              <span className="display planCard__priceSmall">{item.price}</span>
+              {item.price && (
+                <span className="display planCard__priceSmall">{item.price}</span>
+              )}
             </article>
           ))}
         </div>
