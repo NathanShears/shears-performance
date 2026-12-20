@@ -2821,3 +2821,13 @@ mark.todo {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.tier--featured .tier__body,
+.tier--featured .tier__note {
+  color: var(--on-navy-bright);
+}
+.tier__note {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
