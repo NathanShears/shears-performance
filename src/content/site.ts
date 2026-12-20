@@ -663,7 +663,7 @@ export const site = {
         highlight: 'Hampshire',
       } satisfies SplitHeading,
       intro:
-        'One-to-one sessions in person in Andover and Portsmouth, and online from anywhere. For athletes, coaches, performers and anyone whose results depend on how they handle pressure.',
+        'One-to-one sessions in person in Hampshire, and online from anywhere. For athletes, coaches, performers and anyone whose results depend on how they handle pressure.',
     },
     where: {
       title: 'Where sessions happen',
