@@ -36,12 +36,23 @@ export default function ContactPage() {
 
       <section className="container contactGrid">
         <div>
-          <div
-            className="eyebrow"
-            style={{ fontSize: 13, letterSpacing: "0.18em", marginBottom: 20 }}
-          >
-            {contact.details.eyebrow}
-          </div>
+          <h2 className="display contactNext__title">{contact.next.title}</h2>
+          <ol className="contactNext">
+            {contact.next.steps.map((step, i) => (
+              <li key={step.lead} className="contactNext__item">
+                <span className="display contactNext__num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="contactNext__lead">{step.lead}</h3>
+                  <p className="contactNext__body">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <h2 className="display contactNext__title contactNext__title--second">
+            {contact.details.title}
+          </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {contact.details.items.map((item) => (
               <div key={item.label} className="contactRow">
@@ -61,6 +72,16 @@ export default function ContactPage() {
           <Suspense fallback={<ContactForm />}>
             <ContactFormWithLink />
           </Suspense>
+          <p className="contactFormCard__alt">
+            {contact.whatsappLine.before}{" "}
+            <a
+              href={contactDetails.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {contact.whatsappLine.label}
+            </a>
+          </p>
         </div>
       </section>
     </>

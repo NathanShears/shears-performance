@@ -642,8 +642,19 @@ export const site = {
       whatsappCta: 'Message me on WhatsApp',
     },
 
+    next: {
+      title: 'What happens next',
+      steps: [
+        { lead: 'You send a message', body: "Use the form, email me or message me on WhatsApp. Tell me a little about what you're looking for." },
+        { lead: 'I reply', body: "I'll get back to you to arrange a free 30-minute call at a time that suits you." },
+        { lead: 'We talk it through', body: "No commitment. If it feels like a fit, we plan a first session together. If not, that's fine." },
+      ],
+    },
+
+    whatsappLine: { before: 'Prefer to chat?', label: 'Message me on WhatsApp' },
+
     details: {
-      eyebrow: 'Get in touch',
+      title: 'Or reach me directly',
       items: [
         { icon: 'mail', label: 'Email', valueKey: 'email' },
         { icon: 'pin', label: 'Where', valueKey: 'location' },
