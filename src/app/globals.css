@@ -2610,7 +2610,8 @@ mark.todo {
 .tier--featured .btn--accent:not(:disabled),
 .serviceCard--dark .btn--accent:not(:disabled),
 .btn--ghostLight:not(:disabled),
-.btn--ghostAccent:not(:disabled) {
+.btn--ghostAccent:not(:disabled),
+.header__drawer .btn--navy:not(:disabled) {
   transition:
     background-color 0.35s ease,
     border-color 0.35s ease,
@@ -2625,13 +2626,15 @@ mark.todo {
 .serviceCard--dark .btn--accent:not(:disabled):hover,
 .btn--ghostLight:not(:disabled):hover,
 .btn--ghostAccent:not(:disabled):hover,
+.header__drawer .btn--navy:not(:disabled):hover,
 .heroBand .btn--accent:not(:disabled):focus-visible,
 .ctaBand .btn--accent:not(:disabled):focus-visible,
 .howSplit .btn--accent:not(:disabled):focus-visible,
 .tier--featured .btn--accent:not(:disabled):focus-visible,
 .serviceCard--dark .btn--accent:not(:disabled):focus-visible,
 .btn--ghostLight:not(:disabled):focus-visible,
-.btn--ghostAccent:not(:disabled):focus-visible {
+.btn--ghostAccent:not(:disabled):focus-visible,
+.header__drawer .btn--navy:not(:disabled):focus-visible {
   color: var(--cream);
   background-color: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 255, 255, 0.4);
@@ -2649,14 +2652,51 @@ mark.todo {
 .serviceCard--dark .btn--accent:not(:disabled):hover::before,
 .btn--ghostLight:not(:disabled):hover::before,
 .btn--ghostAccent:not(:disabled):hover::before,
+.header__drawer .btn--navy:not(:disabled):hover::before,
 .heroBand .btn--accent:not(:disabled):focus-visible::before,
 .ctaBand .btn--accent:not(:disabled):focus-visible::before,
 .howSplit .btn--accent:not(:disabled):focus-visible::before,
 .tier--featured .btn--accent:not(:disabled):focus-visible::before,
 .serviceCard--dark .btn--accent:not(:disabled):focus-visible::before,
 .btn--ghostLight:not(:disabled):focus-visible::before,
-.btn--ghostAccent:not(:disabled):focus-visible::before {
+.btn--ghostAccent:not(:disabled):focus-visible::before,
+.header__drawer .btn--navy:not(:disabled):focus-visible::before {
   transform: translate(-50%, -50%) scale(0);
+}
+/* Glass on light backgrounds: the same frosted hover, tinted navy so it shows
+   on cream. */
+.btn--navy:not(:disabled),
+.btn--outline:not(:disabled) {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    color 0.3s ease,
+    transform 0.15s ease;
+}
+.btn--navy:not(:disabled):hover,
+.btn--navy:not(:disabled):focus-visible,
+.btn--outline:not(:disabled):hover,
+.btn--outline:not(:disabled):focus-visible {
+  color: var(--navy);
+  background-color: rgba(14, 39, 85, 0.1);
+  border-color: rgba(14, 39, 85, 0.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px rgba(14, 39, 85, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 14px 30px -16px rgba(14, 39, 85, 0.45);
+}
+.btn--navy:not(:disabled):hover::before,
+.btn--navy:not(:disabled):focus-visible::before,
+.btn--outline:not(:disabled):hover::before,
+.btn--outline:not(:disabled):focus-visible::before {
+  transform: translate(-50%, -50%) scale(0);
+}
+.btn--arrow:not(:disabled):hover::before,
+.btn--arrow:not(:disabled):focus-visible::before {
+  transform: scaleX(0);
 }
 /* An arrow that slides in, widening the button, on hover. */
 .btn--arrow {
