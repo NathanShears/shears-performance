@@ -603,7 +603,7 @@ export const site = {
         lead: "In the words of the people I've ",
         highlight: 'worked with.',
       } satisfies SplitHeading,
-      intro: "Here's what people said after working with me.",
+      intro: 'Real words, from real people. Ready to start your own story?',
     },
 
     items: [
@@ -615,7 +615,7 @@ export const site = {
 
     closing: {
       title: 'Worked with me?',
-      body: "I'd love to hear how it went. Your words could help someone else take the first step, and there's no pressure to write one.",
+      body: "I'd love to hear how it went. Your words could help someone else take the first step.",
       bookAction: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
       action: {
         label: 'Leave a review',
