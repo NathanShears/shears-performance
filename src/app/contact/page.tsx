@@ -50,6 +50,15 @@ export default function ContactPage() {
               </li>
             ))}
           </ol>
+          <figure className="contactQuote">
+            <blockquote className="contactQuote__text">
+              {contact.reassurance.quote}
+            </blockquote>
+            <figcaption className="contactQuote__who">
+              <strong>{contact.reassurance.name}</strong>, {contact.reassurance.role}
+            </figcaption>
+          </figure>
+
           <ul className="contactLines">
             <li>
               <Icon name="mail" size={18} />

@@ -651,6 +651,8 @@ export const site = {
       ],
     },
 
+    reassurance: testimonials.tom,
+
     whatsappLine: { before: 'Prefer to chat?', label: 'Message me on WhatsApp' },
 
     form: {
