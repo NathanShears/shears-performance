@@ -49,7 +49,6 @@ export default function AboutPage() {
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <p className="aboutGrid__note">{about.qualifications.note}</p>
       </section>
 
       <section className="statementBand">

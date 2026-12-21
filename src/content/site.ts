@@ -587,7 +587,6 @@ export const site = {
         'Level 3 Safeguarding',
         'Level 2 Counselling Skills',
       ],
-      note: "Sport psychology is not a replacement for therapy. If you need clinical support, I'll say so and refer you to a therapist.",
     },
 
     closing: {
