@@ -2874,9 +2874,7 @@ mark.todo {
   text-align: center;
 }
 .tier,
-.planCard--row,
-.serviceCard:not(.serviceCard--static),
-.reviewCard {
+.planCard--row {
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -2884,10 +2882,7 @@ mark.todo {
 .tier:hover,
 .tier:focus-within,
 .planCard--row:hover,
-.planCard--row:focus-within,
-.serviceCard:not(.serviceCard--static):hover,
-.serviceCard:not(.serviceCard--static):focus-within,
-.reviewCard:hover {
+.planCard--row:focus-within {
   transform: translateY(-6px) scale(1.02);
   box-shadow: 0 28px 48px -26px rgba(14, 39, 85, 0.45);
 }
