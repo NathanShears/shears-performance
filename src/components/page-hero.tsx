@@ -11,12 +11,14 @@ export function PageHero({
   title,
   intro,
   note,
+  titleClassName,
   children,
 }: {
   eyebrow?: string;
   title: SplitHeading;
   intro: string;
   note?: string;
+  titleClassName?: string;
   children?: ReactNode;
 }) {
   return (
@@ -27,7 +29,7 @@ export function PageHero({
         <div className="heroBand__wash" />
       </div>
       <div className="container heroBand__inner">
-        <Heading value={title} className="display heroBand__title" />
+        <Heading value={title} className={`display heroBand__title${titleClassName ? ` ${titleClassName}` : ""}`} />
         <p className="heroBand__intro">{intro}</p>
         {note && <p className="heroBand__note">{note}</p>}
         {children}

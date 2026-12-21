@@ -609,13 +609,14 @@ export const site = {
     items: [
       testimonials.francis,
       testimonials.shaun,
-      testimonials.tom,
       testimonials.ben,
+      testimonials.tom,
     ] satisfies Testimonial[],
 
     closing: {
       title: 'Worked with me?',
       body: "I'd love to hear how it went. Your words could help someone else take the first step, and there's no pressure to write one.",
+      bookAction: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
       action: {
         label: 'Leave a review',
         href: 'https://g.page/r/Cbb0XomfLIimEAI/review',

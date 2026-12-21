@@ -18,51 +18,44 @@ export default function TestimonialsPage() {
         name="Reviews"
         path={routes.testimonials}
       />
-      <PageHero {...testimonials.hero} />
+      <PageHero {...testimonials.hero} titleClassName="heroBand__title--narrow" />
 
-      <section className="container" style={{ padding: "26px var(--gutter) 8px" }}>
-        <div className="testimonialColumns">
-          {testimonials.items.map((item) => (
-            <figure key={item.name} className="testimonialCard">
-              <div aria-hidden="true" className="testimonialCard__art" />
-              <div style={{ position: "relative", zIndex: 1 }}>
-                <div className="display testimonialCard__mark" aria-hidden="true">
-                  &ldquo;
-                </div>
-                <blockquote className="testimonialCard__quote">{item.quote}</blockquote>
-                <figcaption className="testimonialCard__foot">
-                  <span className="display testimonialCard__avatar" aria-hidden="true">
-                    {item.name.charAt(0)}
-                  </span>
-                  <span>
-                    <span className="testimonialCard__name">{item.name}</span>
-                    <span className="testimonialCard__role">{item.role}</span>
-                  </span>
-                </figcaption>
-              </div>
-            </figure>
-          ))}
-        </div>
+      <section className="container reviewWall">
+        {testimonials.items.map((item, i) => (
+          <figure
+            key={item.name}
+            className={`reviewCard reviewCard--${["navy", "amber", "sand", "navy"][i]}${i === 0 ? " reviewCard--lead" : ""}`}
+          >
+            <blockquote className="reviewCard__quote">{item.quote}</blockquote>
+            <figcaption className="reviewCard__foot">
+              <span className="display reviewCard__avatar" aria-hidden="true">
+                {item.name.charAt(0)}
+              </span>
+              <span>
+                <span className="reviewCard__name">{item.name}</span>
+                <span className="reviewCard__role">{item.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
       </section>
 
-      <section
-        className="container"
-        style={{ maxWidth: 900, padding: "34px var(--gutter) 40px", textAlign: "center" }}
-      >
-        <h2 className="display closing__title" style={{ fontSize: 30 }}>
-          {testimonials.closing.title}
-        </h2>
-        <p className="closing__body" style={{ fontSize: 16.5, maxWidth: 470 }}>
-          {testimonials.closing.body}
-        </p>
-        <Link
-          href={testimonials.closing.action.href}
-          className="btn btn--navy btn--sm"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {testimonials.closing.action.label}
-        </Link>
+      <section className="container reviewClosing">
+        <h2 className="display closing__title">{testimonials.closing.title}</h2>
+        <p className="closing__body">{testimonials.closing.body}</p>
+        <div className="reviewClosing__actions">
+          <Link href={testimonials.closing.bookAction.href} className="btn btn--navy">
+            {testimonials.closing.bookAction.label}
+          </Link>
+          <Link
+            href={testimonials.closing.action.href}
+            className="btn btn--outline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {testimonials.closing.action.label}
+          </Link>
+        </div>
       </section>
     </>
   );

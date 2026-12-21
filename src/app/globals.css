@@ -1495,83 +1495,6 @@ textarea.field__input {
    Testimonials
    -------------------------------------------------------------------------- */
 
-.testimonialColumns {
-  columns: 2;
-  column-gap: 24px;
-}
-
-.testimonialCard {
-  position: relative;
-  background: var(--navy-deep);
-  border-radius: 30px;
-  padding: 48px 44px;
-  overflow: hidden;
-  color: var(--cream);
-  break-inside: avoid;
-  margin: 0 0 24px;
-}
-
-.testimonialCard__art {
-  position: absolute;
-  top: -44%;
-  right: -10%;
-  width: 40%;
-  height: 188%;
-  background: linear-gradient(158deg, #f4a020, #e07d0c);
-  transform: rotate(-16deg);
-  opacity: 0.2;
-  border-radius: 280px;
-}
-
-.testimonialCard__mark {
-  font-weight: 800;
-  font-size: 92px;
-  line-height: 0.5;
-  color: var(--accent);
-  height: 44px;
-}
-
-.testimonialCard__quote {
-  font-size: 19px;
-  line-height: 1.75;
-  color: var(--cream);
-  margin: 0 0 32px;
-}
-
-.testimonialCard__foot {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.testimonialCard__avatar {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--navy-dark);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 19px;
-  flex: 0 0 auto;
-}
-
-.testimonialCard__name {
-  display: block;
-  font-weight: 700;
-  font-size: 17px;
-  color: var(--cream);
-}
-
-.testimonialCard__role {
-  display: block;
-  font-size: 14px;
-  color: var(--on-navy-muted);
-  margin-top: 2px;
-}
-
 /* --------------------------------------------------------------------------
    Contact
    -------------------------------------------------------------------------- */
@@ -1789,14 +1712,6 @@ textarea.field__input {
     position: relative;
     top: auto;
     max-width: 380px;
-  }
-
-  .testimonialColumns {
-    columns: 1;
-  }
-
-  .testimonialCard {
-    padding: 34px 26px;
   }
 
   .ctaBand,
@@ -2215,39 +2130,6 @@ textarea.field__input {
   .aboutGrid__prose {
     font-size: 15.5px;
     gap: 16px;
-  }
-
-  /* -------------------------------------------------------- testimonials */
-
-  .testimonialCard {
-    border-radius: 22px;
-    padding: 28px 22px;
-    margin-bottom: 14px;
-  }
-
-  .testimonialCard__mark {
-    font-size: 60px;
-    height: 30px;
-  }
-
-  .testimonialCard__quote {
-    font-size: 14.5px;
-    line-height: 1.7;
-    margin-bottom: 20px;
-  }
-
-  .testimonialCard__avatar {
-    width: 46px;
-    height: 46px;
-    font-size: 16px;
-  }
-
-  .testimonialCard__name {
-    font-size: 14.5px;
-  }
-
-  .testimonialCard__role {
-    font-size: 12.5px;
   }
 
   /* ------------------------------------------------------------- contact */
@@ -3188,5 +3070,167 @@ mark.todo {
 @media (prefers-reduced-motion: reduce) {
   .howTiles__item::after {
     transition: none;
+  }
+}
+
+/* Reviews page */
+.heroBand__title--narrow {
+  max-width: min(640px, 52%);
+}
+.reviewWall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-block: 40px 16px;
+}
+.reviewWall > :nth-child(2) {
+  grid-column: 2;
+  grid-row: 2;
+}
+.reviewWall > :nth-child(3) {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+}
+.reviewWall > :nth-child(4) {
+  grid-column: 2;
+  grid-row: 3;
+}
+.reviewCard {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(28px, 3vw, 40px);
+  border-radius: 28px;
+}
+.reviewCard::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  right: -12%;
+  width: 26%;
+  height: 170%;
+  transform: rotate(-16deg);
+  border-radius: 120px;
+  pointer-events: none;
+}
+.reviewCard > * {
+  position: relative;
+  z-index: 1;
+}
+.reviewCard--lead {
+  grid-column: 1 / -1;
+}
+.reviewCard--lead .reviewCard__quote {
+  font-size: clamp(19px, 1.9vw, 23px);
+  max-width: 62ch;
+}
+.reviewCard__quote {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.reviewCard__foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.reviewCard__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  flex: 0 0 auto;
+}
+.reviewCard__name {
+  display: block;
+  font-weight: 700;
+  font-size: 17px;
+}
+.reviewCard__role {
+  display: block;
+  font-size: 14px;
+  margin-top: 2px;
+}
+.reviewCard--navy {
+  background: var(--navy);
+  color: var(--cream);
+}
+.reviewCard--navy::after {
+  background: rgba(255, 255, 255, 0.07);
+}
+.reviewCard--navy .reviewCard__avatar {
+  background: var(--accent);
+  color: var(--navy-dark);
+}
+.reviewCard--navy .reviewCard__role {
+  color: var(--on-navy-bright);
+}
+.reviewCard--amber {
+  background: var(--accent);
+  color: var(--navy-dark);
+}
+.reviewCard--amber::after {
+  background: rgba(14, 39, 85, 0.12);
+}
+.reviewCard--amber .reviewCard__avatar {
+  background: var(--navy-dark);
+  color: var(--cream);
+}
+.reviewCard--amber .reviewCard__role {
+  color: var(--navy-dark);
+  opacity: 0.8;
+}
+.reviewCard--sand {
+  background: var(--cream-soft);
+  color: var(--ink);
+  border: 1px solid var(--border-tan);
+}
+.reviewCard--sand::after {
+  background: rgba(201, 183, 142, 0.28);
+}
+.reviewCard--sand .reviewCard__avatar {
+  background: var(--navy);
+  color: var(--cream);
+}
+.reviewCard--sand .reviewCard__role {
+  color: var(--muted);
+}
+.reviewClosing {
+  max-width: 900px;
+  padding-block: clamp(48px, 6vw, 72px) clamp(56px, 7vw, 88px);
+  text-align: center;
+}
+.reviewClosing .closing__title {
+  font-size: 30px;
+}
+.reviewClosing .closing__body {
+  font-size: 16.5px;
+  max-width: 470px;
+}
+.reviewClosing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}
+@media (max-width: 900px) {
+  .reviewWall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reviewWall > :nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .heroBand__title--narrow {
+    max-width: 100%;
   }
 }
