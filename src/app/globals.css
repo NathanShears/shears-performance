@@ -3565,3 +3565,18 @@ mark.todo {
     max-width: 100%;
   }
 }
+
+/* Phones: bigger tap targets for links that were only about 20px tall. */
+@media (max-width: 900px) {
+  .arrowLink {
+    min-height: 44px;
+  }
+  .footer__links {
+    gap: 0;
+  }
+  .footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}
