@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
-import { Icon } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
 import { routes, site } from "@/content/site";
@@ -18,44 +17,37 @@ export default function WhoIHelpPage() {
       <BreadcrumbStructuredData name="Who I help" path={routes.who} />
       <PageHero {...who.hero} />
 
-      <section className="container" style={{ padding: "20px var(--gutter) 30px" }}>
-        <div className="grid grid--3">
+      <section className="container whoRowsWrap">
+        <ul className="whoRows">
           {who.cards.map((card) => (
-            <article key={card.title} className="card">
-              <div className="card__icon">
-                <Icon name={card.icon} />
-              </div>
-              <h2 className="card__title">{card.title}</h2>
-              <p className="card__body">{card.body}</p>
-            </article>
+            <li key={card.title} className="whoRows__item">
+              <h2 className="whoRows__title display">{card.title}</h2>
+              <p className="whoRows__body">{card.body}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section className="container" style={{ marginTop: 40 }}>
-        <div className="panel">
-          <div className="eyebrow eyebrow--onNavy" style={{ marginBottom: 16 }}>
-            {who.challenges.eyebrow}
-          </div>
-          <h2 className="display panel__title" style={{ maxWidth: 620, marginBottom: 34 }}>
-            {who.challenges.title}
-          </h2>
-          <div className="challengeGrid">
-            {who.challenges.items.map((item) => (
-              <div key={item} className="ruledItem">
-                <span aria-hidden="true" className="ruledItem__marker" />
-                <span className="ruledItem__label">{item}</span>
-              </div>
-            ))}
-          </div>
-          <div style={{ marginTop: 26 }}>
-            <Link
-              href={who.challenges.anxietyLink.href}
-              className="arrowLink arrowLink--pill"
-            >
-              {who.challenges.anxietyLink.label}
+      <section className="challengeBand">
+        <div className="container challengeBand__inner">
+          <div className="challengeBand__intro">
+            <h2 className="display challengeBand__title">
+              The things that get in the way
+            </h2>
+            <p className="challengeBand__lede">
+              Examples of what we could work on together.
+            </p>
+            <Link href={who.challenges.anxietyLink.href} className="btn btn--accent btn--sm">
+              {who.challenges.anxietyLink.label.replace(" \u2192", "")}
             </Link>
           </div>
+          <ul className="challengeBand__list">
+            {who.challenges.items.map((item) => (
+              <li key={item} className="display">
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
