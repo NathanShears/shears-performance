@@ -63,7 +63,7 @@ export default function WhoIHelpPage() {
             {who.proof.quote}
           </blockquote>
           <figcaption className="whoProof__caption">
-            <strong>{who.proof.name}</strong>, {who.proof.role}. {who.proof.label}.{" "}
+            <strong>{who.proof.name}</strong>, {who.proof.role}.{" "}
             <Link href={who.proof.link.href} className="whoProof__link">
               {who.proof.link.label}
             </Link>

@@ -233,7 +233,6 @@ export const site = {
         'Sport and performance psychology for athletes, teams and performers. In person in Hampshire, or online from anywhere.',
       primaryCta: { label: 'Book a free discovery call', href: `${routes.contact}?interest=call` },
       secondaryCta: { label: 'See services and prices', href: routes.how },
-      quotesLabel: 'From earlier voluntary work',
       quotes: [
         {
           text: 'Easy to talk to and he really knows his stuff.',
@@ -411,7 +410,7 @@ export const site = {
         'Injury & return to play',
         'Transitions & setbacks',
         'Burnout & wellbeing',
-        'Getting the most from your mind',
+        'Taking your game further',
       ],
       anxietyLink: {
         label: 'Read about performance anxiety in sport →',
@@ -420,7 +419,6 @@ export const site = {
     },
 
     proof: {
-      label: 'From earlier voluntary work',
       quote:
         'I was impressed with the amount of external work Nathan does between sessions to ensure each one has been planned and tailored specifically to my needs.',
       name: 'Ben',
@@ -593,7 +591,6 @@ export const site = {
         highlight: 'worked with.',
       } satisfies SplitHeading,
       intro: "Here's what people said after working with me.",
-      note: 'These reviews come from my earlier voluntary work.',
     },
 
     items: [

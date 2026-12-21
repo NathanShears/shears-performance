@@ -57,7 +57,6 @@ export default function HomePage() {
             </div>
 
             <div className="homeHero__quotes">
-              <p className="homeHero__quotesLabel">{hero.quotesLabel}</p>
               <div className="homeHero__quoteList">
                 {hero.quotes.map((quote) => (
                   <figure key={quote.name} className="homeHero__quote">
