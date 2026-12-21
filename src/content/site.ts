@@ -56,12 +56,12 @@ const faq = {
   sessionCount: {
     question: 'How many sessions will I need?',
     answer:
-      "It varies from person to person and depends on your goals. We'll talk about what you want and what's getting in the way during the free discovery call, then agree a flexible plan. There's no long-term commitment.",
+      "It varies from person to person and depends on your goals. We'll talk about what you want and what's getting in the way when we first speak, then agree a flexible plan. There's no long-term commitment.",
   },
   confidential: {
     question: 'Is what we talk about confidential?',
     answer:
-      'Yes. Sessions are private and protected by professional ethical standards. The only exceptions are rare situations involving serious risk of harm to you or someone else, suspected abuse, or a legal requirement. Because I am in training, my supervisor also sees my session notes. This is explained in the consent form and the privacy policy.',
+      'Yes. Sessions are private and protected by professional ethical standards. The only exceptions are rare situations involving serious risk of harm to you or someone else, suspected abuse, or a legal requirement. My work is overseen by a qualified supervisor as part of my professional training, so they can also see my session notes. That helps make sure you get a high standard of support, and it is explained in the consent form and the privacy policy.',
   },
   vsTherapy: {
     question:
@@ -77,7 +77,7 @@ const faq = {
   getStarted: {
     question: 'How do I get started?',
     answer:
-      'Book a free discovery call using the contact form, or message me on WhatsApp. It is a relaxed 30-minute chat to see whether working together feels right.',
+      "Send me a message using the contact form, or on WhatsApp, and I'll reply to arrange your first step. That can be a free 30-minute call to talk things through, or your first session if you already know what you want.",
   },
   notForMe: {
     question: "What if it isn't for me?",
@@ -330,15 +330,15 @@ export const site = {
     aboutPreview: {
       eyebrow: 'About me',
       title: 'A lifelong sportsman, fascinated by the mind.',
-      body: "I'm a Sport Psychologist in Training, working under the direct supervision of a fully qualified and registered supervisor. My background is in football, racket sports and esports.",
+      body: "I'm a Sport Psychologist in Training, with a background in football, racket sports and esports.",
       link: { label: 'Read my story →', href: routes.about },
     },
 
     localPreview: {
       eyebrow: 'Where',
       title: 'Sessions in Hampshire, or online.',
-      body: 'Meet in person in Hampshire, or join by video call from anywhere in the world.',
-      link: { label: 'Where sessions happen →', href: routes.local },
+      body: 'Meet in person in Andover or Portsmouth, or join by video call from anywhere in the world.',
+      link: { label: 'Sport psychology in Hampshire →', href: routes.local },
     },
 
     faq: {
@@ -419,7 +419,8 @@ export const site = {
         'Taking your game further',
       ],
       anxietyLink: {
-        label: 'Read about performance anxiety in sport →',
+        item: 'Managing anxiety & nerves',
+        label: 'Read more',
         href: routes.anxiety,
       },
     },
@@ -479,7 +480,7 @@ export const site = {
       discovery: {
         name: 'Discovery call',
         price: 'Free',
-        body: "A relaxed chat about what you're aiming for and how I could help. No commitment.",
+        body: "A relaxed chat about what you're aiming for, how I could help, and what working together might look like. No commitment.",
         action: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
       },
       single: {

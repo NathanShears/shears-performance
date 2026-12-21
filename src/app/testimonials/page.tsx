@@ -51,17 +51,20 @@ export default function TestimonialsPage() {
       </section>
 
       <section className="container reviewInvite">
-        <p className="reviewInvite__text">
-          <strong>{testimonials.leaveReview.title}</strong> {testimonials.leaveReview.body}{" "}
+        <div className="reviewInvite__card">
+          <div>
+            <h2 className="display reviewInvite__title">{testimonials.leaveReview.title}</h2>
+            <p className="reviewInvite__text">{testimonials.leaveReview.body}</p>
+          </div>
           <Link
             href={testimonials.leaveReview.action.href}
-            className="reviewInvite__link"
+            className="btn btn--outline btn--sm btn--grow"
             target="_blank"
             rel="noopener noreferrer"
           >
             {testimonials.leaveReview.action.label}
           </Link>
-        </p>
+        </div>
       </section>
     </>
   );

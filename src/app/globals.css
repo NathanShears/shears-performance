@@ -2577,6 +2577,17 @@ mark.todo {
   --fill: var(--accent);
   --fill-text: var(--navy-dark);
 }
+/* A navy fill on the navy service card would vanish, so fill with cream. */
+.serviceCard--dark .btn--accent {
+  --fill: var(--cream);
+  --fill-text: var(--navy-dark);
+}
+/* Buttons that swell slightly as the fill sweeps in. */
+.btn--grow:not(:disabled):hover,
+.btn--grow:not(:disabled):focus-visible {
+  transform: scale(1.07);
+  box-shadow: 0 16px 30px -18px rgba(14, 39, 85, 0.5);
+}
 .btn--outline:not(:disabled):hover,
 .btn--outline:not(:disabled):focus-visible {
   border-color: var(--navy);
@@ -2716,7 +2727,9 @@ mark.todo {
   text-align: center;
 }
 .tier,
-.planCard--row {
+.planCard--row,
+.serviceCard:not(.serviceCard--static),
+.reviewCard {
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -2724,7 +2737,10 @@ mark.todo {
 .tier:hover,
 .tier:focus-within,
 .planCard--row:hover,
-.planCard--row:focus-within {
+.planCard--row:focus-within,
+.serviceCard:not(.serviceCard--static):hover,
+.serviceCard:not(.serviceCard--static):focus-within,
+.reviewCard:hover {
   transform: translateY(-6px) scale(1.02);
   box-shadow: 0 28px 48px -26px rgba(14, 39, 85, 0.45);
 }
@@ -2948,6 +2964,24 @@ mark.todo {
   color: var(--accent);
   transform: translateX(10px);
 }
+.challengeBand__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+.challengeBand__more {
+  flex: 0 0 auto;
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 @media (max-width: 900px) {
   .whoTiles {
     grid-template-columns: minmax(0, 1fr);
@@ -3002,14 +3036,9 @@ mark.todo {
 .whoProof__caption strong {
   color: var(--navy);
 }
-.whoProof__link {
-  color: var(--navy);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.whoProof__link:hover,
-.whoProof__link:focus-visible {
-  color: var(--accent-dark);
+.whoProof__action {
+  margin-top: 28px;
+  padding-left: calc(clamp(20px, 3vw, 36px) + 6px);
 }
 
 /* About: lead paragraph and qualifications */
@@ -3347,24 +3376,40 @@ mark.todo {
   margin-bottom: 24px;
 }
 .reviewInvite {
-  max-width: 640px;
+  max-width: 900px;
   padding-block: 12px clamp(56px, 7vw, 88px);
-  text-align: center;
+}
+.reviewInvite__card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 36px;
+  padding: clamp(24px, 3vw, 34px) clamp(24px, 3.4vw, 42px);
+  background: var(--cream-soft);
+  border: 1px solid var(--border-tan);
+  border-radius: 24px;
+}
+.reviewInvite__title {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  color: var(--navy);
 }
 .reviewInvite__text {
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--muted);
+  max-width: 46ch;
 }
-.reviewInvite__text strong {
-  color: var(--navy);
+.reviewInvite__card .btn {
+  flex: 0 0 auto;
 }
-.reviewInvite__link {
-  color: var(--navy);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (max-width: 700px) {
+  .reviewInvite__card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 @media (max-width: 900px) {
   .reviewWall {

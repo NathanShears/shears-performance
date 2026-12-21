@@ -43,16 +43,27 @@ export default function WhoIHelpPage() {
             <p className="challengeBand__lede">
               Examples of what we could work on together.
             </p>
-            <Link href={who.challenges.anxietyLink.href} className="btn btn--accent btn--sm">
-              {who.challenges.anxietyLink.label.replace(" \u2192", "")}
-            </Link>
           </div>
           <ul className="challengeBand__list">
-            {who.challenges.items.map((item) => (
-              <li key={item} className="display">
-                {item}
-              </li>
-            ))}
+            {who.challenges.items.map((item) =>
+              item === who.challenges.anxietyLink.item ? (
+                <li key={item} className="display">
+                  <Link
+                    href={who.challenges.anxietyLink.href}
+                    className="challengeBand__link"
+                  >
+                    {item}
+                    <span className="challengeBand__more">
+                      {who.challenges.anxietyLink.label}
+                    </span>
+                  </Link>
+                </li>
+              ) : (
+                <li key={item} className="display">
+                  {item}
+                </li>
+              ),
+            )}
           </ul>
         </div>
       </section>
@@ -63,12 +74,14 @@ export default function WhoIHelpPage() {
             {who.proof.quote}
           </blockquote>
           <figcaption className="whoProof__caption">
-            <strong>{who.proof.name}</strong>, {who.proof.role}.{" "}
-            <Link href={who.proof.link.href} className="whoProof__link">
-              {who.proof.link.label}
-            </Link>
+            <strong>{who.proof.name}</strong>, {who.proof.role}.
           </figcaption>
         </figure>
+        <div className="whoProof__action">
+          <Link href={who.proof.link.href} className="btn btn--outline btn--grow">
+            {who.proof.link.label}
+          </Link>
+        </div>
       </section>
 
       <section className="container" style={{ padding: "56px var(--gutter) 40px", textAlign: "center" }}>
