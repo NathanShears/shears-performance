@@ -1761,6 +1761,10 @@ textarea.field__input {
   }
 
   .aboutGrid,
+  .contactGrid > :first-child {
+    order: 2;
+  }
+
   .contactGrid {
     grid-template-columns: 1fr;
     gap: 36px;

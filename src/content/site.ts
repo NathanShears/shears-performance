@@ -175,9 +175,9 @@ export const site = {
         'What people say about working with Nathan Shears on performance, confidence and pressure.',
     },
     contact: {
-      title: 'Book a Free Discovery Call | Shears Performance',
+      title: 'Book a Free Call or Session | Shears Performance',
       description:
-        'Book a free discovery call with Shears Performance by WhatsApp or the contact form.',
+        'Book a free discovery call or a first session with Shears Performance, by WhatsApp, email or the contact form.',
     },
     local: {
       title: 'Sport Psychology in Hampshire | Shears Performance',
@@ -688,7 +688,7 @@ export const site = {
       submit: 'Send message',
       success: {
         title: 'Message sent',
-        body: "Thanks, I've got your message. I'll reply to arrange your free call.",
+        body: "Thanks, I've got your message. I'll reply to arrange the next step.",
         again: 'Send another',
       },
       error:
