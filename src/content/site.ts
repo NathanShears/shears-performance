@@ -34,6 +34,8 @@ export type FaqItem = { question: string; answer: string };
 /** The avatar circle shows the first letter of `name`. */
 export type Testimonial = {
   quote: string;
+  /** Short phrase lifted word for word from the quote, shown above it. */
+  pull?: string;
   name: string;
   role: string;
 };
@@ -88,24 +90,28 @@ const testimonials = {
   francis: {
     quote:
       "Nathan created some fantastic sport psychology resources for our players at CM Performance UK, and they added real value to our coaching programme. The content was practical, engaging, and helped our players better understand confidence, resilience, mindset, and dealing with pressure. It gave us another layer of support beyond the technical and physical side of the game, and I'd highly recommend Nathan to any coach or organisation looking to develop the mental side of performance.",
+    pull: 'Added real value to our coaching programme',
     name: 'Francis',
     role: 'Football coach, CM Performance UK',
   },
   shaun: {
     quote:
       'Nathan has given me expert advice and avenues to help progress my mentality in the game of darts allowing me to achieve more due to these sessions. Very down to earth easy going sessions but never sways away from the session focus. Absolutely recommend.',
+    pull: 'Very down to earth',
     name: 'Shaun',
     role: 'ADC darts player',
   },
   tom: {
     quote:
       'Easy to talk to and he really knows his stuff. I felt comfortable throughout our meetings and I would recommend him to anybody with a keen interest in improving their sporting performance.',
+    pull: 'Easy to talk to',
     name: 'Tom',
     role: 'Tennis player, Andover Tennis Club',
   },
   ben: {
     quote:
       'I would like to thank Nathan for his exceptional service. I began using his service in October and have bi-weekly meetings to help me gain confidence within myself as well as help develop skills I already had. I was impressed with the amount of external work Nathan does between sessions to ensure each one has been planned and tailored specifically to my needs, resulting in a strong session in which I learnt skills and exercises that I could utilise within a sport setting. I would definitely recommend Nathan as he is very kind and supportive individual who will help anyone throughout their sporting journey.',
+    pull: 'Planned and tailored specifically to my needs',
     name: 'Ben',
     role: 'Rugby player, University of Winchester',
   },
@@ -603,7 +609,7 @@ export const site = {
         lead: "In the words of the people I've ",
         highlight: 'worked with.',
       } satisfies SplitHeading,
-      intro: 'Real words, from real people. Ready to start your own story?',
+      intro: 'Real words, from real people.',
     },
 
     items: [
@@ -614,9 +620,13 @@ export const site = {
     ] satisfies Testimonial[],
 
     closing: {
+      title: 'Ready to start your own story?',
+      bookAction: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
+    },
+
+    leaveReview: {
       title: 'Worked with me?',
       body: "I'd love to hear how it went. Your words could help someone else take the first step.",
-      bookAction: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
       action: {
         label: 'Leave a review',
         href: 'https://g.page/r/Cbb0XomfLIimEAI/review',

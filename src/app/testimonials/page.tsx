@@ -26,6 +26,9 @@ export default function TestimonialsPage() {
             key={item.name}
             className={`reviewCard reviewCard--${["navy", "amber", "sand", "navy"][i]}${i === 0 ? " reviewCard--lead" : ""}`}
           >
+            {item.pull && (
+              <p className="display reviewCard__pull">{item.pull}</p>
+            )}
             <blockquote className="reviewCard__quote">{item.quote}</blockquote>
             <figcaption className="reviewCard__foot">
               <span className="display reviewCard__avatar" aria-hidden="true">
@@ -42,20 +45,23 @@ export default function TestimonialsPage() {
 
       <section className="container reviewClosing">
         <h2 className="display closing__title">{testimonials.closing.title}</h2>
-        <p className="closing__body">{testimonials.closing.body}</p>
-        <div className="reviewClosing__actions">
-          <Link href={testimonials.closing.bookAction.href} className="btn btn--navy">
-            {testimonials.closing.bookAction.label}
-          </Link>
+        <Link href={testimonials.closing.bookAction.href} className="btn btn--navy">
+          {testimonials.closing.bookAction.label}
+        </Link>
+      </section>
+
+      <section className="container reviewInvite">
+        <p className="reviewInvite__text">
+          <strong>{testimonials.leaveReview.title}</strong> {testimonials.leaveReview.body}{" "}
           <Link
-            href={testimonials.closing.action.href}
-            className="btn btn--outline"
+            href={testimonials.leaveReview.action.href}
+            className="reviewInvite__link"
             target="_blank"
             rel="noopener noreferrer"
           >
-            {testimonials.closing.action.label}
+            {testimonials.leaveReview.action.label}
           </Link>
-        </div>
+        </p>
       </section>
     </>
   );
