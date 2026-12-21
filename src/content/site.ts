@@ -554,8 +554,10 @@ export const site = {
     paragraphs: [
       "I'm Nathan Shears, a Sport Psychologist in Training. I'm currently enrolled in a Professional Doctorate in Sport and Exercise Psychology at the University of Portsmouth.",
       "Growing up, I've always been an all-rounder when it comes to sport, with knowledge and experience across a wide range of sports, and extensive experience in football, racket sports and esports.",
-      "I've always been fascinated by the mental side of sport. That's what fostered my passion, not only for helping athletes overcome mental challenges, but for helping them use their mind to their advantage.",
     ],
+
+    statement:
+      "I've always been fascinated by the mental side of sport. That's what fostered my passion, not only for helping athletes overcome mental challenges, but for helping them use their mind to their advantage.",
 
     howIWork: {
       title: 'How I work',

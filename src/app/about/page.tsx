@@ -28,16 +28,6 @@ export default function AboutPage() {
           />
         </div>
 
-        <div className="aboutGrid__quals">
-          <h2 className="display aboutGrid__howTitle">{about.qualifications.title}</h2>
-          <ul className="qualList">
-            {about.qualifications.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <p className="aboutGrid__note">{about.qualifications.note}</p>
-        </div>
-
         <div className="aboutGrid__text">
           <div className="aboutGrid__prose">
             {about.paragraphs.map((paragraph, index) => (
@@ -50,19 +40,35 @@ export default function AboutPage() {
               </p>
             ))}
           </div>
-
-          <div className="aboutGrid__how">
-            <h2 className="display aboutGrid__howTitle">{about.howIWork.title}</h2>
-            <ul className="howRows">
-              {about.howIWork.points.map((point) => (
-                <li key={point.lead} className="howRows__item">
-                  <h3 className="howRows__lead display">{point.lead}</h3>
-                  <p className="howRows__body">{point.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
+      </section>
+
+      <section className="statementBand">
+        <div className="container">
+          <p className="statementBand__text display">{about.statement}</p>
+        </div>
+      </section>
+
+      <section className="container aboutHow">
+        <h2 className="display aboutHow__title">{about.howIWork.title}</h2>
+        <ul className="howTiles">
+          {about.howIWork.points.map((point) => (
+            <li key={point.lead} className="howTiles__item">
+              <h3 className="howTiles__lead display">{point.lead}</h3>
+              <p className="howTiles__body">{point.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="container aboutQuals">
+        <h2 className="display aboutHow__title">{about.qualifications.title}</h2>
+        <ul className="qualRow">
+          {about.qualifications.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p className="aboutGrid__note">{about.qualifications.note}</p>
       </section>
 
       <section className="container" style={{ padding: "56px var(--gutter) 40px", textAlign: "center" }}>

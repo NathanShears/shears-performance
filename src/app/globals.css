@@ -3033,33 +3033,7 @@ mark.todo {
   }
 }
 
-/* About: how I work rows and scope note */
-.howRows {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-width: 760px;
-}
-.howRows__item {
-  padding: 22px 0 24px;
-  border-top: 1px solid var(--border-tan);
-}
-.howRows__item:last-child {
-  border-bottom: 1px solid var(--border-tan);
-}
-.howRows__lead {
-  margin: 0 0 8px;
-  font-size: clamp(22px, 2.2vw, 28px);
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--navy);
-}
-.howRows__body {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--muted);
-}
+/* About: scope note */
 .aboutGrid__note {
   margin: 26px 0 0;
   max-width: 620px;
@@ -3068,41 +3042,141 @@ mark.todo {
   color: var(--muted);
 }
 
-/* About: photo with qualifications beneath, text alongside */
-.aboutGrid__media {
-  position: relative;
-  top: auto;
-  grid-column: 1;
-  grid-row: 1;
-}
-.aboutGrid__text {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  min-width: 0;
-}
-.aboutGrid__quals {
-  grid-column: 1;
-  grid-row: 2;
-  padding-top: 8px;
-}
-.aboutGrid__quals .qualList {
-  grid-template-columns: minmax(0, 1fr);
-}
-@media (max-width: 900px) {
-  .aboutGrid__media,
-  .aboutGrid__text,
-  .aboutGrid__quals {
-    grid-column: 1;
-    grid-row: auto;
-  }
-  .aboutGrid__quals {
-    order: 3;
-  }
-}
-
 .aboutGrid__portrait {
   aspect-ratio: 10 / 11;
 }
-.howRows__item {
-  padding: 28px 0 30px;
+
+/* About: layout, quote band, how-I-work tiles, qualifications row */
+.aboutGrid {
+  align-items: center;
+}
+.aboutGrid__media {
+  position: relative;
+  top: auto;
+}
+.aboutGrid__text {
+  min-width: 0;
+}
+.statementBand {
+  background: var(--navy);
+  color: var(--cream);
+  padding-block: clamp(64px, 9vw, 120px);
+  margin-top: 40px;
+}
+.statementBand__text {
+  margin: 0;
+  max-width: 980px;
+  font-size: clamp(26px, 3.3vw, 44px);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--cream);
+}
+.aboutHow {
+  padding-block: clamp(56px, 7vw, 96px) 24px;
+}
+.aboutHow__title {
+  margin: 0 0 28px;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1;
+  color: var(--navy);
+}
+.howTiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.howTiles__item {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 300px;
+  padding: clamp(24px, 2.6vw, 34px);
+  border-radius: 22px;
+  background: var(--tile-bg);
+  color: var(--tile-text);
+}
+.howTiles__item::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -10%;
+  right: 3%;
+  width: 48px;
+  height: 120%;
+  background: var(--tile-stripe);
+  transform: skewX(-18deg);
+  transition: transform 0.4s ease;
+}
+.howTiles__item:hover::after {
+  transform: skewX(-18deg) translateX(-26px);
+}
+.howTiles__item:nth-child(1) {
+  --tile-bg: var(--accent);
+  --tile-text: var(--navy-dark);
+  --tile-body: var(--navy-dark);
+  --tile-stripe: rgba(14, 39, 85, 0.12);
+}
+.howTiles__item:nth-child(2) {
+  --tile-bg: var(--navy);
+  --tile-text: var(--cream);
+  --tile-body: var(--on-navy-bright);
+  --tile-stripe: rgba(255, 255, 255, 0.07);
+}
+.howTiles__item:nth-child(3) {
+  --tile-bg: var(--cream-soft);
+  --tile-text: var(--navy);
+  --tile-body: var(--ink-soft);
+  --tile-stripe: rgba(19, 49, 104, 0.07);
+}
+.howTiles__lead {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.howTiles__body {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--tile-body);
+}
+.aboutQuals {
+  padding-block: 56px 20px;
+}
+.qualRow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px;
+}
+.qualRow li {
+  border-top: 3px solid var(--navy);
+  padding-top: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--navy);
+}
+@media (max-width: 900px) {
+  .howTiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .howTiles__item {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .howTiles__item::after {
+    transition: none;
+  }
 }
