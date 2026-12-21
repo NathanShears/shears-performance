@@ -609,7 +609,7 @@ export const site = {
         lead: "In the words of the people I've ",
         highlight: 'worked with.',
       } satisfies SplitHeading,
-      intro: 'Real words, from real people.',
+      intro: "Real words from people I've worked with.",
     },
 
     items: [
