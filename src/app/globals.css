@@ -1599,11 +1599,13 @@ textarea.field__input {
 .contactLines li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 16px;
+  gap: 12px;
+  font-size: 19px;
   color: var(--muted);
 }
 .contactLines svg {
+  width: 24px;
+  height: 24px;
   color: var(--navy);
   flex: 0 0 auto;
 }
