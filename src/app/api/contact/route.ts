@@ -5,7 +5,7 @@ export async function POST(req: NextRequest) {
   try {
     const { name, email, interest, message } = await req.json();
 
-    if (!email || !message) {
+    if (!email) {
       return NextResponse.json(
         { error: 'Missing required fields.' },
         { status: 400 }
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
         Interested in: ${interest || '—'}
 
         Message:
-        ${message}
+        ${message || '(No message, they just sent the form.)'}
       `,
     });
 

@@ -4,11 +4,12 @@ import Link from "next/link";
 import { ArrowLink } from "@/components/arrow-link";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { PageHero } from "@/components/page-hero";
+import { ReviewQuote } from "@/components/review-quote";
 import {
   BreadcrumbStructuredData,
   FaqStructuredData,
 } from "@/components/structured-data";
-import { routes, site } from "@/content/site";
+import { reviews, routes, site } from "@/content/site";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata("anxiety");
@@ -67,6 +68,8 @@ export default function PerformanceAnxietyPage() {
           <p style={{ marginTop: 24 }}>{anxiety.help.note}</p>
         </div>
       </section>
+
+      <ReviewQuote review={reviews.shaun} />
 
       <section className="container" style={{ padding: "20px var(--gutter)" }}>
         <div className="grid grid--2">

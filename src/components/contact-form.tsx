@@ -159,7 +159,6 @@ export function ContactForm({ initialInterest }: { initialInterest?: string }) {
             className="field__input"
             name="message"
             rows={4}
-            required
             placeholder={form.message.placeholder}
           />
         </label>

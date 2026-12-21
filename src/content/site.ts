@@ -36,6 +36,8 @@ export type Testimonial = {
   quote: string;
   /** Short phrase lifted word for word from the quote, shown above it. */
   pull?: string;
+  /** A sentence lifted word for word from the quote, for short placements. */
+  excerpt?: string;
   name: string;
   role: string;
 };
@@ -91,6 +93,8 @@ const testimonials = {
     quote:
       "Nathan created some fantastic sport psychology resources for our players at CM Performance UK, and they added real value to our coaching programme. The content was practical, engaging, and helped our players better understand confidence, resilience, mindset, and dealing with pressure. It gave us another layer of support beyond the technical and physical side of the game, and I'd highly recommend Nathan to any coach or organisation looking to develop the mental side of performance.",
     pull: 'Added real value to our coaching programme',
+    excerpt:
+      "It gave us another layer of support beyond the technical and physical side of the game, and I'd highly recommend Nathan to any coach or organisation looking to develop the mental side of performance.",
     name: 'Francis',
     role: 'Football coach, CM Performance UK',
   },
@@ -98,6 +102,8 @@ const testimonials = {
     quote:
       'Nathan has given me expert advice and avenues to help progress my mentality in the game of darts allowing me to achieve more due to these sessions. Very down to earth easy going sessions but never sways away from the session focus. Absolutely recommend.',
     pull: 'Very down to earth',
+    excerpt:
+      'Very down to earth easy going sessions but never sways away from the session focus.',
     name: 'Shaun',
     role: 'ADC darts player',
   },
@@ -112,10 +118,15 @@ const testimonials = {
     quote:
       'I would like to thank Nathan for his exceptional service. I began using his service in October and have bi-weekly meetings to help me gain confidence within myself as well as help develop skills I already had. I was impressed with the amount of external work Nathan does between sessions to ensure each one has been planned and tailored specifically to my needs, resulting in a strong session in which I learnt skills and exercises that I could utilise within a sport setting. I would definitely recommend Nathan as he is very kind and supportive individual who will help anyone throughout their sporting journey.',
     pull: 'Planned and tailored specifically to my needs',
+    excerpt:
+      'I was impressed with the amount of external work Nathan does between sessions to ensure each one has been planned and tailored specifically to my needs.',
     name: 'Ben',
     role: 'Rugby player, University of Winchester',
   },
 } satisfies Record<string, Testimonial>;
+
+/** The individual reviews, for placing one beside a call to action. */
+export const reviews = testimonials;
 
 /** Shared so the first-session wording only has to be right in one place. */
 const firstSession = {
@@ -646,7 +657,7 @@ export const site = {
     next: {
       title: 'What happens next',
       steps: [
-        { lead: 'You send a message', body: "Use the form, email me or message me on WhatsApp. Tell me a little about what you're looking for." },
+        { lead: 'You send a message', body: "Use the form, email me or message me on WhatsApp. A line about what you're looking for is plenty." },
         { lead: 'I reply', body: "I'll get back to you to arrange what suits you: a free 30-minute call, or your first session if you already know what you want." },
         { lead: 'We get started', body: "We talk through what you want to achieve and plan from there. You can stop at any time." },
       ],
@@ -672,8 +683,8 @@ export const site = {
         ],
       },
       message: {
-        label: 'Message',
-        placeholder: "Tell me a little about what you're looking for…",
+        label: 'Message (optional)',
+        placeholder: "A line or two is plenty, or just send it as it is.",
       },
       privacy: {
         before: 'Your message goes to my email inbox. See the ',

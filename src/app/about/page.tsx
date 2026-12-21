@@ -3,8 +3,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 import { PageHero } from "@/components/page-hero";
+import { ReviewQuote } from "@/components/review-quote";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
-import { routes, site } from "@/content/site";
+import { reviews, routes, site } from "@/content/site";
 import { pageMetadata } from "@/lib/page-metadata";
 
 const { about } = site;
@@ -71,6 +72,8 @@ export default function AboutPage() {
           ))}
         </ul>
       </section>
+
+      <ReviewQuote review={reviews.francis} />
 
       <section className="container" style={{ padding: "56px var(--gutter) 40px", textAlign: "center" }}>
         <h2 className="display closing__title">{about.closing.title}</h2>

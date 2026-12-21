@@ -3,12 +3,13 @@ import Link from "next/link";
 
 import { FaqAccordion } from "@/components/faq-accordion";
 import { PageHero } from "@/components/page-hero";
+import { ReviewQuote } from "@/components/review-quote";
 import { PricingCards } from "@/components/pricing-cards";
 import {
   BreadcrumbStructuredData,
   FaqStructuredData,
 } from "@/components/structured-data";
-import { routes, site } from "@/content/site";
+import { reviews, routes, site } from "@/content/site";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata("how");
@@ -88,6 +89,8 @@ export default function HowIHelpPage() {
           ))}
         </div>
       </section>
+
+      <ReviewQuote review={reviews.ben} />
 
       {/* ------------------------------------------- first session + terms */}
       <section className="container" style={{ padding: "50px var(--gutter) 20px" }}>

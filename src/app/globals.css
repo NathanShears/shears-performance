@@ -3580,3 +3580,45 @@ mark.todo {
     min-height: 40px;
   }
 }
+
+/* A review set beside a call to action, on pages that are not the Reviews page. */
+.reviewInline {
+  max-width: 900px;
+  padding-block: 28px;
+}
+.reviewInline__card {
+  position: relative;
+  margin: 0;
+  padding: clamp(26px, 3.4vw, 40px) clamp(24px, 3.6vw, 44px);
+  padding-left: clamp(30px, 4vw, 52px);
+  background: var(--cream-soft);
+  border: 1px solid var(--border-tan);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.reviewInline__card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 8px;
+  background: var(--accent);
+}
+.reviewInline__quote {
+  margin: 0 0 18px;
+  font-size: clamp(19px, 2.1vw, 25px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+}
+.reviewInline__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.reviewInline__who strong {
+  color: var(--navy);
+}
