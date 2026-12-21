@@ -2582,42 +2582,61 @@ mark.todo {
   --fill: var(--cream);
   --fill-text: var(--navy-dark);
 }
-/* Glass: frosted, translucent, with a bright rim. Needs something behind it. */
-.btn--glass {
+/* Glass on hover: on dark backgrounds the button frosts over instead of
+   filling solid, keeping a bright rim. */
+.heroBand .btn--accent:not(:disabled),
+.ctaBand .btn--accent:not(:disabled),
+.howSplit .btn--accent:not(:disabled),
+.tier--featured .btn--accent:not(:disabled),
+.serviceCard--dark .btn--accent:not(:disabled),
+.btn--ghostLight:not(:disabled),
+.btn--ghostAccent:not(:disabled) {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    color 0.3s ease,
+    transform 0.15s ease;
+}
+.heroBand .btn--accent:not(:disabled):hover,
+.ctaBand .btn--accent:not(:disabled):hover,
+.howSplit .btn--accent:not(:disabled):hover,
+.tier--featured .btn--accent:not(:disabled):hover,
+.serviceCard--dark .btn--accent:not(:disabled):hover,
+.btn--ghostLight:not(:disabled):hover,
+.btn--ghostAccent:not(:disabled):hover,
+.heroBand .btn--accent:not(:disabled):focus-visible,
+.ctaBand .btn--accent:not(:disabled):focus-visible,
+.howSplit .btn--accent:not(:disabled):focus-visible,
+.tier--featured .btn--accent:not(:disabled):focus-visible,
+.serviceCard--dark .btn--accent:not(:disabled):focus-visible,
+.btn--ghostLight:not(:disabled):focus-visible,
+.btn--ghostAccent:not(:disabled):focus-visible {
   color: var(--cream);
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.22),
-    rgba(255, 255, 255, 0.07)
-  );
-  border: 1px solid rgba(255, 255, 255, 0.38);
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
   -webkit-backdrop-filter: blur(14px) saturate(1.6);
   backdrop-filter: blur(14px) saturate(1.6);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    0 10px 30px -14px rgba(0, 0, 0, 0.5);
-  transition:
-    background 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.2s ease;
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 14px 32px -14px rgba(0, 0, 0, 0.55);
 }
-.btn--glass::before {
-  display: none;
-}
-.btn--glass:not(:disabled):hover,
-.btn--glass:not(:disabled):focus-visible {
-  color: var(--cream);
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.34),
-    rgba(255, 255, 255, 0.14)
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
-    0 16px 36px -14px rgba(0, 0, 0, 0.55);
-  transform: translateY(-2px);
+.heroBand .btn--accent:not(:disabled):hover::before,
+.ctaBand .btn--accent:not(:disabled):hover::before,
+.howSplit .btn--accent:not(:disabled):hover::before,
+.tier--featured .btn--accent:not(:disabled):hover::before,
+.serviceCard--dark .btn--accent:not(:disabled):hover::before,
+.btn--ghostLight:not(:disabled):hover::before,
+.btn--ghostAccent:not(:disabled):hover::before,
+.heroBand .btn--accent:not(:disabled):focus-visible::before,
+.ctaBand .btn--accent:not(:disabled):focus-visible::before,
+.howSplit .btn--accent:not(:disabled):focus-visible::before,
+.tier--featured .btn--accent:not(:disabled):focus-visible::before,
+.serviceCard--dark .btn--accent:not(:disabled):focus-visible::before,
+.btn--ghostLight:not(:disabled):focus-visible::before,
+.btn--ghostAccent:not(:disabled):focus-visible::before {
+  transform: translate(-50%, -50%) scale(0);
 }
 /* An arrow that slides in, widening the button, on hover. */
 .btn--arrow {
