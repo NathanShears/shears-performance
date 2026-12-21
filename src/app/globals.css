@@ -3412,6 +3412,16 @@ mark.todo {
   transform: rotate(-16deg);
   border-radius: 120px;
   pointer-events: none;
+  transition: transform 0.4s ease;
+}
+/* Same hover as the Who I help tiles: the slash slides, the card stays put. */
+.reviewCard:hover::after {
+  transform: rotate(-16deg) translateX(-26px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reviewCard::after {
+    transition: none;
+  }
 }
 .reviewCard > * {
   position: relative;
