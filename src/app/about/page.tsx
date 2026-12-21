@@ -46,6 +46,9 @@ export default function AboutPage() {
       <section className="statementBand">
         <div className="container">
           <p className="statementBand__text display">{about.statement}</p>
+          {about.statementMore && (
+            <p className="statementBand__more">{about.statementMore}</p>
+          )}
         </div>
       </section>
 
