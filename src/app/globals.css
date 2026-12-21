@@ -2582,6 +2582,49 @@ mark.todo {
   --fill: var(--cream);
   --fill-text: var(--navy-dark);
 }
+/* An arrow that slides in, widening the button, on hover. */
+.btn--arrow {
+  gap: 0;
+}
+/* The fill sweeps in from the left and follows the button as it widens,
+   instead of the pointer-centred circle the other buttons use. */
+.btn--arrow::before {
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: auto;
+  aspect-ratio: auto;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.btn--arrow:not(:disabled):hover::before,
+.btn--arrow:not(:disabled):focus-visible::before {
+  transform: scaleX(1);
+}
+.btn--arrow .btn__arrow {
+  width: 0;
+  margin-left: 0;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.25s ease,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn--arrow:not(:disabled):hover .btn__arrow,
+.btn--arrow:not(:disabled):focus-visible .btn__arrow {
+  width: 18px;
+  margin-left: 10px;
+  opacity: 1;
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn--arrow .btn__arrow {
+    transition: none;
+  }
+}
 /* Buttons that swell slightly as the fill sweeps in. */
 .btn--grow:not(:disabled):hover,
 .btn--grow:not(:disabled):focus-visible {

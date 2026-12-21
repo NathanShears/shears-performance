@@ -78,8 +78,22 @@ export default function WhoIHelpPage() {
           </figcaption>
         </figure>
         <div className="whoProof__action">
-          <Link href={who.proof.link.href} className="btn btn--outline btn--grow">
+          <Link href={who.proof.link.href} className="btn btn--outline btn--arrow">
             {who.proof.link.label}
+            <svg
+              className="btn__arrow"
+              viewBox="0 0 20 20"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 10h12M11 5l5 5-5 5" />
+            </svg>
           </Link>
         </div>
       </section>
