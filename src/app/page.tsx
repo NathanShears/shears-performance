@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { FaqAccordion } from '@/components/faq-accordion';
+import { ArrowLink } from '@/components/arrow-link';
 import { Heading } from '@/components/heading';
 import { Marquee } from '@/components/marquee';
 import { FaqStructuredData } from '@/components/structured-data';
@@ -105,9 +106,7 @@ export default function HomePage() {
             </div>
             <h2 className="display sectionHead__title">{whoPreview.title}</h2>
           </div>
-          <Link href={whoPreview.link.href} className="arrowLink">
-            {whoPreview.link.label}
-          </Link>
+          <ArrowLink href={whoPreview.link.href} label={whoPreview.link.label} />
         </div>
 
         <ul className="whoList">
@@ -160,13 +159,11 @@ export default function HomePage() {
           </div>
           <h2 className="display teaserCard__title">{aboutPreview.title}</h2>
           <p className="teaserCard__body">{aboutPreview.body}</p>
-          <Link
+          <ArrowLink
             href={aboutPreview.link.href}
-            className="arrowLink"
+            label={aboutPreview.link.label}
             style={{ marginTop: 'auto', alignSelf: 'flex-start' }}
-          >
-            {aboutPreview.link.label}
-          </Link>
+          />
         </div>
 
         <div className="quoteCard">
@@ -207,12 +204,11 @@ export default function HomePage() {
         <div
           style={{ display: 'flex', justifyContent: 'center', marginTop: 26 }}
         >
-          <Link
+          <ArrowLink
             href={faq.link.href}
-            className="arrowLink arrowLink--accentHover"
-          >
-            {faq.link.label}
-          </Link>
+            label={faq.link.label}
+            className="arrowLink--accentHover"
+          />
         </div>
       </section>
 

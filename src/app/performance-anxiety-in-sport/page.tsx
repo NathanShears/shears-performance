@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { ArrowLink } from "@/components/arrow-link";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { PageHero } from "@/components/page-hero";
 import {
@@ -80,9 +81,10 @@ export default function PerformanceAnxietyPage() {
               <Link href={anxiety.book.action.href} className="btn btn--navy btn--sm">
                 {anxiety.book.action.label}
               </Link>
-              <Link href={anxiety.book.secondary.href} className="arrowLink">
-                {anxiety.book.secondary.label}
-              </Link>
+              <ArrowLink
+                href={anxiety.book.secondary.href}
+                label={anxiety.book.secondary.label}
+              />
             </p>
           </div>
         </div>

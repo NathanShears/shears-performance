@@ -247,8 +247,28 @@ blockquote {
     gap 0.16s ease,
     color 0.16s ease;
 }
-.arrowLink:hover {
-  gap: 12px;
+.arrowLink__text {
+  padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.arrowLink__icon {
+  flex: 0 0 auto;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.arrowLink:hover .arrowLink__text,
+.arrowLink:focus-visible .arrowLink__text {
+  background-size: 100% 2px;
+}
+.arrowLink:hover .arrowLink__icon,
+.arrowLink:focus-visible .arrowLink__icon {
+  transform: translateX(5px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrowLink__text,
+  .arrowLink__icon {
+    transition: none;
+  }
 }
 
 .arrowLink--accentHover:hover {
@@ -2582,15 +2602,15 @@ mark.todo {
   --fill: var(--cream);
   --fill-text: var(--navy-dark);
 }
-/* Glass on hover (trial, home page only): on dark backgrounds the button
+/* Glass on hover: on dark backgrounds the button
    frosts over instead of filling solid, keeping a bright rim. */
-main:has(.homeHero__copy) .heroBand .btn--accent:not(:disabled),
-main:has(.homeHero__copy) .ctaBand .btn--accent:not(:disabled),
-main:has(.homeHero__copy) .howSplit .btn--accent:not(:disabled),
-main:has(.homeHero__copy) .tier--featured .btn--accent:not(:disabled),
-main:has(.homeHero__copy) .serviceCard--dark .btn--accent:not(:disabled),
-main:has(.homeHero__copy) .btn--ghostLight:not(:disabled),
-main:has(.homeHero__copy) .btn--ghostAccent:not(:disabled) {
+.heroBand .btn--accent:not(:disabled),
+.ctaBand .btn--accent:not(:disabled),
+.howSplit .btn--accent:not(:disabled),
+.tier--featured .btn--accent:not(:disabled),
+.serviceCard--dark .btn--accent:not(:disabled),
+.btn--ghostLight:not(:disabled),
+.btn--ghostAccent:not(:disabled) {
   transition:
     background-color 0.35s ease,
     border-color 0.35s ease,
@@ -2598,20 +2618,20 @@ main:has(.homeHero__copy) .btn--ghostAccent:not(:disabled) {
     color 0.3s ease,
     transform 0.15s ease;
 }
-main:has(.homeHero__copy) .heroBand .btn--accent:not(:disabled):hover,
-main:has(.homeHero__copy) .ctaBand .btn--accent:not(:disabled):hover,
-main:has(.homeHero__copy) .howSplit .btn--accent:not(:disabled):hover,
-main:has(.homeHero__copy) .tier--featured .btn--accent:not(:disabled):hover,
-main:has(.homeHero__copy) .serviceCard--dark .btn--accent:not(:disabled):hover,
-main:has(.homeHero__copy) .btn--ghostLight:not(:disabled):hover,
-main:has(.homeHero__copy) .btn--ghostAccent:not(:disabled):hover,
-main:has(.homeHero__copy) .heroBand .btn--accent:not(:disabled):focus-visible,
-main:has(.homeHero__copy) .ctaBand .btn--accent:not(:disabled):focus-visible,
-main:has(.homeHero__copy) .howSplit .btn--accent:not(:disabled):focus-visible,
-main:has(.homeHero__copy) .tier--featured .btn--accent:not(:disabled):focus-visible,
-main:has(.homeHero__copy) .serviceCard--dark .btn--accent:not(:disabled):focus-visible,
-main:has(.homeHero__copy) .btn--ghostLight:not(:disabled):focus-visible,
-main:has(.homeHero__copy) .btn--ghostAccent:not(:disabled):focus-visible {
+.heroBand .btn--accent:not(:disabled):hover,
+.ctaBand .btn--accent:not(:disabled):hover,
+.howSplit .btn--accent:not(:disabled):hover,
+.tier--featured .btn--accent:not(:disabled):hover,
+.serviceCard--dark .btn--accent:not(:disabled):hover,
+.btn--ghostLight:not(:disabled):hover,
+.btn--ghostAccent:not(:disabled):hover,
+.heroBand .btn--accent:not(:disabled):focus-visible,
+.ctaBand .btn--accent:not(:disabled):focus-visible,
+.howSplit .btn--accent:not(:disabled):focus-visible,
+.tier--featured .btn--accent:not(:disabled):focus-visible,
+.serviceCard--dark .btn--accent:not(:disabled):focus-visible,
+.btn--ghostLight:not(:disabled):focus-visible,
+.btn--ghostAccent:not(:disabled):focus-visible {
   color: var(--cream);
   background-color: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 255, 255, 0.4);
@@ -2622,20 +2642,20 @@ main:has(.homeHero__copy) .btn--ghostAccent:not(:disabled):focus-visible {
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
     0 14px 32px -14px rgba(0, 0, 0, 0.55);
 }
-main:has(.homeHero__copy) .heroBand .btn--accent:not(:disabled):hover::before,
-main:has(.homeHero__copy) .ctaBand .btn--accent:not(:disabled):hover::before,
-main:has(.homeHero__copy) .howSplit .btn--accent:not(:disabled):hover::before,
-main:has(.homeHero__copy) .tier--featured .btn--accent:not(:disabled):hover::before,
-main:has(.homeHero__copy) .serviceCard--dark .btn--accent:not(:disabled):hover::before,
-main:has(.homeHero__copy) .btn--ghostLight:not(:disabled):hover::before,
-main:has(.homeHero__copy) .btn--ghostAccent:not(:disabled):hover::before,
-main:has(.homeHero__copy) .heroBand .btn--accent:not(:disabled):focus-visible::before,
-main:has(.homeHero__copy) .ctaBand .btn--accent:not(:disabled):focus-visible::before,
-main:has(.homeHero__copy) .howSplit .btn--accent:not(:disabled):focus-visible::before,
-main:has(.homeHero__copy) .tier--featured .btn--accent:not(:disabled):focus-visible::before,
-main:has(.homeHero__copy) .serviceCard--dark .btn--accent:not(:disabled):focus-visible::before,
-main:has(.homeHero__copy) .btn--ghostLight:not(:disabled):focus-visible::before,
-main:has(.homeHero__copy) .btn--ghostAccent:not(:disabled):focus-visible::before {
+.heroBand .btn--accent:not(:disabled):hover::before,
+.ctaBand .btn--accent:not(:disabled):hover::before,
+.howSplit .btn--accent:not(:disabled):hover::before,
+.tier--featured .btn--accent:not(:disabled):hover::before,
+.serviceCard--dark .btn--accent:not(:disabled):hover::before,
+.btn--ghostLight:not(:disabled):hover::before,
+.btn--ghostAccent:not(:disabled):hover::before,
+.heroBand .btn--accent:not(:disabled):focus-visible::before,
+.ctaBand .btn--accent:not(:disabled):focus-visible::before,
+.howSplit .btn--accent:not(:disabled):focus-visible::before,
+.tier--featured .btn--accent:not(:disabled):focus-visible::before,
+.serviceCard--dark .btn--accent:not(:disabled):focus-visible::before,
+.btn--ghostLight:not(:disabled):focus-visible::before,
+.btn--ghostAccent:not(:disabled):focus-visible::before {
   transform: translate(-50%, -50%) scale(0);
 }
 /* An arrow that slides in, widening the button, on hover. */

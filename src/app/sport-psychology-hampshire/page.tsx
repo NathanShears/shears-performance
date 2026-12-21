@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { ArrowLink } from "@/components/arrow-link";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { PageHero } from "@/components/page-hero";
 import {
@@ -47,9 +48,7 @@ export default function LocalPage() {
           <div className="panel" style={{ padding: "34px 32px" }}>
             <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{local.who.title}</h2>
             <p className="serviceCard__body" style={{ marginBottom: 14 }}>{local.who.body}</p>
-            <Link href={local.who.link.href} className="arrowLink">
-              {local.who.link.label}
-            </Link>
+            <ArrowLink href={local.who.link.href} label={local.who.link.label} />
           </div>
           <div className="panel" style={{ padding: "34px 32px" }}>
             <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{local.firstSession.title}</h2>
@@ -58,9 +57,7 @@ export default function LocalPage() {
           <div className="panel" style={{ padding: "34px 32px" }}>
             <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{local.prices.title}</h2>
             <p className="serviceCard__body" style={{ marginBottom: 14 }}>{local.prices.body}</p>
-            <Link href={local.prices.link.href} className="arrowLink">
-              {local.prices.link.label}
-            </Link>
+            <ArrowLink href={local.prices.link.href} label={local.prices.link.label} />
           </div>
           <div className="panel" style={{ padding: "34px 32px" }}>
             <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{local.book.title}</h2>
