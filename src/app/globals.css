@@ -1589,17 +1589,28 @@ textarea.field__input {
   color: var(--muted);
   max-width: 46ch;
 }
-.contactWhere {
+.contactLines {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.contactLines li {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 20px 4px 0;
   font-size: 16px;
   color: var(--muted);
 }
-.contactWhere svg {
+.contactLines svg {
   color: var(--navy);
   flex: 0 0 auto;
+}
+.contactLines a {
+  color: var(--navy);
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 .contactFormCard__alt {
   margin: 20px 0 0;

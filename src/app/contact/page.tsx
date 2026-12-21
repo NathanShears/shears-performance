@@ -50,26 +50,16 @@ export default function ContactPage() {
               </li>
             ))}
           </ol>
-          <h2 className="display contactNext__title contactNext__title--second">
-            {contact.details.title}
-          </h2>
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {contact.details.items.map((item) => (
-              <div key={item.label} className="contactRow">
-                <span className="contactRow__icon">
-                  <Icon name={item.icon} size={22} />
-                </span>
-                <div>
-                  <div className="contactRow__label">{item.label}</div>
-                  <div className="contactRow__value">{contactDetails[item.valueKey]}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="contactWhere">
-            <Icon name="pin" size={18} />
-            <span>{contactDetails.location}</span>
-          </p>
+          <ul className="contactLines">
+            <li>
+              <Icon name="mail" size={18} />
+              <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
+            </li>
+            <li>
+              <Icon name="pin" size={18} />
+              <span>{contactDetails.location}</span>
+            </li>
+          </ul>
         </div>
 
         <div className="contactFormCard">

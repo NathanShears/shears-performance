@@ -653,13 +653,6 @@ export const site = {
 
     whatsappLine: { before: 'Prefer to chat?', label: 'Message me on WhatsApp' },
 
-    details: {
-      title: 'Or email me directly',
-      items: [
-        { icon: 'mail', label: 'Email', valueKey: 'email' },
-      ] as { icon: IconName; label: string; valueKey: 'email' | 'location' }[],
-    },
-
     form: {
       title: 'Send a message',
       name: { label: 'Your name', placeholder: 'Jane Doe' },
