@@ -559,10 +559,19 @@ export const site = {
 
     howIWork: {
       title: 'How I work',
-      paragraphs: [
-        "My approach is integrated and flexible. I work with you, not on you, so what we do is shaped around your goals, your preferences and what's actually working.",
-        "Everything starts with a free 30-minute discovery call. If it feels right we'll agree what to work on, and I plan each session around you. I see people in person in Hampshire, and online from anywhere.",
-        'Sport psychology is not a replacement for therapy. If you need clinical support, I will say so and refer you to a therapist.',
+      points: [
+        {
+          lead: 'I work with you, not on you.',
+          body: "My approach is integrated and flexible. What we do is shaped around your goals, your preferences and what's actually working.",
+        },
+        {
+          lead: 'Every session is planned around you.',
+          body: 'I plan each session around where you are and what you want to achieve, not from a fixed programme.',
+        },
+        {
+          lead: 'Start however suits you.',
+          body: 'Begin with a free 30-minute call, or book a session straight away if you already know what you want. In person in Hampshire, or online from anywhere.',
+        },
       ],
     },
 
@@ -575,6 +584,7 @@ export const site = {
         'Level 3 Safeguarding',
         'Level 2 Counselling Skills',
       ],
+      note: "Sport psychology is not a replacement for therapy. If you need clinical support, I'll say so and refer you to a therapist.",
     },
 
     closing: {

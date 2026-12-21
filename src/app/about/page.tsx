@@ -43,13 +43,14 @@ export default function AboutPage() {
 
           <div className="aboutGrid__how">
             <h2 className="display aboutGrid__howTitle">{about.howIWork.title}</h2>
-            <div className="aboutGrid__prose">
-              {about.howIWork.paragraphs.map((paragraph) => (
-                <p key={paragraph} style={{ margin: 0 }}>
-                  {paragraph}
-                </p>
+            <ul className="howRows">
+              {about.howIWork.points.map((point) => (
+                <li key={point.lead} className="howRows__item">
+                  <h3 className="howRows__lead display">{point.lead}</h3>
+                  <p className="howRows__body">{point.body}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           <div className="aboutGrid__how">
@@ -59,6 +60,7 @@ export default function AboutPage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            <p className="aboutGrid__note">{about.qualifications.note}</p>
           </div>
         </div>
       </section>
