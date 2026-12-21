@@ -696,9 +696,20 @@ blockquote {
 
 .faq__sign {
   color: var(--navy);
-  font-size: 22px;
   flex: 0 0 auto;
-  line-height: 1;
+  line-height: 0;
+  display: inline-flex;
+  transition: transform 0.3s ease;
+}
+
+.faq__question[aria-expanded="true"] .faq__sign {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__sign {
+    transition: none;
+  }
 }
 
 .faq__answer {
@@ -2184,8 +2195,9 @@ textarea.field__input {
     gap: 12px;
   }
 
-  .faq__sign {
-    font-size: 20px;
+  .faq__sign svg {
+    width: 18px;
+    height: 18px;
   }
 
   .faq__answer {
