@@ -43,6 +43,15 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="container aboutQuals">
+        <ul className="qualRow">
+          {about.qualifications.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p className="aboutGrid__note">{about.qualifications.note}</p>
+      </section>
+
       <section className="statementBand">
         <div className="container">
           <p className="statementBand__text display">{about.statement}</p>
@@ -62,16 +71,6 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="container aboutQuals">
-        <h2 className="display aboutHow__title">{about.qualifications.title}</h2>
-        <ul className="qualRow">
-          {about.qualifications.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <p className="aboutGrid__note">{about.qualifications.note}</p>
       </section>
 
       <section className="container" style={{ padding: "56px var(--gutter) 40px", textAlign: "center" }}>

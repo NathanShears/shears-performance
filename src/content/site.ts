@@ -543,7 +543,7 @@ export const site = {
       eyebrow: 'About me',
       title: { lead: 'Nathan ', highlight: 'Shears' } satisfies SplitHeading,
       intro:
-        'Sport Psychologist in Training, helping athletes, teams and performers use the mental side of their game.',
+        'Sport Psychologist in Training, helping athletes, teams and performers get more from the mental side of their game.',
     },
 
     portrait: {
