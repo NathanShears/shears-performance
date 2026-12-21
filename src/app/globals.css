@@ -1589,6 +1589,18 @@ textarea.field__input {
   color: var(--muted);
   max-width: 46ch;
 }
+.contactWhere {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 4px 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+.contactWhere svg {
+  color: var(--navy);
+  flex: 0 0 auto;
+}
 .contactFormCard__alt {
   margin: 20px 0 0;
   text-align: center;

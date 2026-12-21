@@ -66,6 +66,10 @@ export default function ContactPage() {
               </div>
             ))}
           </div>
+          <p className="contactWhere">
+            <Icon name="pin" size={18} />
+            <span>{contactDetails.location}</span>
+          </p>
         </div>
 
         <div className="contactFormCard">

@@ -654,10 +654,9 @@ export const site = {
     whatsappLine: { before: 'Prefer to chat?', label: 'Message me on WhatsApp' },
 
     details: {
-      title: 'Or reach me directly',
+      title: 'Or email me directly',
       items: [
         { icon: 'mail', label: 'Email', valueKey: 'email' },
-        { icon: 'pin', label: 'Where', valueKey: 'location' },
       ] as { icon: IconName; label: string; valueKey: 'email' | 'location' }[],
     },
 
