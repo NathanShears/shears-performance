@@ -577,9 +577,10 @@ export const site = {
       ],
     },
 
-    actions: {
-      primary: { label: 'See how I can help', href: routes.how },
-      secondary: { label: "Let's connect", href: routes.contact },
+    closing: {
+      title: "Not sure if it's for you?",
+      body: "That's exactly what the free discovery call is for. No commitment, just a conversation.",
+      action: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
     },
   },
 

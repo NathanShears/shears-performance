@@ -19,7 +19,6 @@ export default function AboutPage() {
 
       <section className="container aboutGrid">
         <div className="aboutGrid__media">
-          <div aria-hidden="true" className="aboutGrid__mediaShadow" />
           <Image
             src={about.portrait.src}
             alt={about.portrait.alt}
@@ -31,8 +30,12 @@ export default function AboutPage() {
 
         <div>
           <div className="aboutGrid__prose">
-            {about.paragraphs.map((paragraph) => (
-              <p key={paragraph} style={{ margin: 0 }}>
+            {about.paragraphs.map((paragraph, index) => (
+              <p
+                key={paragraph}
+                className={index === 0 ? "aboutGrid__lead display" : undefined}
+                style={{ margin: 0 }}
+              >
                 {paragraph}
               </p>
             ))}
@@ -49,34 +52,23 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="panel aboutGrid__quals">
-            <div
-              className="eyebrow eyebrow--onNavy"
-              style={{ letterSpacing: "0.18em", marginBottom: 22 }}
-            >
-              {about.qualifications.title}
-            </div>
-            <div className="qualGrid">
+          <div className="aboutGrid__how">
+            <h2 className="display aboutGrid__howTitle">{about.qualifications.title}</h2>
+            <ul className="qualList">
               {about.qualifications.items.map((item) => (
-                <div key={item} className="ruledItem">
-                  <span aria-hidden="true" className="ruledItem__marker" />
-                  <span className="ruledItem__label" style={{ fontSize: 15.5 }}>
-                    {item}
-                  </span>
-                </div>
+                <li key={item}>{item}</li>
               ))}
-            </div>
-          </div>
-
-          <div className="aboutGrid__actions">
-            <Link href={about.actions.primary.href} className="btn btn--navy btn--sm">
-              {about.actions.primary.label}
-            </Link>
-            <Link href={about.actions.secondary.href} className="btn btn--outline btn--sm">
-              {about.actions.secondary.label}
-            </Link>
+            </ul>
           </div>
         </div>
+      </section>
+
+      <section className="container" style={{ padding: "56px var(--gutter) 40px", textAlign: "center" }}>
+        <h2 className="display closing__title">{about.closing.title}</h2>
+        <p className="closing__body">{about.closing.body}</p>
+        <Link href={about.closing.action.href} className="btn btn--navy">
+          {about.closing.action.label}
+        </Link>
       </section>
     </>
   );

@@ -1463,14 +1463,6 @@ textarea.field__input {
   top: 100px;
 }
 
-.aboutGrid__mediaShadow {
-  position: absolute;
-  inset: 18px -16px -18px 16px;
-  background: var(--accent);
-  border-radius: 20px;
-  z-index: 0;
-}
-
 .aboutGrid__portrait {
   position: relative;
   z-index: 1;
@@ -1493,23 +1485,10 @@ textarea.field__input {
   max-width: 620px;
 }
 
-.aboutGrid__quals {
-  margin-top: 40px;
-  border-radius: 22px;
-  padding: 34px;
-}
-
 .qualGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px 30px;
-}
-
-.aboutGrid__actions {
-  margin-top: 34px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1805,8 +1784,7 @@ textarea.field__input {
     gap: 36px;
   }
 
-  /* Drops the sticky behaviour but stays positioned, so the offset accent
-     block behind the portrait still resolves against this element. */
+  /* Drops the sticky behaviour on narrow screens. */
   .aboutGrid__media {
     position: relative;
     top: auto;
@@ -2230,11 +2208,6 @@ textarea.field__input {
     max-width: none;
   }
 
-  .aboutGrid__mediaShadow {
-    inset: 14px -10px -14px 10px;
-    border-radius: 18px;
-  }
-
   .aboutGrid__portrait {
     border-radius: 18px;
   }
@@ -2242,26 +2215,6 @@ textarea.field__input {
   .aboutGrid__prose {
     font-size: 15.5px;
     gap: 16px;
-  }
-
-  .aboutGrid__quals {
-    margin-top: 28px;
-    border-radius: 20px;
-    padding: 26px 20px;
-  }
-
-  .aboutGrid__quals .ruledItem__label {
-    font-size: 14px;
-  }
-
-  .aboutGrid__actions {
-    margin-top: 26px;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .aboutGrid__actions .btn {
-    width: 100%;
   }
 
   /* -------------------------------------------------------- testimonials */
@@ -2480,7 +2433,7 @@ textarea.field__input {
 
 .aboutGrid__how {
   grid-column: 1 / -1;
-  padding: 10px 0 0;
+  padding: 44px 0 0;
 }
 
 .aboutGrid__howTitle {
@@ -3049,4 +3002,33 @@ mark.todo {
 .whoProof__link:hover,
 .whoProof__link:focus-visible {
   color: var(--accent-dark);
+}
+
+/* About: lead paragraph and qualifications */
+.aboutGrid__lead {
+  font-size: clamp(22px, 2.3vw, 28px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--navy);
+}
+.qualList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  max-width: 760px;
+}
+.qualList li {
+  padding: 14px 0;
+  border-top: 1px solid var(--border-tan);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy);
+}
+@media (max-width: 620px) {
+  .qualList {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
