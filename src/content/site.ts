@@ -638,7 +638,7 @@ export const site = {
       eyebrow: 'Get Started',
       title: { lead: 'Ready to ', highlight: 'get started?' } satisfies SplitHeading,
       intro:
-        "Send me a message and I'll reply to arrange a free 30-minute call, or message me on WhatsApp.",
+        "Send me a message and I'll reply to arrange a free 30-minute call or your first session, or message me on WhatsApp.",
       whatsappCta: 'Message me on WhatsApp',
     },
 
@@ -646,8 +646,8 @@ export const site = {
       title: 'What happens next',
       steps: [
         { lead: 'You send a message', body: "Use the form, email me or message me on WhatsApp. Tell me a little about what you're looking for." },
-        { lead: 'I reply', body: "I'll get back to you to arrange a free 30-minute call at a time that suits you." },
-        { lead: 'We talk it through', body: "No commitment. If it feels like a fit, we plan a first session together. If not, that's fine." },
+        { lead: 'I reply', body: "I'll get back to you to arrange what suits you: a free 30-minute call, or your first session if you already know what you want." },
+        { lead: 'We get started', body: "We talk through what you want to achieve and plan from there. You can stop at any time." },
       ],
     },
 
