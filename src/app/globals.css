@@ -3021,7 +3021,8 @@ mark.todo {
 }
 .whoProof__figure {
   margin: 0;
-  max-width: 900px;
+  max-width: none;
+  text-align: left;
   padding-left: clamp(20px, 3vw, 36px);
   border-left: 6px solid var(--accent);
 }
