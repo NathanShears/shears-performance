@@ -17,12 +17,12 @@ export default function WhoIHelpPage() {
       <BreadcrumbStructuredData name="Who I help" path={routes.who} />
       <PageHero {...who.hero} />
 
-      <section className="container whoRowsWrap">
-        <ul className="whoRows">
+      <section className="container whoTilesWrap">
+        <ul className="whoTiles">
           {who.cards.map((card) => (
-            <li key={card.title} className="whoRows__item">
-              <h2 className="whoRows__title display">{card.title}</h2>
-              <p className="whoRows__body">{card.body}</p>
+            <li key={card.title} className="whoTiles__item">
+              <h2 className="whoTiles__title display">{card.title}</h2>
+              <p className="whoTiles__body">{card.body}</p>
             </li>
           ))}
         </ul>
