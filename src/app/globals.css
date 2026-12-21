@@ -3067,3 +3067,42 @@ mark.todo {
   line-height: 1.6;
   color: var(--muted);
 }
+
+/* About: photo with qualifications beneath, text alongside */
+.aboutGrid__media {
+  position: relative;
+  top: auto;
+  grid-column: 1;
+  grid-row: 1;
+}
+.aboutGrid__text {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+.aboutGrid__quals {
+  grid-column: 1;
+  grid-row: 2;
+  padding-top: 8px;
+}
+.aboutGrid__quals .qualList {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 900px) {
+  .aboutGrid__media,
+  .aboutGrid__text,
+  .aboutGrid__quals {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .aboutGrid__quals {
+    order: 3;
+  }
+}
+
+.aboutGrid__portrait {
+  aspect-ratio: 10 / 11;
+}
+.howRows__item {
+  padding: 28px 0 30px;
+}

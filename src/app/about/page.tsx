@@ -28,7 +28,17 @@ export default function AboutPage() {
           />
         </div>
 
-        <div>
+        <div className="aboutGrid__quals">
+          <h2 className="display aboutGrid__howTitle">{about.qualifications.title}</h2>
+          <ul className="qualList">
+            {about.qualifications.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p className="aboutGrid__note">{about.qualifications.note}</p>
+        </div>
+
+        <div className="aboutGrid__text">
           <div className="aboutGrid__prose">
             {about.paragraphs.map((paragraph, index) => (
               <p
@@ -51,16 +61,6 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="aboutGrid__how">
-            <h2 className="display aboutGrid__howTitle">{about.qualifications.title}</h2>
-            <ul className="qualList">
-              {about.qualifications.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p className="aboutGrid__note">{about.qualifications.note}</p>
           </div>
         </div>
       </section>
