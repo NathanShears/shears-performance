@@ -2582,6 +2582,43 @@ mark.todo {
   --fill: var(--cream);
   --fill-text: var(--navy-dark);
 }
+/* Glass: frosted, translucent, with a bright rim. Needs something behind it. */
+.btn--glass {
+  color: var(--cream);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.07)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 30px -14px rgba(0, 0, 0, 0.5);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+.btn--glass::before {
+  display: none;
+}
+.btn--glass:not(:disabled):hover,
+.btn--glass:not(:disabled):focus-visible {
+  color: var(--cream);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0.14)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 16px 36px -14px rgba(0, 0, 0, 0.55);
+  transform: translateY(-2px);
+}
 /* An arrow that slides in, widening the button, on hover. */
 .btn--arrow {
   gap: 0;

@@ -50,7 +50,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href={hero.secondaryCta.href}
-                className="btn btn--ghostLight"
+                className="btn btn--ghostLight btn--glass"
               >
                 {hero.secondaryCta.label}
               </Link>

@@ -58,11 +58,25 @@ export default function TestimonialsPage() {
           </div>
           <Link
             href={testimonials.leaveReview.action.href}
-            className="btn btn--outline btn--sm btn--grow"
+            className="btn btn--outline btn--sm btn--arrow"
             target="_blank"
             rel="noopener noreferrer"
           >
             {testimonials.leaveReview.action.label}
+            <svg
+              className="btn__arrow"
+              viewBox="0 0 20 20"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 10h12M11 5l5 5-5 5" />
+            </svg>
           </Link>
         </div>
       </section>
