@@ -15,7 +15,13 @@ export default function WhoIHelpPage() {
   return (
     <>
       <BreadcrumbStructuredData name="Who I help" path={routes.who} />
-      <PageHero {...who.hero} />
+      <PageHero {...who.hero}>
+        <div className="heroBand__actions">
+          <Link href={who.closing.action.href} className="btn btn--accent">
+            {who.closing.action.label}
+          </Link>
+        </div>
+      </PageHero>
 
       <section className="container whoTilesWrap">
         <ul className="whoTiles">
@@ -49,6 +55,20 @@ export default function WhoIHelpPage() {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="container whoProof">
+        <figure className="whoProof__figure">
+          <blockquote className="whoProof__quote display">
+            {who.proof.quote}
+          </blockquote>
+          <figcaption className="whoProof__caption">
+            <strong>{who.proof.name}</strong>, {who.proof.role}. {who.proof.label}.{" "}
+            <Link href={who.proof.link.href} className="whoProof__link">
+              {who.proof.link.label}
+            </Link>
+          </figcaption>
+        </figure>
       </section>
 
       <section className="container" style={{ padding: "56px var(--gutter) 40px", textAlign: "center" }}>

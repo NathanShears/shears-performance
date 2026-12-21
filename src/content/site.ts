@@ -419,6 +419,15 @@ export const site = {
       },
     },
 
+    proof: {
+      label: 'From earlier voluntary work',
+      quote:
+        'I was impressed with the amount of external work Nathan does between sessions to ensure each one has been planned and tailored specifically to my needs.',
+      name: 'Ben',
+      role: 'Rugby player, University of Winchester',
+      link: { label: 'Read more reviews', href: routes.testimonials },
+    },
+
     closing: {
       title: "Not sure if it's for you?",
       body: "That's exactly what the free discovery call is for. No commitment, just a conversation.",
