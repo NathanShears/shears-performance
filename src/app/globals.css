@@ -1351,13 +1351,6 @@ textarea.field__input {
     --header-height: 58px;
   }
 
-  /* The header goes solid navy so it reads as one piece with the hero band
-     beneath it, as in the mobile design. */
-  .header {
-    background: var(--navy-dark);
-    border-bottom-color: transparent;
-  }
-
   .brand__mark {
     width: 32px;
     height: 32px;
@@ -1366,13 +1359,11 @@ textarea.field__input {
 
   .brand__top {
     font-size: 13px;
-    color: var(--cream);
   }
 
   .brand__bottom {
     font-size: 8px;
     letter-spacing: 0.28em;
-    color: var(--on-navy-muted);
   }
 
   .nav,
@@ -1382,29 +1373,10 @@ textarea.field__input {
 
   .header__menuBtn {
     display: inline-flex;
-    border-color: transparent;
-    color: var(--cream);
   }
 
   .header__drawer {
     display: flex;
-    background: var(--navy-dark);
-    border-top-color: rgba(244, 160, 32, 0.18);
-  }
-
-  .header__drawer .nav__link {
-    color: var(--cream);
-  }
-
-  .header__drawer .nav__link[aria-current='page']::after {
-    background: var(--accent);
-  }
-
-  /* The navy CTA would disappear into the navy drawer. */
-  .header__drawer .btn--navy {
-    background: var(--accent);
-    color: var(--navy-dark);
-    font-weight: 700;
   }
 
   .section {
@@ -1442,14 +1414,28 @@ textarea.field__input {
     opacity: 0.55;
   }
 
-  /* Portrait between the copy and the stats, per the mobile design. */
+  /* One column: the portrait sits straight after the buttons, ahead of the
+     review quotes, so visitors see who they'd be working with. */
   .homeHero__grid {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      'copy'
-      'media';
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     padding-block: 56px 44px;
-    gap: 32px 0;
+  }
+
+  .homeHero__copy {
+    display: contents;
+  }
+
+  .homeHero__media {
+    order: 1;
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  .homeHero__quotes {
+    order: 2;
   }
 
   .homeHero__media {
@@ -1530,7 +1516,6 @@ textarea.field__input {
 
   .homeHero__grid {
     padding-block: 34px 26px;
-    gap: 22px 0;
   }
 
   .homeHero__title {
@@ -2072,8 +2057,7 @@ mark.todo {
 .tier--featured .btn--accent:not(:disabled),
 .serviceCard--dark .btn--accent:not(:disabled),
 .btn--ghostLight:not(:disabled),
-.btn--ghostAccent:not(:disabled),
-.header__drawer .btn--navy:not(:disabled) {
+.btn--ghostAccent:not(:disabled) {
   transition:
     background-color 0.35s ease,
     border-color 0.35s ease,
@@ -2088,15 +2072,13 @@ mark.todo {
 .serviceCard--dark .btn--accent:not(:disabled):hover,
 .btn--ghostLight:not(:disabled):hover,
 .btn--ghostAccent:not(:disabled):hover,
-.header__drawer .btn--navy:not(:disabled):hover,
 .heroBand .btn--accent:not(:disabled):focus-visible,
 .ctaBand .btn--accent:not(:disabled):focus-visible,
 .howSplit .btn--accent:not(:disabled):focus-visible,
 .tier--featured .btn--accent:not(:disabled):focus-visible,
 .serviceCard--dark .btn--accent:not(:disabled):focus-visible,
 .btn--ghostLight:not(:disabled):focus-visible,
-.btn--ghostAccent:not(:disabled):focus-visible,
-.header__drawer .btn--navy:not(:disabled):focus-visible {
+.btn--ghostAccent:not(:disabled):focus-visible {
   color: var(--cream);
   background-color: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 255, 255, 0.4);
@@ -2114,15 +2096,13 @@ mark.todo {
 .serviceCard--dark .btn--accent:not(:disabled):hover::before,
 .btn--ghostLight:not(:disabled):hover::before,
 .btn--ghostAccent:not(:disabled):hover::before,
-.header__drawer .btn--navy:not(:disabled):hover::before,
 .heroBand .btn--accent:not(:disabled):focus-visible::before,
 .ctaBand .btn--accent:not(:disabled):focus-visible::before,
 .howSplit .btn--accent:not(:disabled):focus-visible::before,
 .tier--featured .btn--accent:not(:disabled):focus-visible::before,
 .serviceCard--dark .btn--accent:not(:disabled):focus-visible::before,
 .btn--ghostLight:not(:disabled):focus-visible::before,
-.btn--ghostAccent:not(:disabled):focus-visible::before,
-.header__drawer .btn--navy:not(:disabled):focus-visible::before {
+.btn--ghostAccent:not(:disabled):focus-visible::before {
   transform: translate(-50%, -50%) scale(0);
 }
 /* An arrow that slides in, widening the button, on hover. */
@@ -2185,11 +2165,6 @@ mark.todo {
 }
 .homeHero__quotesLink {
   align-self: flex-start;
-}
-@media (max-width: 900px) {
-  .header__drawer .btn--navy {
-    --fill: var(--cream);
-  }
 }
 
 /* Home: who I help */
@@ -2278,8 +2253,33 @@ mark.todo {
   }
 }
 @media (max-width: 620px) {
+  /* Two by two, with the link after the list it refers to. */
+  .homeWho {
+    display: flex;
+    flex-direction: column;
+  }
+  .homeWho .sectionHead {
+    display: contents;
+  }
+  .homeWho .sectionHead > div {
+    margin-bottom: 24px;
+  }
+  .homeWho .arrowLink {
+    order: 1;
+    align-self: flex-start;
+    margin-top: 16px;
+  }
   .whoList {
-    grid-template-columns: minmax(0, 1fr);
+    gap: 22px 16px;
+  }
+  .whoList li {
+    padding-top: 12px;
+  }
+  .whoList h3 {
+    font-size: 19px;
+  }
+  .whoList p {
+    font-size: 14px;
   }
 }
 

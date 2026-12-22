@@ -96,7 +96,7 @@ export default function HomePage() {
 
       {/* -------------------------------------------------- who I help */}
       <section
-        className="container"
+        className="container homeWho"
         style={{ padding: '90px var(--gutter) 20px' }}
       >
         <div className="sectionHead">
