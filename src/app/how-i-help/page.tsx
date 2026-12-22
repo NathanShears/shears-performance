@@ -97,7 +97,7 @@ export default function HowIHelpPage() {
         <div className="grid grid--2" style={{ alignItems: "stretch" }}>
           <div className="teaserCard">
             <h2 className="display teaserCard__title">{pricing.firstSession.title}</h2>
-            <p className="teaserCard__body" style={{ marginBottom: 0 }}>
+            <p className="teaserCard__body" style={{ marginBottom: 0, whiteSpace: "pre-line" }}>
               {pricing.firstSession.body}
             </p>
           </div>

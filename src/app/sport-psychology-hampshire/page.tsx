@@ -55,7 +55,7 @@ export default function LocalPage() {
           </div>
           <div className="panel" style={{ padding: "34px 32px" }}>
             <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{local.firstSession.title}</h2>
-            <p className="serviceCard__body" style={{ marginBottom: 14 }}>{local.firstSession.body}</p>
+            <p className="serviceCard__body" style={{ marginBottom: 14, whiteSpace: "pre-line" }}>{local.firstSession.body}</p>
           </div>
           <div className="panel" style={{ padding: "34px 32px" }}>
             <h2 className="display panel__title" style={{ fontSize: 24, marginBottom: 12 }}>{local.prices.title}</h2>

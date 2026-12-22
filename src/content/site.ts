@@ -131,7 +131,7 @@ export const reviews = testimonials;
 /** Shared so the first-session wording only has to be right in one place. */
 const firstSession = {
   title: 'What happens in a first session',
-  body: "We'll talk through what you want to achieve and what's getting in the way, agree what to work on, and usually try one practical technique you can use straight away. You don't need to prepare anything.",
+  body: "The first session is about getting to know you. We'll talk about what brought you here, what's going on in your sport, and your background both in and out of it. I'll also ask how you like to work and what you think would help, so I can shape my approach around you. All of this helps me build a picture of what's affecting your performance and wellbeing, so we can plan the sessions that follow.\n\nIf we haven't had a discovery call, we'll start with introductions and how I work. I'll usually give you something practical to take away and try between sessions, though this varies from person to person. You don't need to prepare anything.",
 };
 
 const prices = {
