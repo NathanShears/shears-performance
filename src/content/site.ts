@@ -489,6 +489,8 @@ export const site = {
       title: 'Prices',
       lead: 'Every working relationship starts with a free 30-minute call, so you can see whether it feels right before you spend anything.',
       discovery: {
+        // Shown only on narrow screens, where the line above the prices is hidden.
+        phoneUnit: '30 minutes',
         name: 'Discovery call',
         price: 'Free',
         body: "A relaxed chat about what you're aiming for, how I could help, and what working together might look like. No commitment.",

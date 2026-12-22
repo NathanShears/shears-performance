@@ -27,7 +27,7 @@ export default function HowIHelpPage() {
       <PageHero {...how.hero} />
 
       {/* ------------------------------------------------------ services */}
-      <section className="container" style={{ padding: "20px var(--gutter)" }}>
+      <section className="container howServices">
         <div className="grid grid--2">
           {services.items.map((service) => (
             <article key={service.title} className="serviceCard">
@@ -56,8 +56,7 @@ export default function HowIHelpPage() {
       {/* ------------------------------------------------------- pricing */}
       <section
         id="prices"
-        className="container"
-        style={{ padding: "70px var(--gutter) 20px" }}
+        className="container howPrices"
       >
         <div style={{ textAlign: "center", marginBottom: 40 }}>
           <h2 className="display sectionTitle sectionTitle--lg">{pricing.title}</h2>
@@ -93,7 +92,7 @@ export default function HowIHelpPage() {
       <ReviewQuote review={reviews.ben} />
 
       {/* ------------------------------------------- first session + terms */}
-      <section className="container" style={{ padding: "50px var(--gutter) 20px" }}>
+      <section className="container howFirst">
         <div className="grid grid--2" style={{ alignItems: "stretch" }}>
           <div className="teaserCard">
             <h2 className="display teaserCard__title">{pricing.firstSession.title}</h2>
@@ -101,7 +100,7 @@ export default function HowIHelpPage() {
               {pricing.firstSession.body}
             </p>
           </div>
-          <div className="panel" style={{ padding: "40px 36px" }}>
+          <div className="panel howTerms">
             <h2 className="display panel__title" style={{ fontSize: 26, marginBottom: 14 }}>
               {pricing.terms.title}
             </h2>
@@ -109,7 +108,7 @@ export default function HowIHelpPage() {
               {pricing.terms.items.map((item) => (
                 <div key={item} className="ruledItem">
                   <span aria-hidden="true" className="ruledItem__marker" />
-                  <span className="ruledItem__label" style={{ fontSize: 15 }}>
+                  <span className="ruledItem__label">
                     {item}
                   </span>
                 </div>

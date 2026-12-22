@@ -22,6 +22,9 @@ export function PricingCards({ pricing }: { pricing: Site["how"]["pricing"] }) {
           <p className="tier__price">
             <span className="display">{tier.price}</span>
             {tier.unit && <small>{tier.unit}</small>}
+            {"phoneUnit" in tier && (
+              <small className="tier__phoneUnit">{tier.phoneUnit}</small>
+            )}
           </p>
           {tier.saving && <p className="tier__saving">{tier.saving}</p>}
           <p className="tier__body">{tier.body}</p>

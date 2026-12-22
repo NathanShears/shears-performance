@@ -3105,3 +3105,170 @@ mark.todo {
     margin-top: 18px;
   }
 }
+
+/* Services and prices: section spacing */
+.howServices {
+  padding-block: 20px;
+}
+.howPrices {
+  padding-block: 70px 20px;
+}
+.howFirst {
+  padding-block: 50px 20px;
+}
+.howTerms {
+  padding: 40px 36px;
+}
+.howTerms .ruledItem__label {
+  font-size: 15px;
+}
+.tier__price .tier__phoneUnit {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .howServices {
+    padding-block: 8px;
+  }
+  .howServices .grid {
+    gap: 10px;
+  }
+  .howServices .serviceCard {
+    padding: 18px 20px;
+    border-radius: 16px;
+  }
+  .howServices .serviceCard__head {
+    margin-bottom: 6px;
+  }
+  /* The catch-all card shouldn't be the loudest thing on the page. */
+  .howServices .serviceCard--dark {
+    background: transparent;
+    border: 2px solid var(--border-tan);
+    color: var(--ink);
+  }
+  .howServices .serviceCard--dark .serviceCard__title {
+    color: var(--navy);
+  }
+  .howServices .serviceCard--dark .serviceCard__body {
+    color: var(--muted);
+  }
+  .howServices .serviceCard--dark .btn--accent:not(:disabled):hover,
+  .howServices .serviceCard--dark .btn--accent:not(:disabled):focus-visible {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--cream);
+    box-shadow: none;
+  }
+
+  .howPrices {
+    padding-block: 40px 0;
+  }
+  .howPrices > div:first-child {
+    margin-bottom: 18px !important;
+  }
+  .howPrices .closing__body {
+    display: none;
+  }
+  .tiers {
+    gap: 10px;
+  }
+  /* Label and price share a line. */
+  .tier {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 18px;
+    text-align: left;
+  }
+  .tier__name {
+    justify-self: start;
+    margin: 0;
+  }
+  .tier__price {
+    margin: 0;
+    text-align: right;
+  }
+  .tier__price span {
+    font-size: 30px;
+  }
+  .tier__price small {
+    font-size: 13px;
+  }
+  .tier__price .tier__phoneUnit {
+    display: inline;
+  }
+  .tier__saving,
+  .tier__body,
+  .tier__foot {
+    grid-column: 1 / -1;
+  }
+  .tier__saving {
+    margin: 8px 0 0;
+    font-size: 14px;
+  }
+  .tier__body {
+    margin: 8px 0 12px;
+    font-size: 14px;
+  }
+  .tier__note {
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .tier .btn,
+  .planCard--row .btn {
+    padding: 10px 18px;
+    min-height: 44px;
+  }
+
+  .howPrices .grid--2 {
+    gap: 10px;
+    margin-top: 10px !important;
+  }
+  .planCard--row {
+    position: relative;
+    padding: 18px;
+    gap: 0;
+  }
+  .planCard--row .planCard__body {
+    margin-bottom: 12px !important;
+  }
+  .planCard--row .planCard__priceSmall {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 22px;
+  }
+
+  .reviewInline {
+    padding-block: 20px 0;
+  }
+  .reviewInline__card {
+    padding: 18px 18px 16px 24px;
+  }
+  .reviewInline__quote {
+    margin-bottom: 10px;
+    font-size: 16.5px;
+  }
+  .reviewInline__who {
+    font-size: 13.5px;
+  }
+
+  .howFirst {
+    padding-block: 24px 0;
+  }
+  .howTerms {
+    padding: 22px 20px;
+  }
+  .howTerms .panel__title {
+    font-size: 20px !important;
+    margin-bottom: 6px !important;
+  }
+  .howTerms .ruledItem {
+    padding: 8px 0;
+  }
+  .howTerms .ruledItem__label {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+}
