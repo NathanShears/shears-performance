@@ -59,6 +59,7 @@ export function SiteHeader() {
           aria-label={open ? nav.closeLabel : nav.menuLabel}
           onClick={() => setOpen((v) => !v)}
         >
+          <span aria-hidden="true">{open ? "Close" : "Menu"}</span>
           <MenuIcon open={open} />
         </button>
       </div>
