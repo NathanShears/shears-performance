@@ -3327,3 +3327,20 @@ mark.todo {
     height: 42px;
   }
 }
+
+/* Large screens: keep the homepage "How I help" photo and text in the same
+   column as the rest of the page. The navy band still runs edge to edge. */
+@media (min-width: 1600px) {
+  .howSplit {
+    column-gap: 56px;
+    padding: 72px calc((100% - var(--max-width)) / 2 + var(--gutter));
+  }
+  .howSplit__photo {
+    overflow: hidden;
+    border-radius: 22px;
+  }
+  .howSplit__copy {
+    align-self: center;
+    padding: 16px 0;
+  }
+}
