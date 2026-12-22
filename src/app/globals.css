@@ -3272,3 +3272,31 @@ mark.todo {
     line-height: 1.45;
   }
 }
+
+/* Narrow screens: About stacks the portrait over the intro, with a smaller
+   intro and quote band. */
+@media (max-width: 900px) {
+  .aboutGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aboutGrid__media {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+  .aboutGrid__lead {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+  .statementBand {
+    padding-block: 32px;
+  }
+  .statementBand__text {
+    font-size: 21px;
+    line-height: 1.25;
+  }
+  .statementBand__more {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+}
