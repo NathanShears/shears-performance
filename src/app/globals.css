@@ -3300,3 +3300,30 @@ mark.todo {
     font-size: 17px;
   }
 }
+
+/* Narrow screens: tighter review cards, so the four reviews need less
+   scrolling. */
+@media (max-width: 900px) {
+  .reviewWall {
+    gap: 12px;
+    padding-top: 24px;
+  }
+  .reviewCard {
+    gap: 12px;
+    padding: 20px;
+  }
+  .reviewCard__pull {
+    font-size: 19px;
+  }
+  .reviewCard .reviewCard__quote {
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  .reviewCard__foot {
+    padding-top: 4px;
+  }
+  .reviewCard__avatar {
+    width: 42px;
+    height: 42px;
+  }
+}
