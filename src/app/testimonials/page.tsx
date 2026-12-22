@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
+import { ArrowLink } from "@/components/arrow-link";
 import { PageHero } from "@/components/page-hero";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
 import { routes, site } from "@/content/site";
@@ -42,6 +43,10 @@ export default function TestimonialsPage() {
           </figure>
         ))}
       </section>
+
+      <div className="container" style={{ textAlign: "center" }}>
+        <ArrowLink {...testimonials.google} newTab />
+      </div>
 
       <section className="container reviewClosing">
         <h2 className="display closing__title">{testimonials.closing.title}</h2>

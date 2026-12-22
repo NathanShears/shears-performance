@@ -11,14 +11,22 @@ export function ArrowLink({
   label,
   className = "",
   style,
+  newTab = false,
 }: {
   href: string;
   label: string;
   className?: string;
   style?: CSSProperties;
+  newTab?: boolean;
 }) {
   return (
-    <Link href={href} className={`arrowLink ${className}`.trim()} style={style}>
+    <Link
+      href={href}
+      className={`arrowLink ${className}`.trim()}
+      style={style}
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener noreferrer" : undefined}
+    >
       <span className="arrowLink__text">{label.replace(/\s*\u2192\s*$/, "")}</span>
       <svg
         className="arrowLink__icon"

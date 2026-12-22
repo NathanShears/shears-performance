@@ -635,6 +635,11 @@ export const site = {
       bookAction: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
     },
 
+    google: {
+      label: 'See my Google reviews',
+      href: 'https://www.google.com/maps?cid=11999890270844810422',
+    },
+
     leaveReview: {
       title: 'Worked with me?',
       body: "I'd love to hear how it went. Your words could help someone else take the first step.",
