@@ -14,10 +14,12 @@ type Props = {
   /** Breadcrumb name. */
   name: string;
   path: string;
+  /** The newer section styles, being moved across one page at a time. */
+  restyled?: boolean;
 };
 
 /** The layout shared by the pages about one thing that gets in the way. */
-export function TopicPage({ topic, name, path }: Props) {
+export function TopicPage({ topic, name, path, restyled }: Props) {
   const book = site.topicBook;
 
   return (
@@ -37,7 +39,7 @@ export function TopicPage({ topic, name, path }: Props) {
       <section className="container topicFeels">
         <h2 className="sectionTitle">{topic.feels.title}</h2>
         <p className="prose">{topic.feels.body}</p>
-        <ul className="topicFeels__cards">
+        <ul className={restyled ? "topicFeels__list" : "topicFeels__cards"}>
           {topic.feels.items.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -45,12 +47,32 @@ export function TopicPage({ topic, name, path }: Props) {
       </section>
 
       <section className="container topicBlock">
-        <div className="panel dark">
+        <div className={restyled ? "panel dark topicWhy" : "panel dark"}>
+          {restyled && (
+            <div aria-hidden="true">
+              <div className="topicWhy__blade" />
+              <div className="topicWhy__stripe" />
+            </div>
+          )}
           <h2 className="sectionTitle sectionTitle--wide">{topic.why.title}</h2>
           <p className="topicBlock__lead">{topic.why.body}</p>
         </div>
       </section>
 
+      {restyled ? (
+        <section className="container topicBlock topicBlock--last">
+          <div className="topicNext">
+            <div>
+              <h2 className="sectionTitle">{topic.cta.title}</h2>
+              <p className="topicNext__body">{topic.cta.body}</p>
+            </div>
+            <Link href={book.action.href} className="btn btn--navy">
+              {book.action.label}
+            </Link>
+          </div>
+          <p className="topicNext__safety">{topic.cta.safety}</p>
+        </section>
+      ) : (
       <section className="container topicBlock topicBlock--last">
         <div className="topicCta">
           <h2 className="sectionTitle sectionTitle--wide">{topic.cta.title}</h2>
@@ -64,6 +86,7 @@ export function TopicPage({ topic, name, path }: Props) {
           <p className="topicCta__safety">{topic.cta.safety}</p>
         </div>
       </section>
+      )}
     </>
   );
 }

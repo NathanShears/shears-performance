@@ -817,9 +817,9 @@ export const site = {
       body: "When something matters to you, your body can treat it a bit like a threat and switch on its alert response, and your attention can then drift from what you're doing to what might go wrong. Feeling nervous doesn't mean you aren't cut out for it, and it often just means that you care.",
     },
     cta: {
-      title: "It doesn't have to stay like this",
+      title: 'Working on it together',
       body: "Nerves don't have to disappear for you to perform well. In sessions we'd work out what sets yours off and what happens when they arrive, and then practise ways of handling them that suit you. Different people need different things, therefore there isn't one set method, and I can't promise a particular result.",
-      safety: "If worry is affecting your sleep or everyday life, speak to your GP. In a crisis, call Samaritans free on 116 123.",
+      safety: "If things feel bigger than sport, your GP is a good place to start. Samaritans are free to call on 116 123.",
     },
   },
 
