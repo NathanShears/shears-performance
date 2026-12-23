@@ -847,7 +847,7 @@ export const site = {
         paragraphs: [
           'Shears Performance is run by Nathan Shears, a Sport Psychologist in Training in Hampshire, UK. This policy explains how your personal information is handled when you use shearsperformance.com, contact me, or work with me.',
           'Contact for anything about your data: nathan@shearsperformance.com',
-          "Shears Performance is a trading name used by Nathan Shears. [Confirm the Information Commissioner's Office (ICO) fee is paid before publishing.]",
+          "Shears Performance is a trading name used by Nathan Shears.",
         ],
       },
       {
