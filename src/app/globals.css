@@ -3475,6 +3475,10 @@ mark.todo {
 }
 /* Speech bubbles: solid colour, a curved tail underneath and a slight tilt,
    gathered in a loose cluster so they don't read as a message thread. */
+.topicThoughts__hint {
+  margin-top: 8px;
+  text-align: center;
+}
 .topicThoughts {
   display: flex;
   flex-wrap: wrap;
@@ -3482,25 +3486,14 @@ mark.todo {
   align-items: flex-start;
   gap: 40px 28px;
   max-width: 940px;
-  margin: 36px auto 40px;
+  margin: 32px auto 56px;
   padding: 0;
   list-style: none;
 }
 .topicThoughts li {
   --bubble: #ffffff;
-  position: relative;
+  --ink: var(--navy);
   max-width: 400px;
-  padding: 28px 34px;
-  border-radius: 34px;
-  background: var(--bubble);
-  font-family: var(--font-display), sans-serif;
-  font-size: 23px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  text-align: center;
-  text-wrap: balance;
-  color: var(--navy);
   transform: rotate(-1.5deg);
 }
 .topicThoughts li:nth-child(even) {
@@ -3511,14 +3504,32 @@ mark.todo {
 .topicThoughts li:nth-child(1),
 .topicThoughts li:nth-child(4) {
   --bubble: var(--navy);
-  color: var(--cream);
+  --ink: var(--cream);
 }
 .topicThoughts li:nth-child(2),
 .topicThoughts li:nth-child(5) {
   --bubble: var(--accent);
-  color: var(--navy-dark);
+  --ink: var(--navy-dark);
 }
-.topicThoughts li::after {
+.topicThoughts button {
+  position: relative;
+  width: 100%;
+  padding: 28px 34px;
+  border: 0;
+  border-radius: 34px;
+  background: var(--bubble);
+  color: var(--ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+.topicThoughts button::after {
   content: "";
   position: absolute;
   left: 40px;
@@ -3528,10 +3539,57 @@ mark.todo {
   background: var(--bubble);
   clip-path: path("M0 0 H36 C24 3 13 11 5 24 C8 14 6 6 0 0 Z");
 }
-.topicThoughts li:nth-child(even)::after {
+.topicThoughts li:nth-child(even) button::after {
   left: auto;
   right: 40px;
   transform: scaleX(-1);
+}
+.topicThoughts button:hover {
+  transform: scale(1.04);
+}
+/* Both sides share one grid cell, so a bubble never changes size. */
+.topicThoughts button {
+  display: grid;
+  align-items: center;
+}
+.topicThoughts button > span {
+  grid-area: 1 / 1;
+}
+.topicThoughts__behind {
+  font-family: var(--font-body), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+  visibility: hidden;
+}
+.topicThoughts button[data-turned="true"] .topicThoughts__says {
+  visibility: hidden;
+}
+.topicThoughts button[data-turned="true"] .topicThoughts__behind {
+  visibility: visible;
+}
+.topicThoughts button[data-turned="true"] {
+  animation: bubbleTurn 0.35s ease;
+}
+.topicThoughts button[data-turned="false"] {
+  animation: bubbleTurnBack 0.35s ease;
+}
+@keyframes bubbleTurn {
+  from {
+    transform: rotateX(90deg);
+  }
+}
+@keyframes bubbleTurnBack {
+  from {
+    transform: rotateX(-90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topicThoughts button {
+    transition: none;
+    animation: none !important;
+  }
 }
 .panel.topicWhy {
   position: relative;
@@ -3611,6 +3669,8 @@ mark.todo {
   }
   .topicThoughts li {
     max-width: 90%;
+  }
+  .topicThoughts button {
     padding: 20px 24px;
     border-radius: 28px;
     font-size: 19px;

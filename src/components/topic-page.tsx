@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLink } from "@/components/arrow-link";
 import { PageHero } from "@/components/page-hero";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
+import { ThoughtBubbles } from "@/components/thought-bubbles";
 import { site } from "@/content/site";
 
 type Props = {
@@ -19,7 +20,10 @@ type Props = {
    * Thoughts shown as speech bubbles. Passing them turns on the newer page
    * styles, which are being moved across one page at a time.
    */
-  thoughts?: { title: string; items: readonly string[] };
+  thoughts?: {
+    title: string;
+    items: readonly { says: string; behind: string }[];
+  };
 };
 
 /** The layout shared by the pages about one thing that gets in the way. */
@@ -60,11 +64,7 @@ export function TopicPage({ topic, name, path, thoughts }: Props) {
       {thoughts ? (
         <section className="container topicFeels">
           <h2 className="sectionTitle topicThoughts__title">{thoughts.title}</h2>
-          <ul className="topicThoughts">
-            {thoughts.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <ThoughtBubbles items={thoughts.items} />
         </section>
       ) : (
         <section className="container topicFeels">

@@ -816,11 +816,26 @@ export const site = {
     thoughts: {
       title: 'Sound familiar?',
       items: [
-        "My heart's going before I've even started.",
-        "My mind just went blank.",
-        "Why am I overthinking this? I can normally do it.",
-        "Maybe I'll skip this one.",
-        "I can't stop thinking about that mistake.",
+        {
+          says: "My heart's going before I've even started.",
+          behind: "This is often your body getting ready for something it thinks is important.",
+        },
+        {
+          says: "My mind just went blank.",
+          behind: "Worry can take up the attention you'd normally use to remember what to do.",
+        },
+        {
+          says: "Why am I overthinking this? I can normally do it.",
+          behind: "Watching yourself closely can get in the way of things you usually do without thinking.",
+        },
+        {
+          says: "Maybe I'll skip this one.",
+          behind: "Avoiding it can bring relief for a while, which makes it tempting to do again.",
+        },
+        {
+          says: "I can't stop thinking about that mistake.",
+          behind: "Your mind might be trying to fix something that has already happened.",
+        },
       ],
     },
     why: {
