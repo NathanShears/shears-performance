@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { TopicPage } from "@/components/topic-page";
-import { reviews, routes, site } from "@/content/site";
+import { routes, site } from "@/content/site";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata("anxiety");
@@ -12,7 +12,6 @@ export default function PerformanceAnxietyPage() {
       topic={site.anxiety}
       name="Performance anxiety in sport"
       path={routes.anxiety}
-      review={reviews.shaun}
     />
   );
 }

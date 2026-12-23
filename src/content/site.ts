@@ -139,8 +139,6 @@ const firstSession = {
 
 /** The booking panel shared by the topic pages. */
 const topicBook = {
-  title: 'Talk it through',
-  body: 'The first call is free and there is no commitment.',
   action: { label: 'Book your free call', href: '/contact?interest=call' },
   secondary: { label: 'Where sessions happen', href: '/sport-psychology-hampshire' },
 };
@@ -209,12 +207,12 @@ export const site = {
     anxiety: {
       title: 'Performance Anxiety in Sport | Shears Performance',
       description:
-        'What performance anxiety in sport feels like, how sport psychology sessions can help, and when to see a GP or therapist instead.',
+        'What performance anxiety in sport can feel like, why it happens and how sport psychology sessions might help.',
     },
     confidence: {
       title: 'Confidence in Sport | Shears Performance',
       description:
-        'Why confidence in sport can dip, what sport psychology sessions might work on, and when to look for other support.',
+        'What low confidence in sport can feel like, why it can dip and how sport psychology sessions might help.',
     },
     motivation: {
       title: 'Motivation in Sport | Shears Performance',
@@ -791,6 +789,8 @@ export const site = {
     },
   },
 
+  topicBook,
+
   anxiety: {
     hero: {
       eyebrow: "Performance anxiety",
@@ -799,7 +799,7 @@ export const site = {
         highlight: "in sport",
       } satisfies SplitHeading,
       intro:
-        "Feeling nervous before you compete is pretty normal, and most people who care about their sport will feel it at some point. If the nerves are starting to get in the way of how you perform, it might be worth having a chat about what's going on.",
+        "Feeling nervous before you compete is normal, and most people who care about their sport will feel it at some point. If the nerves are starting to get in the way of how you perform, it might be worth having a chat about what's going on.",
     },
     feels: {
       title: 'What it can feel like',
@@ -814,35 +814,12 @@ export const site = {
     },
     why: {
       title: "Why it happens",
-      body: "I think when something matters to you, your body can treat it a bit like a threat and switch on its alert response, and your attention can then drift from what you're doing to what might go wrong. Feeling nervous doesn't mean you aren't cut out for it, and it often just means that you care.",
+      body: "When something matters to you, your body can treat it a bit like a threat and switch on its alert response, and your attention can then drift from what you're doing to what might go wrong. Feeling nervous doesn't mean you aren't cut out for it, and it often just means that you care.",
     },
-    help: {
-      title: 'What we could work on in sessions',
-      body: "Different people need different things at different times, therefore I don't stick to one method. Depending on you, we might look at:",
-      items: [
-        "Settling your body, for example with breathing",
-        "Bringing your attention back to the next action",
-        "Building a routine you can repeat before you perform",
-        "Changing how you read nerves, so they might feel less like a warning",
-      ],
-      note: "I can't promise a particular result, but you might find some tools you can practise and take with you.",
-    },
-    other: {
-      title: "When to see a GP or therapist instead",
-      body: "Sport psychology is not a replacement for medical or clinical care. Speak to your GP if anxiety is affecting your sleep, your mood or your everyday life away from sport, or if worry feels constant. If you need clinical support, I'll say so and refer you to a therapist. If you are in crisis, you can call Samaritans free on 116 123, at any time.",
-    },
-    book: topicBook,
-    faq: {
-      title: 'Common questions',
-      items: [
-        {
-          question: "Is performance anxiety the same as an anxiety disorder?",
-          answer:
-            "Not necessarily, as feeling nervous before performing is very common. If worry is constant or spills into everyday life, a GP or therapist is the right first step.",
-        },
-        faq.sessionCount,
-        faq.confidential,
-      ] satisfies FaqItem[],
+    cta: {
+      title: "It doesn't have to stay like this",
+      body: "Nerves don't have to disappear for you to perform well. In sessions we'd work out what sets yours off and what happens when they arrive, and then practise ways of handling them that suit you. Different people need different things, therefore there isn't one set method, and I can't promise a particular result.",
+      safety: "If worry is affecting your sleep or everyday life, speak to your GP. In a crisis, call Samaritans free on 116 123.",
     },
   },
 
@@ -871,33 +848,10 @@ export const site = {
       title: "Why it can dip",
       body: "Confidence can often rest on your most recent results, and when it does, a bad game, an injury, a change of team or a step up in level can knock it quickly. It can help to build it on more than one thing.",
     },
-    help: {
-      title: 'What we could work on in sessions',
-      body: "Different people need different things at different times, therefore I don't stick to one method. Depending on you, we might look at:",
-      items: [
-        "Noticing what your confidence currently depends on",
-        "Keeping a record of evidence: preparation, progress and things done well",
-        "Changing how you talk to yourself after mistakes",
-        "Setting goals that are within your control",
-      ],
-      note: "I can't promise a particular result, but you might find some tools you can practise and take with you.",
-    },
-    other: {
-      title: "When to look for other support",
-      body: "If low self-worth is affecting your life away from sport, or your mood has been low for a while, speak to your GP. If you need clinical support, I'll say so and refer you to a therapist. If you are in crisis, you can call Samaritans free on 116 123, at any time.",
-    },
-    book: topicBook,
-    faq: {
-      title: 'Common questions',
-      items: [
-        {
-          question: "Can you be confident and still nervous?",
-          answer:
-            "Yes, nerves and confidence often turn up together. For me the aim would be to back yourself while the nerves are still there, rather than waiting for them to go.",
-        },
-        faq.sessionCount,
-        faq.confidential,
-      ] satisfies FaqItem[],
+    cta: {
+      title: "It doesn't have to stay like this",
+      body: "You don't have to feel confident all the time to perform well. In sessions we'd work out what yours currently depends on and what knocks it, and then practise ways of building it that suit you. Different people need different things, therefore there isn't one set method, and I can't promise a particular result.",
+      safety: "If low self-worth or low mood is affecting your everyday life, speak to your GP. In a crisis, call Samaritans free on 116 123.",
     },
   },
 
@@ -909,7 +863,7 @@ export const site = {
         highlight: "in sport",
       } satisfies SplitHeading,
       intro:
-        "We all have days when we don't fancy training, and that's pretty normal. If it's gone on for weeks, it might be worth having a chat about what's changed.",
+        "We all have days when we don't fancy training, and that's normal. If it's gone on for weeks, it might be worth having a chat about what's changed.",
     },
     feels: {
       title: 'What it can feel like',
@@ -924,35 +878,12 @@ export const site = {
     },
     why: {
       title: "Why it happens",
-      body: "I think motivation is often tied to whether you have some say in what you do, whether you can see yourself improving, and whether you feel part of something. When one of those slips, effort can follow. Tiredness and heavy demands elsewhere in life can play a part too.",
+      body: "Motivation is often tied to whether you have some say in what you do, whether you can see yourself improving, and whether you feel part of something. When one of those slips, effort can follow. Tiredness and heavy demands elsewhere in life can play a part too.",
     },
-    help: {
-      title: 'What we could work on in sessions',
-      body: "Different people need different things at different times, therefore I don't stick to one method. Depending on you, we might look at:",
-      items: [
-        "Getting clear on why you play, and what has changed",
-        "Setting goals that mean something to you",
-        "Building habits that don't depend on feeling keen",
-        "Looking at your rest and your load outside sport",
-      ],
-      note: "I can't promise a particular result, but we can try to work out what's getting in the way.",
-    },
-    other: {
-      title: "When to look for other support",
-      body: "If you have lost interest in most things, not only your sport, or you feel exhausted or low much of the time, speak to your GP. If you need clinical support, I'll say so and refer you to a therapist. If you are in crisis, you can call Samaritans free on 116 123, at any time.",
-    },
-    book: topicBook,
-    faq: {
-      title: 'Common questions',
-      items: [
-        {
-          question: "What if I'm not sure I want to carry on?",
-          answer:
-            "That's completely fine to bring. We can work out what you want, whether that's carrying on, changing something or stepping back.",
-        },
-        faq.sessionCount,
-        faq.confidential,
-      ] satisfies FaqItem[],
+    cta: {
+      title: "It doesn't have to stay like this",
+      body: "Motivation doesn't have to be high every day for you to enjoy your sport. In sessions we'd work out what has changed and what you're doing it for now, and then try things that suit you. Different people need different things, therefore there isn't one set method, and I can't promise a particular result.",
+      safety: "If you have lost interest in most things, or feel low much of the time, speak to your GP. In a crisis, call Samaritans free on 116 123.",
     },
   },
 
@@ -981,33 +912,10 @@ export const site = {
       title: "Why it happens",
       body: "You can only pay attention to so much at once, and pressure, tiredness and worry can all compete for that space, therefore the thing you need to watch can get less of it.",
     },
-    help: {
-      title: 'What we could work on in sessions',
-      body: "Different people need different things at different times, therefore I don't stick to one method. Depending on you, we might look at:",
-      items: [
-        "Working out what to pay attention to at each stage of your event",
-        "A short reset routine after mistakes or breaks in play",
-        "Cue words that point you to the next action",
-        "Practising focus in training, not only on the day",
-      ],
-      note: "I can't promise a particular result, but you might find some tools you can practise and take with you.",
-    },
-    other: {
-      title: "When to look for other support",
-      body: "If concentration is a struggle across work, study and home, speak to your GP, who can look into other causes.",
-    },
-    book: topicBook,
-    faq: {
-      title: 'Common questions',
-      items: [
-        {
-          question: "Can focus really be trained?",
-          answer:
-            "Attention skills can be practised like other parts of your game, although how much difference it makes varies from person to person.",
-        },
-        faq.sessionCount,
-        faq.confidential,
-      ] satisfies FaqItem[],
+    cta: {
+      title: "It doesn't have to stay like this",
+      body: "Your attention doesn't have to be perfect for you to perform well. In sessions we'd work out what pulls it away and when, and then practise ways of bringing it back that suit you. Different people need different things, therefore there isn't one set method, and I can't promise a particular result.",
+      safety: "If concentration is a struggle across work, study and home, speak to your GP, who can look into other causes.",
     },
   },
 

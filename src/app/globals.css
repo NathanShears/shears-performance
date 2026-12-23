@@ -622,7 +622,7 @@ blockquote {
 
 .footer__top {
   display: grid;
-  grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(180px, 1.4fr) repeat(4, auto);
   gap: 40px;
   padding-bottom: 48px;
   border-bottom: 1px solid rgba(244, 160, 32, 0.15);
@@ -3327,5 +3327,99 @@ mark.todo {
   .howSplit__copy {
     align-self: center;
     padding: 16px 0;
+  }
+}
+
+/* Topic pages (performance anxiety, confidence, motivation, focus) */
+.heroBand__title--stack {
+  max-width: min(760px, 59%);
+}
+.heroBand__title--stack .accentText {
+  display: block;
+}
+.topicFeels {
+  padding-block: 56px 20px;
+}
+.topicFeels .sectionTitle {
+  margin-bottom: 12px;
+}
+.topicFeels__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.topicFeels__cards li {
+  flex: 1 1 280px;
+  background: var(--cream-card);
+  border: 1px solid var(--border-card);
+  border-left: 5px solid var(--accent);
+  border-radius: 18px;
+  padding: 24px 22px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--navy);
+}
+.topicBlock {
+  padding-block: 20px;
+}
+.topicBlock--last {
+  padding-bottom: 64px;
+}
+.topicBlock .sectionTitle {
+  margin-bottom: 16px;
+}
+.topicBlock__lead {
+  font-size: 20px;
+  line-height: 1.65;
+  max-width: 820px;
+  margin: 0;
+}
+.topicCta {
+  background: var(--cream-card);
+  border: 2px solid var(--accent);
+  border-radius: 28px;
+  padding: 48px clamp(22px, 5vw, 52px);
+  text-align: center;
+}
+.topicCta__body {
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: 720px;
+  margin: 0 auto 26px;
+}
+.topicCta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+}
+.topicCta__safety {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 560px;
+  margin: 26px auto 0;
+}
+@media (max-width: 900px) {
+  .heroBand__title--stack {
+    max-width: 100%;
+  }
+  .topicFeels {
+    padding-block: 40px 12px;
+  }
+  .topicBlock__lead,
+  .topicCta__body {
+    font-size: 17px;
+  }
+}
+@media (min-width: 901px) {
+  .heroBand__title.heroBand__title--stack {
+    font-size: clamp(40px, 4.5vw, 62px);
   }
 }
