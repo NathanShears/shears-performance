@@ -18,6 +18,9 @@ const WEIGHTS: Record<string, { priority: number; changeFrequency: "monthly" | "
   [routes.testimonials]: { priority: 0.6, changeFrequency: "monthly" },
   [routes.local]: { priority: 0.8, changeFrequency: "monthly" },
   [routes.anxiety]: { priority: 0.7, changeFrequency: "monthly" },
+  [routes.confidence]: { priority: 0.7, changeFrequency: "monthly" },
+  [routes.motivation]: { priority: 0.7, changeFrequency: "monthly" },
+  [routes.focus]: { priority: 0.7, changeFrequency: "monthly" },
   [routes.privacy]: { priority: 0.3, changeFrequency: "yearly" },
 };
 
@@ -33,7 +36,10 @@ const LAST_MODIFIED: Record<string, string> = {
   [routes.testimonials]: "2026-12-19",
   [routes.contact]: "2026-12-19",
   [routes.local]: "2026-12-20",
-  [routes.anxiety]: "2026-12-19",
+  [routes.anxiety]: "2026-12-23",
+  [routes.confidence]: "2026-12-23",
+  [routes.motivation]: "2026-12-23",
+  [routes.focus]: "2026-12-23",
   [routes.privacy]: "2026-12-19",
 };
 

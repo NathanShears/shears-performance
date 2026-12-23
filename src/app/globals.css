@@ -622,7 +622,7 @@ blockquote {
 
 .footer__top {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
   gap: 40px;
   padding-bottom: 48px;
   border-bottom: 1px solid rgba(244, 160, 32, 0.15);
@@ -1338,6 +1338,9 @@ textarea.field__input {
   .footer__top {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
+  }
+  .footer__top > :first-child {
+    grid-column: 1 / -1;
   }
   .homeHero__grid {
     grid-template-columns: 1fr 0.8fr;

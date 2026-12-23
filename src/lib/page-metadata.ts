@@ -13,6 +13,9 @@ const ROUTE_FOR: Record<PageKey, string> = {
   contact: routes.contact,
   local: routes.local,
   anxiety: routes.anxiety,
+  confidence: routes.confidence,
+  motivation: routes.motivation,
+  focus: routes.focus,
   privacy: routes.privacy,
 };
 
