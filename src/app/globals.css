@@ -3432,62 +3432,121 @@ mark.todo {
   }
 }
 
-/* Restyled sections (anxiety page first): the Who I help tiles, with their
-   faint slanted stripe. */
-.topicFeels__tiles {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 16px;
-  margin: 24px 0 0;
+/* Restyled sections (anxiety page first): a photo card in the hero and the
+   thoughts people have, as speech bubbles. */
+.heroBand__inner:has(.topicHero__card) {
+  position: relative;
+}
+.topicHero__card {
+  position: absolute;
+  top: 50%;
+  right: var(--gutter);
+  transform: translateY(-50%);
+  width: clamp(180px, 19vw, 230px);
+  margin: 0;
+  padding: 10px 10px 12px;
+  background: var(--cream);
+  border-radius: 20px;
+  text-align: center;
+}
+.topicHero__card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.topicHero__card figcaption {
+  margin-top: 10px;
+  color: var(--navy);
+  line-height: 1.35;
+}
+.topicHero__card strong,
+.topicHero__card span {
+  display: block;
+}
+.topicHero__card strong {
+  font-size: 16px;
+}
+.topicHero__card span {
+  font-size: 13px;
+}
+.topicThoughts__title {
+  text-align: center;
+}
+/* Speech bubbles: solid colour, a curved tail underneath and a slight tilt,
+   gathered in a loose cluster so they don't read as a message thread. */
+.topicThoughts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px 28px;
+  max-width: 940px;
+  margin: 36px auto 40px;
   padding: 0;
   list-style: none;
 }
-.topicFeels__tiles li {
-  grid-column: span 2;
-  display: flex;
-  align-items: flex-end;
-  min-height: 180px;
-  padding: 28px 26px;
-  border-radius: 22px;
-  font-size: 21px;
+.topicThoughts li {
+  --bubble: #ffffff;
+  position: relative;
+  max-width: 400px;
+  padding: 28px 34px;
+  border-radius: 34px;
+  background: var(--bubble);
+  font-family: var(--font-display), sans-serif;
+  font-size: 23px;
   font-weight: 700;
-  line-height: 1.3;
-  background: var(--cream-soft);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
   color: var(--navy);
+  transform: rotate(-1.5deg);
 }
-.topicFeels__tiles li:nth-child(n + 4) {
-  grid-column: span 3;
+.topicThoughts li:nth-child(even) {
+  margin-top: 26px;
+  transform: rotate(1.5deg);
 }
-/* No navy here, so the tiles stay separate from the box underneath. */
-.topicFeels__tiles li:nth-child(2),
-.topicFeels__tiles li:nth-child(4) {
-  background: var(--accent);
+/* Mixed by hand so neither side of the cluster is all one colour. */
+.topicThoughts li:nth-child(1),
+.topicThoughts li:nth-child(4) {
+  --bubble: var(--navy);
+  color: var(--cream);
+}
+.topicThoughts li:nth-child(2),
+.topicThoughts li:nth-child(5) {
+  --bubble: var(--accent);
   color: var(--navy-dark);
 }
-.topicFeels__tiles li,
+.topicThoughts li::after {
+  content: "";
+  position: absolute;
+  left: 40px;
+  top: calc(100% - 1px);
+  width: 36px;
+  height: 24px;
+  background: var(--bubble);
+  clip-path: path("M0 0 H36 C24 3 13 11 5 24 C8 14 6 6 0 0 Z");
+}
+.topicThoughts li:nth-child(even)::after {
+  left: auto;
+  right: 40px;
+  transform: scaleX(-1);
+}
 .panel.topicWhy {
   position: relative;
   overflow: hidden;
   isolation: isolate;
 }
-.topicFeels__tiles li::after,
 .topicWhy::after {
   content: "";
   position: absolute;
   z-index: -1;
   top: -10%;
   right: 6%;
-  width: 48px;
   height: 120%;
-  background: rgba(19, 49, 104, 0.07);
-  transform: skewX(-18deg);
-  transition: transform 0.4s ease;
-}
-.topicFeels__tiles li:hover::after {
-  transform: skewX(-18deg) translateX(-26px);
-}
-.topicWhy::after {
   background: rgba(255, 255, 255, 0.07);
+  transform: skewX(-18deg);
 }
 .panel.topicWhy {
   padding-block: 36px;
@@ -3509,6 +3568,11 @@ mark.todo {
   line-height: 1.65;
   margin: 0 0 26px;
 }
+.topicNext__note {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 14px 0 0;
+}
 .topicNext__safety {
   font-size: 14px;
   line-height: 1.6;
@@ -3516,21 +3580,43 @@ mark.todo {
   max-width: 480px;
   margin: 26px auto 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .topicFeels__tiles li::after {
-    transition: none;
-  }
-}
 @media (max-width: 900px) {
-  .topicFeels__tiles {
-    grid-template-columns: 1fr;
+  .topicHero__card {
+    position: static;
+    transform: none;
+    display: flex;
+    align-items: center;
     gap: 12px;
+    width: auto;
+    margin-top: 24px;
+    padding: 0;
+    background: none;
+    text-align: left;
   }
-  .topicFeels__tiles li:nth-child(n) {
-    grid-column: auto;
-    min-height: 0;
-    padding: 22px 56px 22px 22px;
-    font-size: 18px;
+  .topicHero__card img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+  }
+  .topicHero__card figcaption {
+    margin: 0;
+    color: var(--cream);
+  }
+  .topicThoughts {
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+  }
+  .topicThoughts li {
+    max-width: 90%;
+    padding: 20px 24px;
+    border-radius: 28px;
+    font-size: 19px;
+  }
+  .topicThoughts li:nth-child(even) {
+    margin-top: 0;
   }
   .panel.topicWhy {
     padding-block: 30px;

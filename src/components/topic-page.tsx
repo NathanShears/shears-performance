@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { ArrowLink } from "@/components/arrow-link";
@@ -14,13 +15,17 @@ type Props = {
   /** Breadcrumb name. */
   name: string;
   path: string;
-  /** The newer section styles, being moved across one page at a time. */
-  restyled?: boolean;
+  /**
+   * Thoughts shown as speech bubbles. Passing them turns on the newer page
+   * styles, which are being moved across one page at a time.
+   */
+  thoughts?: { title: string; items: readonly string[] };
 };
 
 /** The layout shared by the pages about one thing that gets in the way. */
-export function TopicPage({ topic, name, path, restyled }: Props) {
+export function TopicPage({ topic, name, path, thoughts }: Props) {
   const book = site.topicBook;
+  const restyled = Boolean(thoughts);
 
   return (
     <>
@@ -34,17 +39,44 @@ export function TopicPage({ topic, name, path, restyled }: Props) {
             {book.action.label}
           </Link>
         </div>
+        {restyled && (
+          <figure className="topicHero__card">
+            <Image
+              src={site.about.portrait.src}
+              alt={site.about.portrait.alt}
+              width={360}
+              height={348}
+              sizes="(max-width: 900px) 56px, 200px"
+              priority
+            />
+            <figcaption>
+              <strong>Nathan Shears</strong>
+              <span>{site.meta.jobTitle}</span>
+            </figcaption>
+          </figure>
+        )}
       </PageHero>
 
-      <section className="container topicFeels">
-        <h2 className="sectionTitle">{topic.feels.title}</h2>
-        <p className="prose">{topic.feels.body}</p>
-        <ul className={restyled ? "topicFeels__tiles" : "topicFeels__cards"}>
-          {topic.feels.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </section>
+      {thoughts ? (
+        <section className="container topicFeels">
+          <h2 className="sectionTitle topicThoughts__title">{thoughts.title}</h2>
+          <ul className="topicThoughts">
+            {thoughts.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <section className="container topicFeels">
+          <h2 className="sectionTitle">{topic.feels.title}</h2>
+          <p className="prose">{topic.feels.body}</p>
+          <ul className="topicFeels__cards">
+            {topic.feels.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="container topicBlock">
         <div className={restyled ? "panel dark topicWhy" : "panel dark"}>
@@ -61,6 +93,7 @@ export function TopicPage({ topic, name, path, restyled }: Props) {
             <Link href={book.action.href} className="btn btn--navy">
               {book.action.label}
             </Link>
+            <p className="topicNext__note">{book.note}</p>
             <p className="topicNext__safety">{topic.cta.safety}</p>
           </div>
         </section>

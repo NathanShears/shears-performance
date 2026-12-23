@@ -140,6 +140,7 @@ const firstSession = {
 /** The booking panel shared by the topic pages. */
 const topicBook = {
   action: { label: 'Book your free call', href: '/contact?interest=call' },
+  note: 'A relaxed chat, free and with no commitment.',
   secondary: { label: 'Where sessions happen', href: '/sport-psychology-hampshire' },
 };
 
@@ -812,13 +813,23 @@ export const site = {
         "Feeling worse after a mistake than the mistake probably deserves",
       ],
     },
+    thoughts: {
+      title: 'Sound familiar?',
+      items: [
+        "My heart's going before I've even started.",
+        "My mind just went blank.",
+        "Why am I overthinking this? I can normally do it.",
+        "Maybe I'll skip this one.",
+        "I can't stop thinking about that mistake.",
+      ],
+    },
     why: {
       title: "Why it happens",
       body: "When something matters to you, your body can treat it a bit like a threat and switch on its alert response, and your attention can then drift from what you're doing to what might go wrong. Feeling nervous doesn't mean you aren't cut out for it, and it often just means that you care.",
     },
     cta: {
       title: 'Working on it together',
-      body: "Nerves don't have to disappear for you to perform well. In sessions we'd work out what sets yours off and what happens when they arrive, and then practise ways of handling them that suit you. Different people need different things, therefore there isn't one set method, and I can't promise a particular result.",
+      body: "Nerves don't have to disappear for you to perform well. In sessions we'd work out what sets yours off and what happens when they arrive, and then practise ways of handling them that suit you. Different people need different things, therefore there isn't one set method.",
       safety: "If things feel bigger than sport, your GP is a good place to start. Samaritans are free to call on 116 123.",
     },
   },

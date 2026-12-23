@@ -12,7 +12,7 @@ export default function PerformanceAnxietyPage() {
       topic={site.anxiety}
       name="Performance anxiety in sport"
       path={routes.anxiety}
-      restyled
+      thoughts={site.anxiety.thoughts}
     />
   );
 }
