@@ -39,7 +39,7 @@ export function TopicPage({ topic, name, path, restyled }: Props) {
       <section className="container topicFeels">
         <h2 className="sectionTitle">{topic.feels.title}</h2>
         <p className="prose">{topic.feels.body}</p>
-        <ul className={restyled ? "topicFeels__list" : "topicFeels__cards"}>
+        <ul className={restyled ? "topicFeels__tiles" : "topicFeels__cards"}>
           {topic.feels.items.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -48,12 +48,6 @@ export function TopicPage({ topic, name, path, restyled }: Props) {
 
       <section className="container topicBlock">
         <div className={restyled ? "panel dark topicWhy" : "panel dark"}>
-          {restyled && (
-            <div aria-hidden="true">
-              <div className="topicWhy__blade" />
-              <div className="topicWhy__stripe" />
-            </div>
-          )}
           <h2 className="sectionTitle sectionTitle--wide">{topic.why.title}</h2>
           <p className="topicBlock__lead">{topic.why.body}</p>
         </div>
@@ -62,15 +56,13 @@ export function TopicPage({ topic, name, path, restyled }: Props) {
       {restyled ? (
         <section className="container topicBlock topicBlock--last">
           <div className="topicNext">
-            <div>
-              <h2 className="sectionTitle">{topic.cta.title}</h2>
-              <p className="topicNext__body">{topic.cta.body}</p>
-            </div>
+            <h2 className="sectionTitle">{topic.cta.title}</h2>
+            <p className="topicNext__body">{topic.cta.body}</p>
             <Link href={book.action.href} className="btn btn--navy">
               {book.action.label}
             </Link>
+            <p className="topicNext__safety">{topic.cta.safety}</p>
           </div>
-          <p className="topicNext__safety">{topic.cta.safety}</p>
         </section>
       ) : (
       <section className="container topicBlock topicBlock--last">
