@@ -858,7 +858,7 @@ export const site = {
           'When you book a discovery call or session: your name, contact details, and any details you choose to share about what you would like help with.',
           'During sessions: information you share about your performance, goals, wellbeing and experiences. This can include information about your health or mental wellbeing. This is special category data under UK GDPR, so it is handled with extra care and only used for the work we agree to do together.',
           "Payments: payments are made by bank transfer. I don't take card details or store any payment card information.",
-          "Website use: the website doesn't set analytics or tracking cookies. [Confirm in the Vercel dashboard that no analytics is switched on. If any is added later, update this section.]",
+          "Website use: the website doesn't set analytics or tracking cookies.",
         ],
       },
       {
@@ -868,27 +868,27 @@ export const site = {
           'To deliver the sessions and workshops you agree to, and keep a record of them.',
           'To take payment and manage a block of sessions, including expiry and refunds under the block terms.',
           'To meet professional and legal obligations, including my professional standards.',
-          'To keep the website working [and understand how it is used, if analytics is confirmed].',
+          'To keep the website working.',
         ],
         paragraphs: [
-          'Legal basis: taking steps to enter into a contract with you, or performing one (for sessions and payments). Consent (for sensitive information you share in sessions, and for any optional marketing). Legitimate interests (for running a small practice and replying to enquiries). Legal obligation, where it applies.',
+          'Legal basis: taking steps to enter into a contract with you, or performing one (for sessions and payments). Explicit consent (for health and other sensitive information you share in sessions, and for any optional marketing). Legitimate interests (for running a small practice and replying to enquiries). Legal obligation, where it applies.',
         ],
       },
       {
         title: 'Sharing your information',
         paragraphs: ["I don't sell your information. I share it only where needed:"],
         items: [
-          'Supervision: as I am in training, my work is supervised. My supervisor has access to my session notes, which are not anonymised, so that they can support the quality of my work. [Confirm the university arrangements and that this is accurately described before publishing.]',
-          'Service providers: Vercel (website hosting), Zoho (email, which receives contact form messages), and WhatsApp (messaging). [Add any booking or payment tool.] They handle data for me under their own terms.',
+          'Supervision: as I am in training, my work is supervised. My supervisor has access to my session notes, which are not anonymised, so that they can support the quality of my work.',
+          'Service providers: Vercel (website hosting), Zoho (email, which receives contact form messages), WhatsApp (messaging), Microsoft Teams or another video tool you prefer (online sessions), and Google Drive (storing client records). They handle data under their own terms, and some may process it outside the UK.',
           'Legal requirements: where the law requires it, or where there is a serious risk of harm to you or someone else.',
         ],
       },
       {
         title: 'Keeping your information',
         items: [
-          'Enquiries you do not follow up: contact form messages are emailed to me and kept in my email inbox. Deleted after [period, for example 12 months] if there is no follow-up.',
-          'Client records and session notes: kept for 7 years after your last contact with me. For clients under 18, records are kept for 7 years or until the client reaches 25, whichever is longer.',
-          'Block payment records: kept for [period] to meet accounting rules.',
+          'Enquiries you do not follow up: contact form messages are emailed to me and kept in my email inbox. Deleted after 12 months if there is no follow-up.',
+          'Client records and session notes: stored on Google Drive and on my computer. Any paper notes are copied across promptly and then destroyed. Records are kept for 7 years after your last contact with me. For clients under 18, they are kept for 7 years or until the client reaches 25, whichever is longer.',
+          'Block payment records: kept for 6 years to meet accounting rules.',
         ],
       },
       {
