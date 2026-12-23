@@ -45,25 +45,11 @@ export default function WhoIHelpPage() {
             </p>
           </div>
           <ul className="challengeBand__list">
-            {who.challenges.items.map((item) =>
-              item === who.challenges.anxietyLink.item ? (
-                <li key={item} className="display">
-                  <Link
-                    href={who.challenges.anxietyLink.href}
-                    className="challengeBand__link"
-                  >
-                    {item}
-                    <span className="challengeBand__more">
-                      {who.challenges.anxietyLink.label}
-                    </span>
-                  </Link>
-                </li>
-              ) : (
-                <li key={item} className="display">
-                  {item}
-                </li>
-              ),
-            )}
+            {who.challenges.items.map((item) => (
+              <li key={item} className="display">
+                {item}
+              </li>
+            ))}
           </ul>
         </div>
       </section>

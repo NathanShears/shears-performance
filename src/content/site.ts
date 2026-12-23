@@ -429,11 +429,6 @@ export const site = {
         'Burnout & wellbeing',
         'Taking your game further',
       ],
-      anxietyLink: {
-        item: 'Managing anxiety & nerves',
-        label: 'Read more',
-        href: routes.anxiety,
-      },
     },
 
     proof: {

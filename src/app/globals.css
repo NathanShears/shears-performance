@@ -2539,24 +2539,6 @@ mark.todo {
   color: var(--accent);
   transform: translateX(10px);
 }
-.challengeBand__link {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  color: inherit;
-  text-decoration: none;
-}
-.challengeBand__more {
-  flex: 0 0 auto;
-  font-family: var(--font-body), sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: 0;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 @media (max-width: 900px) {
   .whoTiles {
     grid-template-columns: minmax(0, 1fr);
