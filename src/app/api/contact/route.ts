@@ -12,8 +12,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    console.log(process.env.EMAIL_APP_PASSWORD);
-
     const transporter = nodemailer.createTransport({
       host: 'smtp.zoho.eu', // use smtp.zoho.eu if your account is on the EU data centre
       port: 465,
