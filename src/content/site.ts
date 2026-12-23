@@ -915,7 +915,7 @@ export const site = {
     cta: {
       title: "It doesn't have to stay like this",
       body: "Your attention doesn't have to be perfect for you to perform well. In sessions we'd work out what pulls it away and when, and then practise ways of bringing it back that suit you. Different people need different things, therefore there isn't one set method, and I can't promise a particular result.",
-      safety: "If concentration is a struggle across work, study and home, speak to your GP, who can look into other causes.",
+      safety: "If concentration is a struggle across work, study and home, speak to your GP, who can look into other causes. In a crisis, call Samaritans free on 116 123.",
     },
   },
 
