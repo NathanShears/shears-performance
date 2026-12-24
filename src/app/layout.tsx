@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Bricolage_Grotesque, Hanken_Grotesk } from 'next/font/google';
 
+import { ButtonFill } from '@/components/button-fill';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { SiteStructuredData } from '@/components/structured-data';
@@ -33,26 +34,26 @@ const body = Hanken_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(site.meta.url),
   title: {
-    // Applies to child segments only, so the home page keeps `default` verbatim
-    // rather than being suffixed twice.
-    default: site.meta.title,
-    template: `%s | ${site.meta.titleSuffix}`,
+    // Pages set `title.absolute`, so this only covers routes that don't.
+    default: site.seo.home.title,
+    template: `%s | ${site.meta.name}`,
   },
   description: site.meta.description,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    siteName: site.meta.titleSuffix,
+    siteName: site.meta.name,
     locale: site.meta.locale,
     url: '/',
-    title: site.meta.title,
-    description: site.meta.description,
-    images: '/nathan-hero.png',
+    title: site.seo.home.title,
+    description: site.seo.home.description,
+    images: '/opengraph-image',
   },
   twitter: {
     card: 'summary_large_image',
-    title: site.meta.title,
-    description: site.meta.description,
+    title: site.seo.home.title,
+    description: site.seo.home.description,
+    images: ['/opengraph-image'],
   },
   robots: {
     index: true,
@@ -65,11 +66,15 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en-GB" className={`${display.variable} ${body.variable}`}>
       <body>
+        <a href="#main" className="skipLink">
+          Skip to content
+        </a>
         <SiteStructuredData sameAs={socialProfiles} />
         <SiteHeader />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <SiteFooter />
         <WhatsAppFab />
+        <ButtonFill />
       </body>
     </html>
   );
