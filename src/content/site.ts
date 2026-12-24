@@ -896,7 +896,7 @@ export const site = {
     },
     cta: {
       title: "Working on it together",
-      body: "You don't have to feel confident all the time to perform well. In sessions we'd work out what yours currently depends on and what knocks it, and then practise ways of building it that suit you. Different people need different things, therefore there isn't one set method.",
+      body: "You don't have to feel confident all the time to perform well. Building it might mean noticing what's already gone well, changing how you talk to yourself, picturing yourself handling the moment, or setting goals that are more within your control. Different people need different things, therefore we'd work out together what suits you.",
       safety: "If low mood or low self-worth is affecting everyday life, your GP is a good place to start. Samaritans are free to call on 116 123.",
     },
   },
