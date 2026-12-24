@@ -909,7 +909,7 @@ export const site = {
         highlight: "in sport",
       } satisfies SplitHeading,
       intro:
-        "We all have days when we don't fancy training, and that's normal. If it's gone on for weeks, it might be worth having a chat about what's changed.",
+        "We all have days when we don't fancy training, and that's normal at any level of sport. If it's gone on for weeks, or something you used to love has started to feel like a chore, it might be worth looking at what's changed, and that's something we could work on together.",
     },
     feels: {
       title: 'What it can feel like',
@@ -922,13 +922,44 @@ export const site = {
         "Losing sight of what you are working towards",
       ],
     },
+    reasons: {
+      title: "What keeps you going?",
+      hint: "Pick the one that's closest at the moment.",
+      prompt: "There isn't a right answer.",
+      items: [
+        {
+          label: "I enjoy it",
+          reply: "Which part do you enjoy most, and are you getting enough of it at the moment?",
+        },
+        {
+          label: "I want to get better",
+          reply: "How would you know if you were improving at the moment, and can you see it?",
+        },
+        {
+          label: "The people",
+          reply: "Who makes you want to turn up, and has anything changed there?",
+        },
+        {
+          label: "Not wanting to let anyone down",
+          reply: "Who are you thinking of, and what would you choose if it were only up to you?",
+        },
+        {
+          label: "I'd feel guilty if I stopped",
+          reply: "If the guilt wasn't there, what would you want to be doing it for?",
+        },
+        {
+          label: "I'm not sure any more",
+          reply: "That's alright to say. When did you last look forward to it, and what was different then?",
+        },
+      ],
+    },
     why: {
-      title: "Why it happens",
-      body: "Motivation is often tied to whether you have some say in what you do, whether you can see yourself improving, and whether you feel part of something. When one of those slips, effort can follow. Tiredness and heavy demands elsewhere in life can play a part too.",
+      title: "Why it can slip",
+      body: "Motivation is often tied to whether you have some say in what you do, whether you can see yourself improving, and whether you feel part of something. When one of those slips, effort can follow. It can also matter whether you're doing it because you enjoy it or because you feel you have to, and tiredness and heavy demands elsewhere in life can play a part too.",
     },
     cta: {
-      title: "It doesn't have to stay like this",
-      body: "Motivation doesn't have to be high every day for you to enjoy your sport. In sessions we'd work out what has changed and what you're doing it for now, and then try things that suit you. Different people need different things, therefore there isn't one set method, and I can't promise a particular result.",
+      title: "Working on it together",
+      body: "Motivation doesn't have to be high every day for you to enjoy your sport. A good place to start is figuring out what you're doing it for at the moment, and what has changed. From there it might mean finding more of the parts you enjoy, having more say in how you train, or setting goals that let you see progress. Different people need different things, therefore we'd work out together what suits you.",
       safety: "If you have lost interest in most things, or feel low much of the time, speak to your GP. In a crisis, call Samaritans free on 116 123.",
     },
   },
