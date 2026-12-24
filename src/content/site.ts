@@ -892,7 +892,7 @@ export const site = {
     },
     why: {
       title: "Why it can dip",
-      body: "Confidence can draw on several things, such as how prepared you feel, how you've performed before, and the support of coaches and people around you. When one of those takes a knock, for example through a run of poor performances, your confidence can dip too.",
+      body: "Your belief in what you can do draws on a few things: how it's gone for you before, seeing people like you manage it, what others tell you, and how you read your body, for example whether nerves feel like a warning or like you're getting ready. Your own experience tends to carry the most weight, therefore a run of poor performances can knock your confidence.",
     },
     cta: {
       title: "Working on it together",
