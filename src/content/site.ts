@@ -818,7 +818,7 @@ export const site = {
       items: [
         {
           says: "My heart's going before I've even started.",
-          behind: "A racing heart can be your body getting ready, and how you read it can matter.",
+          behind: "A racing heart can be your body getting ready, and whether you take it as a warning or a sign you're up for it can make a difference.",
         },
         {
           says: "My mind just went blank.",
@@ -826,7 +826,7 @@ export const site = {
         },
         {
           says: "Why am I overthinking this? I can normally do it.",
-          behind: "Watching yourself closely can get in the way of things you usually do without thinking.",
+          behind: "Trying to control each movement can interrupt a skill that usually runs on its own.",
         },
         {
           says: "Maybe I'll skip this one.",
@@ -834,7 +834,7 @@ export const site = {
         },
         {
           says: "I can't stop thinking about that mistake.",
-          behind: "Your mind might be trying to fix something that has already happened.",
+          behind: "Going back over it can feel like you're sorting it out, but it can pull your attention away from what's happening now.",
         },
       ],
     },
