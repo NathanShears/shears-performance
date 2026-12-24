@@ -800,7 +800,7 @@ export const site = {
         highlight: "in sport",
       } satisfies SplitHeading,
       intro:
-        "Feeling nervous before you compete is normal, and most people who care about their sport will feel it at some point. If the nerves are starting to get in the way of how you perform, it might be worth having a chat about what's going on.",
+        "Feeling nervous before you compete is normal, and most people who care about their sport will feel it at some point, whatever level they play at. Nerves aren't always a bad thing, but if they're starting to affect how you perform, or how much you enjoy it, that's something we could work on together.",
     },
     feels: {
       title: 'What it can feel like',
@@ -857,7 +857,7 @@ export const site = {
         highlight: "in sport",
       } satisfies SplitHeading,
       intro:
-        "You might know you can do it and still not feel sure when it counts. If that sounds familiar, it could be worth having a chat.",
+        "You might know you can do it and still not feel sure when it counts, and that can happen at any level of sport. Confidence can go up and down, therefore a dip doesn't necessarily mean your ability has gone. It's something you can work on, and if this sounds familiar it could be worth having a chat.",
     },
     feels: {
       title: 'What it can feel like',
