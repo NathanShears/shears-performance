@@ -3730,6 +3730,63 @@ mark.todo {
     transition: none;
   }
 }
+.topicFeels .topicThoughts__hint:has(+ .topicNotice) {
+  max-width: 560px;
+  margin-inline: auto;
+}
+.topicNotice {
+  margin-top: 32px;
+  text-align: center;
+}
+.topicNotice button {
+  width: 220px;
+  height: 220px;
+  padding: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--navy);
+  font-family: var(--font-display), sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.topicNotice button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 6px;
+}
+.topicNotice button[data-stage="running"] {
+  animation: noticeBreathe 5s ease-in-out infinite;
+}
+.topicNotice p {
+  max-width: 640px;
+  min-height: 3.2em;
+  margin: 30px auto 20px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.topicNotice p[data-stage="done"] {
+  color: var(--navy);
+  font-family: var(--font-display), sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+}
+@keyframes noticeBreathe {
+  50% {
+    transform: scale(1.08);
+  }
+}
+@media (max-width: 700px) {
+  .topicNotice p {
+    min-height: 8em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topicNotice button[data-stage="running"] {
+    animation: none;
+  }
+}
 .panel.topicWhy {
   position: relative;
   overflow: hidden;

@@ -972,7 +972,7 @@ export const site = {
         highlight: "concentration",
       } satisfies SplitHeading,
       intro:
-        "Everyone's mind wanders, so losing focus now and then doesn't mean something is wrong with you. What might help is getting better at noticing it and bringing your attention back to what matters right now.",
+        "Everyone's mind wanders, at every level of sport, therefore losing focus now and then doesn't mean something is wrong with you. If it keeps happening at the moments that matter, it might help to practise noticing it and bringing your attention back, and that's something we could work on together.",
     },
     feels: {
       title: 'What it can feel like',
@@ -985,13 +985,29 @@ export const site = {
         "Overthinking your technique at the moment that matters",
       ],
     },
+    notice: {
+      title: "Notice and come back",
+      hint: "Press the circle and keep your attention on it for 20 seconds. If you notice your mind has gone somewhere else, tap it and come back.",
+      labels: {
+        start: "Start",
+        running: "Stay with the circle",
+        noticed: "Good, now come back",
+        again: "Try again",
+      },
+      replies: {
+        idle: "There's nothing to pass or fail.",
+        running: "Tap the circle whenever you notice you've drifted.",
+        tapped: "You noticed it wander and came back. When you compete, what tends to take your attention, and how soon do you notice?",
+        untapped: "It may have stayed put, or drifted without you noticing. When you compete, when does it tend to go?",
+      },
+    },
     why: {
-      title: "Why it happens",
+      title: "Why it can drift",
       body: "You can only pay attention to so much at once, and pressure, tiredness and worry can all compete for that space, therefore the thing you need to watch can get less of it.",
     },
     cta: {
-      title: "It doesn't have to stay like this",
-      body: "Your attention doesn't have to be perfect for you to perform well. In sessions we'd work out what pulls it away and when, and then practise ways of bringing it back that suit you. Different people need different things, therefore there isn't one set method, and I can't promise a particular result.",
+      title: "Working on it together",
+      body: "Your attention doesn't have to be perfect for you to perform well. A good place to start is figuring out what pulls it away and when. From there it might mean finding a cue word that works for you, building a short routine before key moments such as a serve or a penalty, or practising with the distractions you'd usually face. Different people need different things, therefore we'd work out together what suits you.",
       safety: "If concentration is a struggle across work, study and home, speak to your GP, who can look into other causes. In a crisis, call Samaritans free on 116 123.",
     },
   },
