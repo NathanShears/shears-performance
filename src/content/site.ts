@@ -1003,7 +1003,7 @@ export const site = {
     },
     why: {
       title: "Why it can drift",
-      body: "You can only pay attention to so much at once, and pressure, tiredness and worry can all compete for that space, therefore the thing you need to watch can get less of it.",
+      body: "You can only pay attention to so much at once, therefore anything else on your mind can take some of it away from what you're doing. Your mind might jump ahead to what could happen if things go wrong, or stay on a mistake you've already made. Tiredness can play a part too, including feeling mentally worn out after something that's taken a lot of concentration, which may affect the decisions you make while you play.",
     },
     cta: {
       title: "Working on it together",
