@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { ArrowLink } from "@/components/arrow-link";
 import { PageHero } from "@/components/page-hero";
@@ -24,12 +25,20 @@ type Props = {
     title: string;
     items: readonly { says: string; behind: string }[];
   };
+  /** A page's own middle section. Also turns on the newer styles. */
+  children?: ReactNode;
 };
 
 /** The layout shared by the pages about one thing that gets in the way. */
-export function TopicPage({ topic, name, path, thoughts }: Props) {
+export function TopicPage({
+  topic,
+  name,
+  path,
+  thoughts,
+  children,
+}: Props) {
   const book = site.topicBook;
-  const restyled = Boolean(thoughts);
+  const restyled = Boolean(thoughts || children);
 
   return (
     <>
@@ -61,7 +70,9 @@ export function TopicPage({ topic, name, path, thoughts }: Props) {
         )}
       </PageHero>
 
-      {thoughts ? (
+      {children ? (
+        <section className="container topicFeels">{children}</section>
+      ) : thoughts ? (
         <section className="container topicFeels">
           <h2 className="sectionTitle topicThoughts__title">{thoughts.title}</h2>
           <ThoughtBubbles items={thoughts.items} />

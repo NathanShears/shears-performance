@@ -870,14 +870,34 @@ export const site = {
         "Brushing off what went well and replaying what didn't",
       ],
     },
+    sliders: {
+      title: "How sure do you feel?",
+      hint: "Move both sliders to where you are at the moment.",
+      labels: {
+        training: "In training",
+        competition: "When it counts",
+        low: "Not very sure",
+        high: "Very sure",
+      },
+      replies: {
+        trainingHigher:
+          "A gap like that is really common, and it might say more about what the moment means to you than about your ability.",
+        competitionHigher:
+          "Some people feel surer when it counts, and it can be worth working out what competing gives you that training doesn't.",
+        steady:
+          "That sounds fairly steady, therefore it might be more about what happens on the days when it dips.",
+        shaky:
+          "If it feels shaky in both places, that's worth talking about, and it doesn't mean you aren't cut out for it.",
+      },
+    },
     why: {
       title: "Why it can dip",
       body: "Confidence can often rest on your most recent results, and when it does, a bad game, an injury, a change of team or a step up in level can knock it quickly. It can help to build it on more than one thing.",
     },
     cta: {
-      title: "It doesn't have to stay like this",
-      body: "You don't have to feel confident all the time to perform well. In sessions we'd work out what yours currently depends on and what knocks it, and then practise ways of building it that suit you. Different people need different things, therefore there isn't one set method, and I can't promise a particular result.",
-      safety: "If low self-worth or low mood is affecting your everyday life, speak to your GP. In a crisis, call Samaritans free on 116 123.",
+      title: "Working on it together",
+      body: "You don't have to feel confident all the time to perform well. In sessions we'd work out what yours currently depends on and what knocks it, and then practise ways of building it that suit you. Different people need different things, therefore there isn't one set method.",
+      safety: "If low mood or low self-worth is affecting everyday life, your GP is a good place to start. Samaritans are free to call on 116 123.",
     },
   },
 
