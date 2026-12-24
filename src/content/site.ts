@@ -844,7 +844,7 @@ export const site = {
     },
     cta: {
       title: 'Working on it together',
-      body: "Nerves don't have to disappear for you to perform well. In sessions we'd work out what sets yours off and what happens when they arrive, and then practise ways of handling them that suit you. Different people need different things, therefore there isn't one set method.",
+      body: "Nerves don't have to disappear for you to perform well. A good place to start is figuring out what sets yours off and what happens when they arrive. From there it might mean looking at how you read what your body is doing, having something to bring your attention back to, or building a routine before you compete. Different people need different things, therefore we'd work out together what suits you.",
       safety: "If things feel bigger than sport, your GP is a good place to start. Samaritans are free to call on 116 123.",
     },
   },
