@@ -818,11 +818,11 @@ export const site = {
       items: [
         {
           says: "My heart's going before I've even started.",
-          behind: "This is often your body getting ready for something it thinks is important.",
+          behind: "A racing heart can be your body getting ready, and how you read it can matter.",
         },
         {
           says: "My mind just went blank.",
-          behind: "Worry can take up the attention you'd normally use to remember what to do.",
+          behind: "Worry can take up attention you'd normally give to what you're doing.",
         },
         {
           says: "Why am I overthinking this? I can normally do it.",
@@ -857,7 +857,7 @@ export const site = {
         highlight: "in sport",
       } satisfies SplitHeading,
       intro:
-        "Confidence can feel solid one week and gone the next, and that's something a lot of people experience. Different people need different things, therefore we'd start by working out what yours depends on.",
+        "You might know you can do it and still not feel sure when it counts. If that sounds familiar, it could be worth having a chat.",
     },
     feels: {
       title: 'What it can feel like',
@@ -881,18 +881,18 @@ export const site = {
       },
       replies: {
         trainingHigher:
-          "A gap like that is really common, and it might say more about what the moment means to you than about your ability.",
+          "You feel surer in training than when it counts, and it could be worth talking about what changes between the two.",
         competitionHigher:
-          "Some people feel surer when it counts, and it can be worth working out what competing gives you that training doesn't.",
+          "You feel surer when it counts than in training, and it could be worth talking about what competing gives you.",
         steady:
-          "That sounds fairly steady, therefore it might be more about what happens on the days when it dips.",
+          "You feel fairly sure in both, therefore it might be worth talking about the days when that changes.",
         shaky:
-          "If it feels shaky in both places, that's worth talking about, and it doesn't mean you aren't cut out for it.",
+          "You're not feeling especially sure in either place at the moment, and that's something we could talk about.",
       },
     },
     why: {
       title: "Why it can dip",
-      body: "Confidence can often rest on your most recent results, and when it does, a bad game, an injury, a change of team or a step up in level can knock it quickly. It can help to build it on more than one thing.",
+      body: "Confidence can draw on several things, such as how prepared you feel, how you've performed before, and the support of coaches and people around you. When one of those takes a knock, for example through a run of poor performances, your confidence can dip too.",
     },
     cta: {
       title: "Working on it together",
