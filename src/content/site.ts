@@ -909,7 +909,7 @@ export const site = {
         highlight: "in sport",
       } satisfies SplitHeading,
       intro:
-        "We all have days when we don't fancy training, and that's normal at any level of sport. If it's gone on for weeks, or something you used to love has started to feel like a chore, it might be worth looking at what's changed, and that's something we could work on together.",
+        "There's usually more to motivation than how much of it you have. It can come from enjoying what you do, wanting to improve or the people you do it with, and what drives you can change over a season or a career. If yours has felt different for a while, it might be worth looking at why, and that's something we could work on together.",
     },
     feels: {
       title: 'What it can feel like',
@@ -955,7 +955,7 @@ export const site = {
     },
     why: {
       title: "Why it can slip",
-      body: "Motivation is often tied to whether you have some say in what you do, whether you can see yourself improving, and whether you feel part of something. When one of those slips, effort can follow. It can also matter whether you're doing it because you enjoy it or because you feel you have to, and tiredness and heavy demands elsewhere in life can play a part too.",
+      body: "Motivation is often tied to having some say in what you do, seeing yourself improve and feeling part of something. It can also be shaped by the rest of your life, such as work, study, home and how you're feeling in yourself. Things can shift gradually, therefore you might not notice what's changed until your sport starts to feel different.",
     },
     cta: {
       title: "Working on it together",
