@@ -373,7 +373,7 @@ export const site = {
     localPreview: {
       eyebrow: 'Where',
       title: 'Sessions in Hampshire, or online.',
-      body: 'Meet in person in Andover or Portsmouth, or join by video call from anywhere in the world.',
+      body: 'Meet in person in Hampshire, or join by video call from anywhere in the world.',
       link: { label: 'Sport psychology in Hampshire →', href: routes.local },
     },
 
@@ -737,18 +737,14 @@ export const site = {
         highlight: 'Hampshire',
       } satisfies SplitHeading,
       intro:
-        'One-to-one sessions in person in Hampshire, and online from anywhere. For athletes, coaches, performers and anyone whose results depend on how they handle pressure.',
+        'One-to-one sessions in person in Hampshire, and online from anywhere. For athletes, coaches, performers and anyone who needs to perform when it matters most.',
     },
     where: {
       title: 'Where sessions happen',
       items: [
         {
-          title: 'Andover',
-          body: "In person. I'll confirm the exact location when we book.",
-        },
-        {
-          title: 'Portsmouth',
-          body: "In person. I'll confirm the exact location when we book.",
+          title: 'In person in Hampshire',
+          body: "We'll work out where suits us both, and I'll confirm the exact location when we book.",
         },
         {
           title: 'Online',
@@ -757,36 +753,20 @@ export const site = {
       ],
     },
     who: {
-      title: 'Who sessions are for',
-      body: 'Athletes of every level, coaches, esports players, performers and professionals. You do not need to be struggling, and you do not need to be elite.',
+      title: "You don't need to be struggling, or elite.",
+      body: 'Sessions are for athletes of every level, coaches, esports players, performers and professionals.',
       link: { label: 'More about who I help', href: routes.who },
     },
     firstSession,
     prices: {
       title: 'Prices',
-      body: `A free 30-minute discovery call, then £${prices.single} for a single session or £${prices.block} for a block of four.`,
+      teams: 'I also run team workshops and consult with organisations.',
       link: { label: 'See all prices and terms', href: routes.how },
     },
     book: {
       title: 'How to book',
       body: 'Start with the free discovery call. Use the contact form or message me on WhatsApp and I will reply to arrange it.',
       action: { label: 'Book your free call', href: `${routes.contact}?interest=call` },
-    },
-    faq: {
-      title: 'Questions about where and how',
-      items: [
-        {
-          question: 'Do I have to live in Hampshire?',
-          answer:
-            'No. Sessions can be online by video call from anywhere, and the work is the same.',
-        },
-        {
-          question: 'Can I switch between in person and online?',
-          answer:
-            'Yes, where we can both manage it. Tell me what suits you and we will plan around it.',
-        },
-        faq.notForMe,
-      ] satisfies FaqItem[],
     },
   },
 

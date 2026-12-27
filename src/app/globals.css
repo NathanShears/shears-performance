@@ -2016,6 +2016,7 @@ mark.todo {
 .heroBand .btn--accent,
 .ctaBand .btn--accent,
 .howSplit .btn--accent,
+.hantsWho .btn--accent,
 .tier--featured .btn--accent {
   --fill: var(--cream);
   --fill-text: var(--navy-dark);
@@ -2057,6 +2058,7 @@ mark.todo {
 .heroBand .btn--accent:not(:disabled),
 .ctaBand .btn--accent:not(:disabled),
 .howSplit .btn--accent:not(:disabled),
+.hantsWho .btn--accent:not(:disabled),
 .tier--featured .btn--accent:not(:disabled),
 .serviceCard--dark .btn--accent:not(:disabled),
 .btn--ghostLight:not(:disabled),
@@ -2071,6 +2073,7 @@ mark.todo {
 .heroBand .btn--accent:not(:disabled):hover,
 .ctaBand .btn--accent:not(:disabled):hover,
 .howSplit .btn--accent:not(:disabled):hover,
+.hantsWho .btn--accent:not(:disabled):hover,
 .tier--featured .btn--accent:not(:disabled):hover,
 .serviceCard--dark .btn--accent:not(:disabled):hover,
 .btn--ghostLight:not(:disabled):hover,
@@ -2078,6 +2081,7 @@ mark.todo {
 .heroBand .btn--accent:not(:disabled):focus-visible,
 .ctaBand .btn--accent:not(:disabled):focus-visible,
 .howSplit .btn--accent:not(:disabled):focus-visible,
+.hantsWho .btn--accent:not(:disabled):focus-visible,
 .tier--featured .btn--accent:not(:disabled):focus-visible,
 .serviceCard--dark .btn--accent:not(:disabled):focus-visible,
 .btn--ghostLight:not(:disabled):focus-visible,
@@ -2095,6 +2099,7 @@ mark.todo {
 .heroBand .btn--accent:not(:disabled):hover::before,
 .ctaBand .btn--accent:not(:disabled):hover::before,
 .howSplit .btn--accent:not(:disabled):hover::before,
+.hantsWho .btn--accent:not(:disabled):hover::before,
 .tier--featured .btn--accent:not(:disabled):hover::before,
 .serviceCard--dark .btn--accent:not(:disabled):hover::before,
 .btn--ghostLight:not(:disabled):hover::before,
@@ -2102,6 +2107,7 @@ mark.todo {
 .heroBand .btn--accent:not(:disabled):focus-visible::before,
 .ctaBand .btn--accent:not(:disabled):focus-visible::before,
 .howSplit .btn--accent:not(:disabled):focus-visible::before,
+.hantsWho .btn--accent:not(:disabled):focus-visible::before,
 .tier--featured .btn--accent:not(:disabled):focus-visible::before,
 .serviceCard--dark .btn--accent:not(:disabled):focus-visible::before,
 .btn--ghostLight:not(:disabled):focus-visible::before,
@@ -3109,6 +3115,50 @@ mark.todo {
 }
 .tier__price .tier__phoneUnit {
   display: none;
+}
+
+/* Hampshire page: two tiles in the Who I help style, and the navy statement. */
+.whoTiles--pair .whoTiles__item:nth-child(n) {
+  grid-column: span 6;
+  grid-row: auto;
+}
+.whoTiles--pair .whoTiles__item:nth-child(n) .whoTiles__title {
+  font-size: clamp(30px, 3.4vw, 46px);
+  margin-bottom: 12px;
+}
+.whoTiles--pair .whoTiles__item:nth-child(n) .whoTiles__body {
+  font-size: 17.5px;
+}
+.hantsWho {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.hantsWho__title {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--cream);
+}
+.hantsWho__body {
+  margin: 0 0 28px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--on-navy-bright);
+}
+@media (max-width: 900px) {
+  .whoTiles--pair .whoTiles__item:nth-child(n) {
+    grid-column: auto;
+  }
+  .whoTiles--pair .whoTiles__item:nth-child(n) .whoTiles__title {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+  .whoTiles--pair .whoTiles__item:nth-child(n) .whoTiles__body {
+    font-size: 15px;
+  }
 }
 
 @media (max-width: 900px) {
