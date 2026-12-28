@@ -25,11 +25,8 @@ const ids = {
   website: url("/#website"),
 };
 
-/**
- * `contactDetails.location` is display copy ("Hampshire, UK · online
- * worldwide"); schema wants the bare place name.
- */
-const AREA_SERVED = ["Hampshire", "United Kingdom"];
+/** Schema wants bare place names, not the display copy in `contactDetails`. */
+const AREA_SERVED = ["Hampshire", "Andover", "Portsmouth"];
 
 function JsonLd({ data }: { data: unknown }) {
   return (
@@ -52,10 +49,11 @@ export function SiteStructuredData({ sameAs }: { sameAs: string[] }) {
       {
         "@type": "ProfessionalService",
         "@id": ids.business,
-        name: meta.titleSuffix,
+        name: meta.name,
         description: meta.description,
         url: meta.url,
         email: contactDetails.email,
+        telephone: meta.telephone,
         image: url(brand.logo.src),
         logo: url(brand.logo.src),
         priceRange: "££",
@@ -70,11 +68,11 @@ export function SiteStructuredData({ sameAs }: { sameAs: string[] }) {
         },
         founder: { "@id": ids.person },
         provider: { "@id": ids.person },
-        // The four service lines from the How I help page.
+        // The service lines from the Services and prices page.
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Sport & performance psychology services",
-          itemListElement: how.services.map((service) => ({
+          name: "Sport and performance psychology services",
+          itemListElement: how.services.items.map((service) => ({
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
@@ -89,7 +87,7 @@ export function SiteStructuredData({ sameAs }: { sameAs: string[] }) {
         "@type": "Person",
         "@id": ids.person,
         name: "Nathan Shears",
-        jobTitle: "Sport & Exercise Psychologist (in training)",
+        jobTitle: meta.jobTitle,
         description: site.about.hero.intro,
         url: url(routes.about),
         image: url(site.about.portrait.src),
@@ -112,7 +110,7 @@ export function SiteStructuredData({ sameAs }: { sameAs: string[] }) {
         "@type": "WebSite",
         "@id": ids.website,
         url: meta.url,
-        name: meta.titleSuffix,
+        name: meta.name,
         description: meta.description,
         inLanguage: "en-GB",
         publisher: { "@id": ids.business },

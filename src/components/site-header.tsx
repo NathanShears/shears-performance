@@ -50,7 +50,6 @@ export function SiteHeader() {
 
         <Link href={nav.action.href} className="header__cta">
           {nav.action.label}
-          <span className="header__ctaDot" />
         </Link>
 
         <button
@@ -60,6 +59,7 @@ export function SiteHeader() {
           aria-label={open ? nav.closeLabel : nav.menuLabel}
           onClick={() => setOpen((v) => !v)}
         >
+          <span aria-hidden="true">{open ? "Close" : "Menu"}</span>
           <MenuIcon open={open} />
         </button>
       </div>

@@ -1,12 +1,31 @@
 'use client';
 
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 
 import { site } from '@/content/site';
 
 const { form } = site.contact;
 
-export function ContactForm() {
+/** Short names used in links, such as /contact?interest=workshop. */
+const interestFromLink: Record<string, string> = {
+  call: 'Free discovery call',
+  sessions: 'Individual sessions',
+  block: 'Block of four sessions',
+  workshop: 'A workshop',
+  consulting: 'Team or organisation consulting',
+  other: 'Something else',
+};
+
+/** Pre-selects the interest chosen on the button the visitor came from. */
+export function ContactFormWithLink() {
+  const interest = useSearchParams().get('interest');
+  const selected = interest ? interestFromLink[interest] : undefined;
+  return <ContactForm key={selected ?? 'none'} initialInterest={selected} />;
+}
+
+export function ContactForm({ initialInterest }: { initialInterest?: string }) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -86,9 +105,7 @@ export function ContactForm() {
 
           setSubmitted(true);
         } catch {
-          setError(
-            'Something went wrong sending your message. Please try again, or reach out via WhatsApp.'
-          );
+          setError(form.error);
         } finally {
           setSubmitting(false);
         }
@@ -128,7 +145,7 @@ export function ContactForm() {
           <select
             className="field__input"
             name="interest"
-            defaultValue={form.interest.options[0]}
+            defaultValue={initialInterest ?? form.interest.options[0]}
           >
             {form.interest.options.map((option) => (
               <option key={option}>{option}</option>
@@ -157,8 +174,18 @@ export function ContactForm() {
           disabled={submitting}
         >
           {submitting ? 'Sending…' : form.submit}
-          <span className="header__ctaDot" />
         </button>
+
+        <p style={{ fontSize: 13.5, color: 'var(--muted)', margin: 0 }}>
+          {form.privacy.before}
+          <Link
+            href={form.privacy.link.href}
+            style={{ textDecoration: 'underline', color: 'var(--navy)' }}
+          >
+            {form.privacy.link.label}
+          </Link>
+          {form.privacy.after}
+        </p>
       </div>
     </form>
   );

@@ -1,25 +1,17 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { ContactForm } from "@/components/contact-form";
+import { ContactForm, ContactFormWithLink } from "@/components/contact-form";
 import { Icon, WhatsAppIcon } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
 import { routes, site } from "@/content/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const { contact, contactDetails } = site;
 
-const TITLE = "Contact — Book a Free Discovery Call";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: contact.hero.intro,
-  alternates: { canonical: routes.contact },
-  openGraph: {
-    title: TITLE,
-    description: contact.hero.intro,
-    url: routes.contact,
-  },
-};
+export const metadata: Metadata = pageMetadata("contact");
 
 export default function ContactPage() {
   return (
@@ -44,29 +36,55 @@ export default function ContactPage() {
 
       <section className="container contactGrid">
         <div>
-          <div
-            className="eyebrow"
-            style={{ fontSize: 13, letterSpacing: "0.18em", marginBottom: 20 }}
-          >
-            {contact.details.eyebrow}
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {contact.details.items.map((item) => (
-              <div key={item.label} className="contactRow">
-                <span className="contactRow__icon">
-                  <Icon name={item.icon} size={22} />
+          <h2 className="display contactNext__title">{contact.next.title}</h2>
+          <ol className="contactNext">
+            {contact.next.steps.map((step, i) => (
+              <li key={step.lead} className="contactNext__item">
+                <span className="display contactNext__num" aria-hidden="true">
+                  {i + 1}
                 </span>
                 <div>
-                  <div className="contactRow__label">{item.label}</div>
-                  <div className="contactRow__value">{contactDetails[item.valueKey]}</div>
+                  <h3 className="contactNext__lead">{step.lead}</h3>
+                  <p className="contactNext__body">{step.body}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
+          <figure className="contactQuote">
+            <blockquote className="contactQuote__text">
+              {contact.reassurance.quote}
+            </blockquote>
+            <figcaption className="contactQuote__who">
+              <strong>{contact.reassurance.name}</strong>, {contact.reassurance.role}
+            </figcaption>
+          </figure>
+
+          <ul className="contactLines">
+            <li>
+              <Icon name="mail" size={18} />
+              <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
+            </li>
+            <li>
+              <Icon name="pin" size={18} />
+              <span>{contactDetails.location}</span>
+            </li>
+          </ul>
         </div>
 
         <div className="contactFormCard">
-          <ContactForm />
+          <Suspense fallback={<ContactForm />}>
+            <ContactFormWithLink />
+          </Suspense>
+          <p className="contactFormCard__alt">
+            {contact.whatsappLine.before}{" "}
+            <a
+              href={contactDetails.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {contact.whatsappLine.label}
+            </a>
+          </p>
         </div>
       </section>
     </>

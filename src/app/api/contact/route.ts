@@ -5,14 +5,12 @@ export async function POST(req: NextRequest) {
   try {
     const { name, email, interest, message } = await req.json();
 
-    if (!email || !message) {
+    if (!email) {
       return NextResponse.json(
         { error: 'Missing required fields.' },
         { status: 400 }
       );
     }
-
-    console.log(process.env.EMAIL_APP_PASSWORD);
 
     const transporter = nodemailer.createTransport({
       host: 'smtp.zoho.eu', // use smtp.zoho.eu if your account is on the EU data centre
@@ -37,7 +35,7 @@ export async function POST(req: NextRequest) {
         Interested in: ${interest || '—'}
 
         Message:
-        ${message}
+        ${message || '(No message, they just sent the form.)'}
       `,
     });
 
