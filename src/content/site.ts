@@ -999,7 +999,7 @@ export const site = {
       intro:
         'How your personal information is handled when you use this website, contact me, or work with me.',
     },
-    updated: 'Last updated: [date of publication]',
+    updated: 'Last updated: 29 December 2026',
     sections: [
       {
         title: 'Who I am',
@@ -1038,7 +1038,7 @@ export const site = {
         paragraphs: ["I don't sell your information. I share it only where needed:"],
         items: [
           'Supervision: as I am in training, my work is supervised. My supervisor has access to my session notes, which are not anonymised, so that they can support the quality of my work.',
-          'Service providers: Vercel (website hosting), Zoho (email, which receives contact form messages), WhatsApp (messaging), Microsoft Teams or another video tool you prefer (online sessions), and Google Drive (storing client records). They handle data under their own terms, and some may process it outside the UK.',
+          'Service providers: Netlify (website hosting), Zoho (email, which receives contact form messages), WhatsApp (messaging), Microsoft Teams or another video tool you prefer (online sessions), and Google Drive (storing client records). They handle data under their own terms, and some may process it outside the UK.',
           'Legal requirements: where the law requires it, or where there is a serious risk of harm to you or someone else.',
         ],
       },
