@@ -999,7 +999,7 @@ export const site = {
       intro:
         'How your personal information is handled when you use this website, contact me, or work with me.',
     },
-    updated: 'Last updated: 29 December 2026',
+    updated: 'Last updated: 28 December 2026',
     sections: [
       {
         title: 'Who I am',
