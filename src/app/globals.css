@@ -681,7 +681,8 @@ blockquote {
 .fab {
   position: fixed;
   right: 26px;
-  bottom: 26px;
+  /* Clears the 64px "Powered by Netlify" badge. Back to 26px if it goes. */
+  bottom: 76px;
   z-index: 60;
   display: flex;
   align-items: center;
@@ -690,6 +691,7 @@ blockquote {
 
 .fab__label {
   display: flex;
+  text-decoration: none;
   align-items: center;
   gap: 8px;
   background: var(--ink);
@@ -712,6 +714,111 @@ blockquote {
   justify-content: center;
   box-shadow: 0 14px 30px -10px rgba(37, 211, 102, 0.6);
   flex: 0 0 auto;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover and keyboard focus: the button lifts and grows, the icon tips. */
+.fab__button svg {
+  transition: transform 0.2s ease;
+}
+
+.fab__button:hover,
+.fab__button:focus-visible {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 20px 34px -10px rgba(37, 211, 102, 0.8);
+}
+
+.fab__button:hover svg,
+.fab__button:focus-visible svg {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+/* Card that pops out of the button. Only where there is a real hover. */
+.fab__pop {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  padding-bottom: 16px; /* keeps the hover while the mouse travels up */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px) scale(0.6);
+  transform-origin: calc(100% - 29px) 100%;
+  transition: opacity 0.18s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    visibility 0s 0.28s;
+}
+
+.fab__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 250px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.5);
+}
+
+.fab__card strong {
+  font-size: 17px;
+}
+
+.fab__card::after {
+  content: '';
+  position: absolute;
+  right: 22px;
+  bottom: -6px;
+  width: 14px;
+  height: 14px;
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+.fab__cardAction {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-weight: 600;
+  color: var(--whatsapp);
+}
+
+/* The label tucks into the button, then slides back once the card has gone. */
+.fab__label {
+  transform-origin: right center;
+  transition: opacity 0.2s ease 0.2s,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
+}
+
+.fab__button {
+  position: relative;
+  z-index: 1; /* the label passes behind it */
+}
+
+@media (hover: hover) {
+  .fab:has(.fab__button:hover, .fab__pop:hover) .fab__pop,
+  .fab:has(:focus-visible) .fab__pop {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .fab:has(.fab__button:hover, .fab__pop:hover) .fab__label,
+  .fab:has(:focus-visible) .fab__label {
+    opacity: 0;
+    transform: translateX(40px) scale(0.3);
+    transition: opacity 0.18s ease, transform 0.22s ease-in;
+  }
+}
+
+@media (hover: none) {
+  .fab__pop {
+    display: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1821,7 +1928,7 @@ textarea.field__input {
 
   .fab {
     right: 18px;
-    bottom: 18px;
+    bottom: 72px;
   }
 
   .fab__button {
@@ -3933,5 +4040,54 @@ mark.todo {
   .topicWhy .topicBlock__lead,
   .topicNext__body {
     font-size: 16.5px;
+  }
+}
+
+/* Phones have no hover: the label peeks out of the button once, and the
+   button squashes when tapped. Last in the file so it wins over the rule
+   that hides the label on narrow screens. */
+@media (hover: none) and (max-width: 1080px) {
+  .fab .fab__label {
+    display: none;
+  }
+
+  .fab .fab__label--peek {
+    display: flex;
+    position: absolute;
+    right: calc(100% + 10px);
+    visibility: hidden;
+    animation: fab-peek 5s ease 3s;
+  }
+
+  .fab .fab__button:active {
+    transform: scale(0.88);
+  }
+
+  .fab .fab__button:active svg {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes fab-peek {
+  0% {
+    visibility: visible;
+    opacity: 0;
+    transform: translateX(40px) scale(0.3);
+  }
+  9% {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-6px) scale(1.04);
+  }
+  13%,
+  90% {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(40px) scale(0.3);
   }
 }

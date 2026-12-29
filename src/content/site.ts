@@ -261,6 +261,9 @@ export const site = {
   whatsappFab: {
     label: 'Chat with me',
     ariaLabel: 'Chat with me on WhatsApp',
+    popTitle: 'Got a question?',
+    popBody: 'Send me a message and we can have a chat about it.',
+    popAction: 'Open WhatsApp',
   },
 
   home: {
