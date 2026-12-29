@@ -4043,41 +4043,66 @@ mark.todo {
   }
 }
 
-/* Phones have no hover: the label peeks out of the button once, and the
-   button squashes when tapped. Last in the file so it wins over the rule
-   that hides the label on narrow screens. */
+/* Phones and tablets: WhatsApp moves into the top bar so it doesn't stack on
+   the Netlify badge. Last in the file so it wins over the narrow-screen rules. */
+.headerWa {
+  display: none;
+}
+
 @media (hover: none) and (max-width: 1080px) {
-  .fab .fab__label {
+  .fab {
     display: none;
   }
 
-  .fab .fab__label--peek {
+  .headerWa {
+    display: block;
+    position: relative;
+    margin-left: auto;
+    margin-right: -14px; /* sits close to the Menu button */
+  }
+
+  .headerWa__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--whatsapp);
+    transition: transform 0.2s ease;
+  }
+
+  .headerWa__button svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .headerWa__button:active {
+    transform: scale(0.88) rotate(-12deg);
+  }
+
+  /* The label drops out of the button once, then tucks back up. */
+  .headerWa .headerWa__peek {
     display: flex;
     position: absolute;
-    right: calc(100% + 10px);
+    top: calc(100% + 16px);
+    right: 0;
     visibility: hidden;
-    animation: fab-peek 5s ease 3s;
-  }
-
-  .fab .fab__button:active {
-    transform: scale(0.88);
-  }
-
-  .fab .fab__button:active svg {
-    transform: rotate(-12deg);
+    transform-origin: calc(100% - 22px) top;
+    animation: wa-peek 5s ease 3s;
   }
 }
 
-@keyframes fab-peek {
+@keyframes wa-peek {
   0% {
     visibility: visible;
     opacity: 0;
-    transform: translateX(40px) scale(0.3);
+    transform: translateY(-40px) scale(0.3);
   }
   9% {
     visibility: visible;
     opacity: 1;
-    transform: translateX(-6px) scale(1.04);
+    transform: translateY(4px) scale(1.04);
   }
   13%,
   90% {
@@ -4088,6 +4113,6 @@ mark.todo {
   100% {
     visibility: hidden;
     opacity: 0;
-    transform: translateX(40px) scale(0.3);
+    transform: translateY(-40px) scale(0.3);
   }
 }
