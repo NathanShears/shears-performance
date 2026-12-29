@@ -7,6 +7,7 @@ import { useState } from 'react';
 
 import { routes, site } from '@/content/site';
 import { MenuIcon } from './icons';
+import { WhatsAppHeaderButton } from './whatsapp-fab';
 
 const { brand, nav } = site;
 
@@ -51,6 +52,8 @@ export function SiteHeader() {
         <Link href={nav.action.href} className="header__cta">
           {nav.action.label}
         </Link>
+
+        <WhatsAppHeaderButton />
 
         <button
           type="button"
