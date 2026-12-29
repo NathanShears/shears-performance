@@ -4091,6 +4091,11 @@ mark.todo {
     transform-origin: calc(100% - 22px) top;
     animation: wa-peek 5s ease 3s;
   }
+
+  /* The label sits under the button, so its arrow points up at it. */
+  .headerWa__peek svg {
+    transform: rotate(-90deg);
+  }
 }
 
 @keyframes wa-peek {
