@@ -53,7 +53,6 @@ export function SiteStructuredData({ sameAs }: { sameAs: string[] }) {
         description: meta.description,
         url: meta.url,
         email: contactDetails.email,
-        telephone: meta.telephone,
         image: url(brand.logo.src),
         logo: url(brand.logo.src),
         priceRange: "££",

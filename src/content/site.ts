@@ -162,7 +162,6 @@ export const site = {
       'Sport and performance psychology for athletes, teams and performers. In person in Hampshire, or online. Free discovery call.',
     locale: 'en_GB',
     jobTitle: 'Sport Psychologist in Training',
-    telephone: '+447448312902',
   },
 
   /**
